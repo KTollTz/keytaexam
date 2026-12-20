@@ -221,6 +221,43 @@ s::after{content:"";position:absolute;left:-6%;top:50%;height:3px;width:112%;bac
 .opt.wrong{background:#d23a3a;border-color:#d23a3a;animation:shake .4s}
 .opt.dim{opacity:.45}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* pictures */
+.vis{--vh:#e03b3b;--vht:#fff;--vbg:var(--panel);margin:6px 0 18px}
+.out .vis{--vbg:var(--card)}
+.dark .vis{--vh:var(--sun);--vht:#1c1a24;--vbg:rgba(255,255,255,.1)}
+.vh{font-size:14px;margin:0 0 8px;opacity:.85}
+.vc{font-size:15px;margin:10px 0 0;opacity:0;transform:translateY(6px);transition:opacity .4s .3s,transform .4s .3s}
+.vis.done .vc{opacity:1;transform:none}
+.its{display:flex;flex-wrap:wrap;gap:6px}
+.its.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.vis .it{display:inline-grid;place-items:center;border-radius:10px;padding:6px 8px;background:var(--vbg);font-size:14px;transition:background .35s,color .35s,opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.its.g6 .it{padding:7px 0;font-size:13px;white-space:nowrap}
+.vis .it.on{background:var(--vh);color:var(--vht);transform:scale(1.08)}
+.vis .it.dim{opacity:.35}
+.vis .it.cut{opacity:.35;text-decoration:line-through;text-decoration-thickness:2px}
+.grp{display:inline-flex;gap:3px}
+.mc{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#f2b521 60%,#c98d0c);color:#5a3d00;display:grid;place-items:center;font-size:13px;font-weight:600}
+.kid{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Mitr,sans-serif;font-size:14px}
+.kb{background:#2f6fd6}.kg{background:#d94f96}
+.die.q{--s:36px;box-shadow:inset 0 -2px 0 #e9e2d6;outline-width:0}
+.ball{width:32px;height:32px;border-radius:50%;display:block}
+.br{background:radial-gradient(circle at 35% 30%,#ff9b91,#d92b2b)}
+.bb{background:radial-gradient(circle at 35% 30%,#9cc0ff,#2457c9)}
+.fv{display:grid;justify-items:center;gap:6px}
+.fv .rowc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.fv hr{width:100%;border:0;border-top:2px solid currentColor;opacity:.5;margin:2px 0}
+.fv i{font-style:normal;opacity:.6}
+.vis .fc{min-width:34px;font-family:Mitr,sans-serif;font-size:17px}
+.zrow{align-items:center;justify-content:center;gap:12px}
+.vis .zb{font-family:Mitr,sans-serif;font-size:20px;padding:8px 16px;white-space:nowrap;display:inline-block}
+.pl{font-family:Mitr,sans-serif;font-size:22px}
+.vis .ans,.vis.done .qm2{display:none}
+.vis.done .ans{display:inline}
+.rbar{position:relative;height:12px;border-radius:99px;margin:30px 22px 8px;background:linear-gradient(90deg,var(--vbg) 0 66.66%,rgba(224,59,59,.45) 66.66%)}
+.vis .rm{position:absolute;top:50%;transform:translate(-50%,-50%);font-family:Mitr,sans-serif;font-size:14px;padding:4px 8px}
+.vis .rm.on{transform:translate(-50%,-50%) scale(1.08)}
+.vis .rm.cut{background:#d23a3a;color:#fff;opacity:1;text-decoration:none;transform:translate(-50%,-50%) scale(1.15)}
+.rlab{display:flex;justify-content:space-between;font-size:13px;opacity:.75;margin:12px 6px 0}
 .why{margin-top:16px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px;animation:stepIn .4s}
 .why b{color:var(--sun)}
 .score{font-family:Mitr,sans-serif;font-size:64px;color:var(--sun);line-height:1;margin:10px 0}
@@ -371,6 +408,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
         <div class="t" style="left:100%;transform:translateX(-100%);text-align:right"><b>1</b>แน่นอน</div>
       </div>
       <div class="chips" id="scChips" role="group" aria-label="ตัวอย่างค่าความน่าจะเป็น"></div>
+      <div class="out" id="scOut" aria-live="polite" hidden></div>
     </div>
 
     <div class="grid2">
@@ -653,13 +691,66 @@ chipGroup($('#seChips'),SE,it=>{
   pop(seOut);
 });
 
+/* pictures: draw S, light up E */
+const gen=(sym,n)=>n?gen(sym,n-1).flatMap(p=>sym.map(c=>p+c)):[''];
+const coinsH=s=>`<span class="grp">${[...s].map(c=>`<span class="mc">${c}</span>`).join('')}</span>`;
+const kidsH=s=>`<span class="grp">${[...s].map(c=>`<span class="kid ${c==='ช'?'kb':'kg'}">${c}</span>`).join('')}</span>`;
+function vis(v){
+  let items=[],cls='';
+  if(v.t==='frac'){
+    const k=v.bot.length?v.bot[0]:0;
+    const top=Array.from({length:v.top},(_,i)=>v.top-i).map(n=>`<span class="it fc" data-x="${n<=k?1:0}" data-e="1">${n}</span>`).join('<i>×</i>');
+    const bot=v.bot.map((g,gi)=>Array.from({length:g},(_,i)=>`<span class="it fc" data-x="${gi===0?1:0}" data-e="1">${g-i}</span>`).join('<i>×</i>')).join('<i class="gx">×</i>');
+    return {html:`<div class="vis"><p class="vh">${v.lab}</p><div class="fv"><div class="rowc">${top}</div>${bot?`<hr><div class="rowc">${bot}</div>`:''}</div><p class="vc">${v.cap}</p></div>`};
+  }
+  if(v.t==='zero'){
+    const box=(a,b)=>`<span class="it zb" data-e="1">${a} = <b class="qm2">?</b><b class="ans">${b}</b></span>`;
+    return {html:`<div class="vis"><p class="vh">แทนค่าแต่ละตัวก่อน แล้วค่อยบวก</p><div class="its zrow">${box('0!',1)}<span class="pl">+</span>${box('1!',1)}</div><p class="vc">0! = 1 เป็นข้อตกลง และ 1! = 1 ดังนั้น 1 + 1 = 2</p></div>`};
+  }
+  if(v.t==='range'){
+    const m=[['0',0,1],['1/2',.5,1],['1',1,1],['5/4',1.25,0]];
+    return {html:`<div class="vis"><p class="vh">ความน่าจะเป็นต้องอยู่ในช่วง 0 ถึง 1</p><div class="rbar">${m.map(([l,x,ok])=>`<span class="it rm" style="left:${x/1.5*100}%" data-e="${ok}" data-x="${ok?0:1}">${l}</span>`).join('')}</div><div class="rlab"><span>ช่วงที่เป็นไปได้</span><span>เกิน 1</span></div><p class="vc">5/4 = 1.25 มากกว่า 1 จึงเป็นความน่าจะเป็นไม่ได้</p></div>`};
+  }
+  if(v.t==='coins') items=gen(['H','T'],v.n).map(s=>[coinsH(s),v.f(s)]);
+  if(v.t==='kids') items=gen(['ช','ญ'],v.n).map(s=>[kidsH(s),v.f(s)]);
+  if(v.t==='die1') items=[1,2,3,4,5,6].map(n=>[die(n,'q'),v.f(n)]);
+  if(v.t==='die2'){cls='g6';for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)items.push([`${a},${b}`,v.f(a,b)])}
+  if(v.t==='cd'){cls='g6';for(const s of ['H','T'])for(let b=1;b<=6;b++)items.push([s+b,v.f(s,b)])}
+  if(v.t==='balls') items=[...Array(v.r).fill(['<span class="ball br"></span>',true]),...Array(v.b).fill(['<span class="ball bb"></span>',false])];
+  const e=items.filter(x=>x[1]).length,s=items.length;
+  const hint=v.t==='die2'?' · ตัวแรก = ลูกที่ 1':v.t==='kids'?' · ตัวแรก = คนโต':'';
+  return {e,s,html:`<div class="vis"><p class="vh">ผลลัพธ์ทั้งหมด (S) · n(S) = ${s}${hint}</p><div class="its ${cls}">${items.map(([h,on])=>`<span class="it" data-e="${on?1:0}">${h}</span>`).join('')}</div><p class="vc">ที่ไฮไลต์ = แบบที่ตรงกับโจทย์ (E) · n(E) = ${e}</p></div>`};
+}
+function lightVis(box){
+  if(!box) return;
+  box.classList.add('done');
+  let k=0;
+  box.querySelectorAll('.it').forEach(el=>{
+    const cut=el.dataset.x==='1',on=el.dataset.e==='1';
+    if(!cut&&!on){el.classList.add('dim');return}
+    setTimeout(()=>el.classList.add(cut?'cut':'on'),reduce?0:(k++)*45);
+  });
+}
+
 /* scale */
-const SC=[['ทอยลูกเต๋าได้ 7',0,1],['ทอยได้แต้ม 6',1,6],['บุตร 3 คน หญิงทั้งหมด',1,8],['โยนเหรียญได้หัว',1,2],['บุตร 2 คน มีชายอย่างน้อย 1',3,4],['บุตร 3 คน มีชายอย่างน้อย 1',7,8],['ทอยได้แต้มไม่เกิน 6',1,1]];
-const pin=$('#pin'),pinLab=$('#pinLab');
+const SC=[
+  ['ทอยลูกเต๋าได้ 7',{t:'die1',f:n=>n===7},'ลูกเต๋ามีแค่แต้ม 1–6 ไม่มีแบบไหนได้ 7 เลย จึงไม่มีอะไรไฮไลต์'],
+  ['ทอยได้แต้ม 6',{t:'die1',f:n=>n===6},'มีแต้ม 6 แค่ 1 แบบ จากทั้งหมด 6 แบบ'],
+  ['บุตร 3 คน หญิงทั้งหมด',{t:'kids',n:3,f:s=>!s.includes('ช')},'แต่ละคนเป็นได้ 2 แบบ (ช หรือ ญ) จึงมีทั้งหมด 2 × 2 × 2 = 8 แบบ แต่แบบที่เป็นหญิงทั้ง 3 คนมีแค่ ญญญ แบบเดียว'],
+  ['โยนเหรียญได้หัว',{t:'coins',n:1,f:s=>s==='H'},'เหรียญมี 2 หน้า (H, T) ได้หัว 1 แบบ'],
+  ['บุตร 2 คน มีชายอย่างน้อย 1',{t:'kids',n:2,f:s=>s.includes('ช')},'4 แบบ มีชายอยู่ 3 แบบ ขาดแค่ ญญ'],
+  ['บุตร 3 คน มีชายอย่างน้อย 1',{t:'kids',n:3,f:s=>s.includes('ช')},'8 แบบ มีชายทุกแบบยกเว้น ญญญ จึงได้ 7 แบบ'],
+  ['ทอยได้แต้มไม่เกิน 6',{t:'die1',f:n=>n<=6},'ทุกแต้มไม่เกิน 6 อยู่แล้ว n(E) = n(S) = 6']
+];
+const pin=$('#pin'),pinLab=$('#pinLab'),scOut=$('#scOut');
 chipGroup($('#scChips'),SC,it=>{
-  const v=it[1]/it[2];
+  const r=vis(it[1]),v=r.e/r.s,g=gcd(r.e,r.s)||1;
   pin.style.left=(v*100)+'%';
-  pinLab.innerHTML=v===0?'0':v===1?'1':`${it[1]}/${it[2]}`;
+  pinLab.innerHTML=v===0?'0':v===1?'1':`${r.e/g}/${r.s/g}`;
+  scOut.hidden=false;
+  scOut.innerHTML=`<p><b>${it[0]}</b></p>${r.html}<p>${it[2]}</p><p class="big">P(E) = ${P(r.e,r.s)}</p>`;
+  pop(scOut);
+  setTimeout(()=>lightVis(scOut.querySelector('.vis')),reduce?0:350);
 });
 
 /* coin sim */
@@ -873,21 +964,21 @@ exList.addEventListener('click',e=>{
 
 /* quiz */
 const Q=[
-  {q:'6! มีค่าเท่าไร',o:['720','120','36','5,040'],w:'6! = 6 × 5 × 4 × 3 × 2 × 1 = 720'},
-  {q:`${F('8!','6!')} มีค่าเท่าไร`,o:['56','48','2','14'],w:'กระจาย 8! = 8 × 7 × 6! แล้วตัด 6! ทั้งบนและล่าง เหลือ 8 × 7 = 56'},
-  {q:'0! + 1! มีค่าเท่าไร',o:['2','1','0','ไม่มีค่า'],w:'0! = 1 และ 1! = 1 ดังนั้น 1 + 1 = 2'},
-  {q:`${F('4!','2! × 2!')} มีค่าเท่าไร`,o:['6','1','12','4'],w:'4! = 24 และ 2! × 2! = 2 × 2 = 4 ดังนั้น 24 ÷ 4 = 6'},
-  {q:'โยนเหรียญ 2 อัน ความน่าจะเป็นที่ได้หัวทั้งสองอัน',o:[F(1,4),F(1,2),F(1,3),F(3,4)],w:`S = {HH, HT, TH, TT} มี 4 แบบ ได้หัวทั้งคู่มีแบบเดียวคือ HH → ${F(1,4)}`},
-  {q:'โยนเหรียญ 3 อัน ความน่าจะเป็นที่ได้หัวอย่างน้อย 1 อัน',o:[F(7,8),F(3,8),F(1,8),F(1,2)],w:`n(S) = 2 × 2 × 2 = 8 แบบที่ไม่มีหัวเลยคือ TTT แบบเดียว จึงเหลือ 8 − 1 = 7 แบบ → ${F(7,8)}`},
-  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้มมากกว่า 4',o:[F(1,3),F(1,2),F(2,3),F(1,6)],w:`E = {5, 6} มี 2 แบบ จาก 6 แบบ → ${P(2,6)}`},
-  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 7',o:[F(1,6),F(7,36),F(1,12),F(1,9)],w:`E = {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)} มี 6 แบบ → ${P(6,36)}`},
-  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 12',o:[F(1,36),F(1,12),F(1,6),'0'],w:`ผลรวม 12 มีแบบเดียวคือ (6,6) → ${F(1,36)}`},
-  {q:'โยนเหรียญ 1 อัน และทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่เหรียญขึ้นหัวและแต้มมากกว่า 4',o:[F(1,6),F(1,3),F(1,12),F(1,4)],w:`n(S) = 2 × 6 = 12, E = {H5, H6} → ${P(2,12)}`},
-  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้ม 7',o:['0','1',F(1,7),F(1,6)],w:'ลูกเต๋ามีแค่แต้ม 1–6 ไม่มีทางได้ 7 → n(E) = 0 → P(E) = 0 (เหตุการณ์ที่เป็นไปไม่ได้)'},
-  {q:'ครอบครัวหนึ่งมีบุตร 3 คน ความน่าจะเป็นที่เป็นหญิงทั้งหมด',o:[F(1,8),F(1,3),F(3,8),F(1,6)],w:`n(S) = 8 แบบที่เป็นหญิงทั้งหมดคือ ญญญ แบบเดียว → ${F(1,8)}`},
-  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมไม่เกิน 3',o:[F(1,12),F(1,18),F(1,6),F(1,9)],w:`E = {(1,1), (1,2), (2,1)} มี 3 แบบ → ${P(3,36)}`},
-  {q:'กล่องมีลูกบอลสีแดง 3 ลูก สีน้ำเงิน 2 ลูก หยิบมา 1 ลูก ความน่าจะเป็นที่ได้สีแดง',o:[F(3,5),F(2,5),F(3,2),F(1,3)],w:`n(S) = 3 + 2 = 5 ลูก, n(E) = 3 → ${F(3,5)}`},
-  {q:'ข้อใด<b>เป็นค่าความน่าจะเป็นไม่ได้</b>',o:[F(5,4),'0','1',F(1,2)],w:`ความน่าจะเป็นต้องอยู่ระหว่าง 0 ถึง 1 เสมอ แต่ ${F(5,4)} มากกว่า 1`}
+  {q:'6! มีค่าเท่าไร',o:['720','120','36','5,040'],v:{t:'frac',top:6,bot:[],lab:'6! คือคูณเรียงลงมาจาก 6 ถึง 1',cap:'6 × 5 = 30 → × 4 = 120 → × 3 = 360 → × 2 = 720 → × 1 = 720'},w:'6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 ค่อย ๆ คูณทีละตัวตามภาพ'},
+  {q:`${F('8!','6!')} มีค่าเท่าไร`,o:['56','48','2','14'],v:{t:'frac',top:8,bot:[6],lab:'กระจายทั้งบนและล่างออกมาเป็นการคูณ',cap:'6 × 5 × 4 × 3 × 2 × 1 มีทั้งบนและล่าง ตัดทิ้งได้ เหลือ 8 × 7 = 56'},w:'กระจาย 8! = 8 × 7 × 6! แล้วตัด 6! ทั้งบนและล่าง (ตัวที่ถูกขีดในภาพ) เหลือ 8 × 7 = 56'},
+  {q:'0! + 1! มีค่าเท่าไร',o:['2','1','0','ไม่มีค่า'],v:{t:'zero'},w:'0! = 1 (ข้อตกลงที่ต้องจำ) และ 1! = 1 ดังนั้น 1 + 1 = 2 ไม่ใช่ 0 นะ'},
+  {q:`${F('4!','2! × 2!')} มีค่าเท่าไร`,o:['6','1','12','4'],v:{t:'frac',top:4,bot:[2,2],lab:'กระจายทั้งบนและล่างออกมาเป็นการคูณ',cap:'ตัด 2 × 1 ที่ซ้ำกันทิ้ง เหลือ (4 × 3) ÷ (2 × 1) = 12 ÷ 2 = 6'},w:'4! = 24 และ 2! × 2! = 2 × 2 = 4 ดังนั้น 24 ÷ 4 = 6 หรือตัดทอนแบบในภาพก็ได้'},
+  {q:'โยนเหรียญ 2 อัน ความน่าจะเป็นที่ได้หัวทั้งสองอัน',o:[F(1,4),F(1,2),F(1,3),F(3,4)],v:{t:'coins',n:2,f:s=>s==='HH'},w:`เหรียญ 2 อัน แต่ละอันได้ 2 แบบ จึงมี 2 × 2 = 4 แบบ: HH, HT, TH, TT ได้หัวทั้งคู่มีแค่ HH แบบเดียว → ${F(1,4)}`},
+  {q:'โยนเหรียญ 3 อัน ความน่าจะเป็นที่ได้หัวอย่างน้อย 1 อัน',o:[F(7,8),F(3,8),F(1,8),F(1,2)],v:{t:'coins',n:3,f:s=>s.includes('H')},w:`n(S) = 2 × 2 × 2 = 8 แบบ ในภาพจะเห็นว่าทุกแบบมีหัว ยกเว้น TTT แบบเดียว จึงได้ 8 − 1 = 7 แบบ → ${F(7,8)}`},
+  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้มมากกว่า 4',o:[F(1,3),F(1,2),F(2,3),F(1,6)],v:{t:'die1',f:n=>n>4},w:`“มากกว่า 4” ไม่รวม 4 เอง จึงได้ E = {5, 6} มี 2 แบบ จาก 6 แบบ → ${P(2,6)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 7',o:[F(1,6),F(7,36),F(1,12),F(1,9)],v:{t:'die2',f:(a,b)=>a+b===7},w:`ในตาราง 36 ช่อง ผลรวม 7 เรียงเป็นแนวทแยง 6 ช่อง: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → ${P(6,36)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 12',o:[F(1,36),F(1,12),F(1,6),'0'],v:{t:'die2',f:(a,b)=>a+b===12},w:`ผลรวม 12 ต้องได้ 6 ทั้งสองลูก มีแค่ (6,6) ช่องเดียว (มุมขวาล่างของตาราง) → ${F(1,36)}`},
+  {q:'โยนเหรียญ 1 อัน และทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่เหรียญขึ้นหัวและแต้มมากกว่า 4',o:[F(1,6),F(1,3),F(1,12),F(1,4)],v:{t:'cd',f:(s,b)=>s==='H'&&b>4},w:`n(S) = 2 × 6 = 12 “และ” แปลว่าต้องเป็น H และแต้ม 5 หรือ 6 พร้อมกัน: E = {H5, H6} → ${P(2,12)}`},
+  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้ม 7',o:['0','1',F(1,7),F(1,6)],v:{t:'die1',f:n=>n===7},w:'ลูกเต๋ามีแค่แต้ม 1–6 ในภาพไม่มีช่องไหนไฮไลต์เลย → n(E) = 0 → P(E) = 0 (เหตุการณ์ที่เป็นไปไม่ได้)'},
+  {q:'ครอบครัวหนึ่งมีบุตร 3 คน ความน่าจะเป็นที่เป็นหญิงทั้งหมด',o:[F(1,8),F(1,3),F(3,8),F(1,6)],v:{t:'kids',n:3,f:s=>!s.includes('ช')},w:`บุตรแต่ละคนเป็นได้ 2 แบบ (ช หรือ ญ) 3 คนจึงมี 2 × 2 × 2 = 8 แบบ ตามภาพ แบบที่เป็นหญิงทั้ง 3 คนมีแค่ ญญญ แบบเดียว → n(E) = 1 → P(E) = ${F(1,8)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมไม่เกิน 3',o:[F(1,12),F(1,18),F(1,6),F(1,9)],v:{t:'die2',f:(a,b)=>a+b<=3},w:`“ไม่เกิน 3” = ได้ 2 หรือ 3: E = {(1,1), (1,2), (2,1)} มี 3 แบบ (มุมซ้ายบนของตาราง) → ${P(3,36)}`},
+  {q:'กล่องมีลูกบอลสีแดง 3 ลูก สีน้ำเงิน 2 ลูก หยิบมา 1 ลูก ความน่าจะเป็นที่ได้สีแดง',o:[F(3,5),F(2,5),F(3,2),F(1,3)],v:{t:'balls',r:3,b:2},w:`ลูกบอลทั้งหมด 3 + 2 = 5 ลูก จึง n(S) = 5 เป็นสีแดง 3 ลูก n(E) = 3 → ${F(3,5)}`},
+  {q:'ข้อใด<b>เป็นค่าความน่าจะเป็นไม่ได้</b>',o:[F(5,4),'0','1',F(1,2)],v:{t:'range'},w:`ความน่าจะเป็นต้องอยู่ระหว่าง 0 ถึง 1 เสมอ (n(E) มากกว่า n(S) ไม่ได้) แต่ ${F(5,4)} = 1.25 มากกว่า 1`}
 ];
 const qc=$('#quizCard');
 let order=[],qi=0,score=0,answered=false;
@@ -901,7 +992,7 @@ function showQ(){
   answered=false;
   const it=Q[order[qi]];
   const opts=shuffle(it.o.map((h,i)=>({h,ok:i===0})));
-  qc.innerHTML=`<p class="qm">ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน</p><div class="qbar"><span style="width:${qi/order.length*100}%"></span></div><h3 class="qq">${it.q}</h3><div class="opts">${opts.map(o=>`<button type="button" class="opt" data-ok="${o.ok?1:0}">${o.h}</button>`).join('')}</div><div id="qwhy"></div>`;
+  qc.innerHTML=`<p class="qm">ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน</p><div class="qbar"><span style="width:${qi/order.length*100}%"></span></div><h3 class="qq">${it.q}</h3>${vis(it.v).html}<div class="opts">${opts.map(o=>`<button type="button" class="opt" data-ok="${o.ok?1:0}">${o.h}</button>`).join('')}</div><div id="qwhy"></div>`;
 }
 function showEnd(){
   const n=order.length,r=score/n;
@@ -922,6 +1013,7 @@ qc.addEventListener('click',e=>{
     else o.classList.add('dim');
   });
   const it=Q[order[qi]];
+  lightVis(qc.querySelector('.vis'));
   qc.querySelector('#qwhy').innerHTML=`<div class="why"><p><b>${ok?'ถูกต้อง!':'ยังไม่ใช่'}</b> ${it.w}</p><button type="button" class="btn sun" id="qNext">${qi+1<order.length?'ข้อต่อไป':'ดูคะแนน'}</button></div>`;
   qc.querySelector('.qm').textContent=`ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน`;
 });
