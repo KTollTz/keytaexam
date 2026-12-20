@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวความน่าจะเป็น</title>
+<meta name="claude:search" content="บทเรียนภาษาไทยแบบโต้ตอบสำหรับทบทวนความน่าจะเป็นก่อนสอบ ตั้งแต่แฟกทอเรียล แซมเปิลสเปซ เหตุการณ์ ไปจนถึงสูตร P(E) = n(E)/n(S) มีลูกเต๋าให้ทอย แผนภาพต้นไม้ ตารางลูกเต๋า 2 ลูก ตัวอย่างโจทย์ทีละขั้น และแบบฝึกหัดพร้อมเฉลย หน้าตาเป็นแถบสีแดงสดกับลูกเต๋าสีขาว ออกแบบมาให้อ่านบนมือถือ">
+<meta name="theme-color" content="#e03b3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#fff;--ink:#1c1a24;--mute:#5f5a6e;--panel:#f6f2ec;--line:#e4ddd2;--card:#fff;--red:#e03b3b;--redt:#c62f2f;--sun:#ffc83d;--plum:#2a2140;--ok:#12855a;--okbg:#e1f5ea;--badbg:#fde6e3;--hi:#fff0c2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131118;--ink:#f2eff7;--mute:#aca5bc;--panel:#1c1924;--line:#332e3e;--card:#1a1722;--redt:#ff7a6e;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--hi:#3b3013;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131118;--ink:#f2eff7;--mute:#aca5bc;--panel:#1c1924;--line:#332e3e;--card:#1a1722;--redt:#ff7a6e;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--hi:#3b3013;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Thai","Sarabun","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Mitr","IBM Plex Sans Thai",sans-serif;font-weight:500;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(36px,9vw,56px);line-height:1.08}
+h2{font-size:clamp(28px,6.5vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:inherit}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.mute{color:var(--mute)}
+
+/* progress + fab */
+#bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(20px) scale(.8);transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:30}
+#up.show{opacity:1;transform:none;pointer-events:auto}
+
+/* hero */
+.hero{background:var(--red);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr 1fr}.hero{padding:72px 0 64px}}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.hero .tag{display:inline-block;background:rgba(0,0,0,.18);padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:14px}
+.stage{background:rgba(0,0,0,.16);border-radius:28px;padding:30px 16px 22px;display:grid;justify-items:center;gap:14px;text-align:center}
+.pair{display:flex;gap:28px;min-height:120px;align-items:center}
+.stage .res{font-family:Mitr,sans-serif;font-size:22px;min-height:1.4em}
+.stage .note{font-size:15px;opacity:.9;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.sun{background:var(--sun);color:#1c1a24;box-shadow:0 4px 0 #c99a1d}
+.btn.sun:active{box-shadow:0 1px 0 #c99a1d;transform:translateY(3px)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
+/* die */
+.die{--s:92px;width:var(--s);height:var(--s);flex:none;background:#fffdf9;border-radius:22%;display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.15);box-shadow:inset 0 -5px 0 #e9e2d6,0 10px 22px rgba(0,0,0,.28);vertical-align:middle;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .3s,outline-color .3s;outline:3px solid transparent;outline-offset:3px}
+.die i{width:72%;aspect-ratio:1;margin:auto;border-radius:50%}
+.die i.on{background:#1f1b29}
+.die[data-n="1"] i.on,.die[data-n="4"] i.on{background:#e03b3b}
+.die[data-n="1"] i.on{width:90%}
+.die.m{--s:50px;box-shadow:inset 0 -3px 0 #e9e2d6,0 4px 10px rgba(0,0,0,.15)}
+.die.s{--s:28px;padding:calc(var(--s)*.12);border-radius:24%;box-shadow:inset 0 -2px 0 #e9e2d6;outline-width:0}
+.die.roll{animation:tumble .9s cubic-bezier(.3,.7,.4,1)}
+.die.roll:nth-child(2){animation-delay:.06s}
+@keyframes tumble{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-54px) rotate(190deg) scale(1.05)}60%{transform:translateY(0) rotate(330deg)}76%{transform:translateY(-12px) rotate(352deg)}100%{transform:translateY(0) rotate(360deg)}}
+
+/* toc */
+.toc{display:flex;gap:8px;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--line);max-width:100%}
+.toc a{flex:none;text-decoration:none;padding:9px 15px;border-radius:99px;background:var(--panel);font-size:15px;min-height:42px;display:inline-flex;align-items:center;transition:background .25s,color .25s}
+.toc a.cur{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:20;justify-content:center}}
+
+/* sections */
+.sec{padding:56px 0}
+.sec.alt{background:var(--panel)}
+.sec .num{display:inline-flex;align-items:center;gap:10px;font-family:Mitr,sans-serif;color:var(--redt);font-size:17px;margin-bottom:6px}
+.sec .num::before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor}
+.lead{font-size:18px;max-width:40em}
+.grid2{display:grid;gap:18px}
+@media(min-width:820px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.sec.alt .card{border-color:transparent;box-shadow:0 1px 0 var(--line)}
+.card>h3:first-child{margin-top:0}
+.formula{font-family:Mitr,sans-serif;font-size:clamp(22px,6vw,32px);text-align:center;padding:18px 8px;line-height:1.5}
+.formula.big{font-size:clamp(30px,9vw,52px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em}
+.fr>span:first-child{border-bottom:.08em solid currentColor;padding:0 .25em .05em}
+.fr>span:last-child{padding-top:.05em}
+.hl{background:var(--hi);padding:0 .25em;border-radius:6px}
+.red{color:var(--redt)}
+.out{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:12px}
+.sec.alt .out{background:var(--bg)}
+.out p{margin:.2em 0}
+.out .big{font-family:Mitr,sans-serif;font-size:24px;margin-top:.4em}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* factorial */
+.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:58px;font-family:Mitr,sans-serif;font-size:22px}
+.fchips .fl{margin-right:4px}
+.fchips .n{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 8px;border-radius:12px;background:var(--red);color:#fff;animation:chipIn .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+.fchips .x{color:var(--mute);font-weight:400;animation:chipIn .45s backwards}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px) scale(.6)}}
+.fres{font-family:Mitr,sans-serif;font-size:clamp(34px,10vw,52px);color:var(--redt);line-height:1.1;margin:10px 0 4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);font-size:16px}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ladder li{display:flex;justify-content:space-between;gap:10px;background:var(--panel);border-radius:12px;padding:10px 14px;font-family:Mitr,sans-serif}
+.ladder li:last-child{background:var(--hi)}
+.ladder span{color:var(--mute);font-family:"IBM Plex Sans Thai",sans-serif;font-size:15px}
+.cx{min-height:190px;font-family:Mitr,sans-serif;font-size:clamp(20px,5.4vw,26px)}
+.cx .st{display:none;padding:6px 0}
+.cx .st.show{display:block;animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(-16px)}}
+s{text-decoration:none;position:relative;display:inline-block}
+s::after{content:"";position:absolute;left:-6%;top:50%;height:3px;width:112%;background:var(--red);border-radius:2px;transform:rotate(-14deg) scaleX(0);transform-origin:left;animation:strike .5s .35s forwards}
+@keyframes strike{to{transform:rotate(-14deg) scaleX(1)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.warn{display:grid;gap:14px}
+@media(min-width:820px){.warn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.warn .card{margin:0;border-left:5px solid var(--red)}
+.warn .bad{font-family:Mitr,sans-serif;font-size:22px;color:var(--redt)}
+
+/* basics */
+.vocab{display:grid;gap:14px}
+@media(min-width:820px){.vocab{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vocab .card{margin:0}
+.vocab .sym{font-family:Mitr,sans-serif;font-size:30px;color:var(--redt);line-height:1}
+.sbox{position:relative;border:2.5px dashed var(--mute);border-radius:22px;padding:30px 12px 18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.sbox::before{content:"S";position:absolute;top:6px;left:14px;font-family:Mitr,sans-serif;color:var(--mute)}
+.sbox.act .die{opacity:.3;transform:scale(.9)}
+.sbox.act .die.on{opacity:1;transform:translateY(-8px) scale(1.05);outline-color:var(--red)}
+
+/* scale */
+.scale{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--line),var(--red));margin:70px 6px 70px}
+.scale .t{position:absolute;top:26px;transform:translateX(-50%);font-size:14px;text-align:center;white-space:nowrap;color:var(--mute)}
+.scale .t b{display:block;font-family:Mitr,sans-serif;color:var(--ink);font-size:17px;font-weight:500}
+.pin{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.9,.3,1.2)}
+.pin span{display:block;background:var(--ink);color:var(--bg);font-family:Mitr,sans-serif;padding:6px 12px;border-radius:12px;white-space:nowrap;font-size:16px}
+.pin::after{content:"";display:block;width:0;height:0;margin:0 auto;border:8px solid transparent;border-top-color:var(--ink)}
+.coinwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.coin{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#f2b521 60%,#c98d0c);display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:22px;color:#5a3d00;box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.2);flex:none}
+.coin.flip{animation:flip .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes flip{0%{transform:rotateX(0) translateY(0)}50%{transform:rotateX(900deg) translateY(-40px)}100%{transform:rotateX(1800deg) translateY(0)}}
+.meter{height:26px;border-radius:10px;background:var(--panel);position:relative;overflow:hidden;margin:12px 0 6px}
+.sec.alt .meter{background:var(--bg)}
+.meter span{position:absolute;inset:0 auto 0 0;background:var(--sun);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.meter::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.6}
+
+/* counting rows */
+.ns{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ns li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ns b{font-family:Mitr,sans-serif;font-size:20px;color:var(--redt);text-align:right}
+.ns small{grid-column:1/-1;font-size:14px;color:var(--mute)}
+
+/* tree */
+.tree{width:100%;max-width:520px;display:block;margin:6px auto 0;font-family:Mitr,sans-serif}
+.tree path{fill:none;stroke:var(--line);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .55s ease forwards;transition:stroke .3s}
+.tree path.on{stroke:var(--red);stroke-width:3.4}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tree .nd{opacity:0;animation:nodeIn .4s cubic-bezier(.2,.9,.3,1.4) forwards;transform-box:fill-box;transform-origin:center}
+@keyframes nodeIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.tree circle{fill:var(--card);stroke:var(--mute);stroke-width:1.6;transition:fill .3s,stroke .3s}
+.tree .nd text{fill:var(--ink);font-size:14px;transition:fill .3s}
+.tree .nd.on circle{fill:var(--red);stroke:var(--red)}
+.tree .nd.on text{fill:#fff}
+.tree .lf{fill:var(--mute);font-size:16px;opacity:0;animation:fade .4s forwards;transition:fill .3s}
+.tree .lf.on{fill:var(--redt);font-weight:600}
+.tree .hd{fill:var(--mute);font-size:12.5px}
+.tree .root{fill:var(--ink)}
+@keyframes fade{to{opacity:1}}
+
+/* dice grid */
+.dgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:520px}
+.dgrid.cd{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dgrid .h{display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:14px;color:var(--mute);aspect-ratio:1}
+.dgrid .c{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:var(--panel);font-size:13px;transition:background .35s,color .35s,transform .35s cubic-bezier(.2,.9,.3,1.4);white-space:nowrap}
+.sec.alt .dgrid .c{background:var(--bg)}
+.dgrid .c.on{background:var(--red)!important;color:#fff;transform:scale(1.08);font-weight:600}
+.minicoin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#f2b521 60%,#c98d0c);display:grid;place-items:center;color:#5a3d00;font-size:13px}
+
+/* examples */
+.ex{border-top:5px solid var(--red)}
+.ex .q{font-size:17px}
+.ex ol{margin:12px 0;padding-left:1.4em}
+.ex li{display:none;padding:6px 0}
+.ex li.show{display:list-item;animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}
+.ex li::marker{color:var(--redt);font-family:Mitr,sans-serif}
+.tip{background:var(--hi);border-radius:12px;padding:10px 14px;margin:.4em 0;display:block}
+
+/* quiz */
+.dark{background:var(--plum);color:#f5f1ff}
+.dark .num{color:var(--sun)}
+.dark .lead{color:#ddd5f0}
+.quiz{max-width:640px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px;transition:opacity .3s,transform .3s}
+.quiz.out{opacity:0;transform:translateX(-30px)}
+.quiz.inr{animation:slideIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}}
+.qm{font-size:14px;color:#cfc6e6;margin:0 0 8px}
+.qbar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:18px}
+.qbar span{display:block;height:100%;background:var(--sun);transition:width .5s}
+.qq{font-size:21px;line-height:1.5}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{min-height:64px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-family:Mitr,sans-serif;font-size:20px;padding:8px;transition:background .25s,border-color .25s,transform .15s}
+.opt:active{transform:scale(.96)}
+.opt.right{background:#1aa36b;border-color:#1aa36b;animation:pop .45s}
+.opt.wrong{background:#d23a3a;border-color:#d23a3a;animation:shake .4s}
+.opt.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.why{margin-top:16px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px;animation:stepIn .4s}
+.why b{color:var(--sun)}
+.score{font-family:Mitr,sans-serif;font-size:64px;color:var(--sun);line-height:1;margin:10px 0}
+
+/* summary */
+.sum{display:grid;gap:14px}
+@media(min-width:820px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum .card{margin:0}
+.steps4{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps4 li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps4 li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:18px}
+footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">ชุดกิจกรรมที่ 4 · ความน่าจะเป็นของเหตุการณ์</span>
+      <h1>ความน่าจะเป็น เริ่มจากศูนย์</h1>
+      <p class="lead">ทบทวนทุกเรื่องที่อยู่ในใบงาน ตั้งแต่ n! แซมเปิลสเปซ เหตุการณ์ จนถึงสูตร P(E) ทุกส่วนแตะลองเล่นได้ ลองทอยลูกเต๋าก่อนเลย</p>
+    </div>
+    <div class="stage" aria-live="polite">
+      <div class="pair" id="pair"><span class="die" id="d1" data-n="3"></span><span class="die" id="d2" data-n="5"></span></div>
+      <div class="res" id="heroRes">ได้ (3, 5) · ผลรวม 8</div>
+      <button class="btn sun" id="rollBtn" type="button">ทอยลูกเต๋า 2 ลูก</button>
+      <p class="note">ผลแต่ละครั้งเป็นแค่ 1 ใน 36 แบบที่เป็นไปได้ · <a href="#dice">ดูครบทั้ง 36 แบบ</a></p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#factorial">1 · แฟกทอเรียล</a>
+  <a href="#basics">2 · S กับ E</a>
+  <a href="#formula">3 · สูตร P(E)</a>
+  <a href="#tree">4 · แผนภาพต้นไม้</a>
+  <a href="#dice">5 · ลูกเต๋า 2 ลูก</a>
+  <a href="#examples">6 · โจทย์ใบงาน</a>
+  <a href="#quiz">7 · แบบฝึกหัด</a>
+  <a href="#summary">8 · สรุปก่อนสอบ</a>
+</nav>
+
+<main>
+<!-- 1 factorial -->
+<section class="sec" id="factorial">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 1</p>
+      <h2>แฟกทอเรียล (n!)</h2>
+      <p class="lead">n! อ่านว่า “เอ็นแฟกทอเรียล” คือการเอาจำนวนนับมาคูณเรียงลงมา จาก n ไปจนถึง 1</p>
+      <div class="card formula">n! = n × (n − 1) × (n − 2) × … × 2 × 1</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <h3>เลื่อนเพื่อเปลี่ยน n</h3>
+        <label for="fn" class="mute">n = <b id="flab">5</b></label>
+        <input type="range" id="fn" min="0" max="10" value="5">
+        <div class="fchips" id="fchips"></div>
+        <div class="fres" id="fval">120</div>
+        <p class="mute" id="fnote">สังเกตว่า n! โตเร็วมาก ลองเลื่อนไปที่ 10 ดู</p>
+      </div>
+      <div class="card rv">
+        <h3>ทำไม 0! = 1</h3>
+        <p>ถอยจาก 4! ลงมาทีละขั้น แต่ละขั้น <b>หารด้วยตัวเลขบนสุด</b> จะได้ factorial ถัดไปเสมอ</p>
+        <ol class="ladder">
+          <li>4! = 24 <span>เริ่มต้น</span></li>
+          <li>3! = 24 ÷ 4 = 6 <span>หาร 4</span></li>
+          <li>2! = 6 ÷ 3 = 2 <span>หาร 3</span></li>
+          <li>1! = 2 ÷ 2 = 1 <span>หาร 2</span></li>
+          <li>0! = 1 ÷ 1 = 1 <span>หาร 1</span></li>
+        </ol>
+        <p class="mute" style="margin:.8em 0 0">จำไว้: 0! = 1 และ 1! = 1</p>
+      </div>
+    </div>
+
+    <div class="card rv">
+      <h3>เทคนิคตัดทอน: เศษส่วนของ factorial</h3>
+      <p>ไม่ต้องคูณออกมาทั้งหมด ให้กระจายตัวบนลงมาจนเจอ factorial ของตัวล่าง แล้วตัดทิ้งได้เลย</p>
+      <div class="chips" id="cxTabs" role="group" aria-label="เลือกตัวอย่าง"></div>
+      <div class="cx" id="cx"></div>
+      <div class="row">
+        <button class="btn red" id="cxNext" type="button">ขั้นต่อไป</button>
+        <button class="btn ghost" id="cxReset" type="button">เริ่มใหม่</button>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:28px">ระวัง จุดที่คนพลาดบ่อย</h3>
+    <div class="warn">
+      <div class="card rv"><div class="bad">3! + 4! ≠ 7!</div><p>หาค่าแต่ละตัวก่อนแล้วค่อยบวก: 3! + 4! = 6 + 24 = <b>30</b> แต่ 7! = 5,040</p></div>
+      <div class="card rv"><div class="bad">(2 + 3)! ≠ 2! + 3!</div><p>ทำในวงเล็บก่อน: (2 + 3)! = 5! = <b>120</b> แต่ 2! + 3! = 2 + 6 = 8</p></div>
+      <div class="card rv"><div class="bad">10! ÷ 5! ≠ 2!</div><p>ห้ามหารเลขข้างในตรง ๆ: 10! ÷ 5! = 10 × 9 × 8 × 7 × 6 = <b>30,240</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 basics -->
+<section class="sec alt" id="basics">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 2</p>
+      <h2>คำศัพท์ 3 คำที่ต้องรู้</h2>
+      <p class="lead">ทุกโจทย์ความน่าจะเป็นใช้แค่ 3 อย่างนี้ เข้าใจตรงนี้แล้วที่เหลือคือการนับ</p>
+    </div>
+    <div class="vocab">
+      <div class="card rv"><div class="sym">การทดลองสุ่ม</div><p style="margin-top:10px">การกระทำที่รู้ว่าผลลัพธ์ออกมาเป็นอะไรได้บ้าง แต่ทายไม่ได้ว่าครั้งนี้จะออกอะไร เช่น โยนเหรียญ ทอยลูกเต๋า</p></div>
+      <div class="card rv"><div class="sym">S · n(S)</div><p style="margin-top:10px"><b>แซมเปิลสเปซ</b> คือเซตของผลลัพธ์ที่เป็นไปได้<b>ทั้งหมด</b> ส่วน n(S) คือจำนวนสมาชิกใน S</p></div>
+      <div class="card rv"><div class="sym">E · n(E)</div><p style="margin-top:10px"><b>เหตุการณ์</b> คือส่วนหนึ่งของ S ที่โจทย์<b>สนใจ</b> (เป็นสับเซตของ S) ส่วน n(E) คือจำนวนสมาชิกใน E</p></div>
+    </div>
+
+    <div class="card rv" style="margin-top:18px">
+      <h3>ลองเลย: ทอยลูกเต๋า 1 ลูก</h3>
+      <p>S = {1, 2, 3, 4, 5, 6} ดังนั้น n(S) = 6 · แตะเงื่อนไขด้านล่างเพื่อดูว่าแต้มไหนอยู่ใน E</p>
+      <div class="sbox" id="sbox"></div>
+      <div class="chips" id="seChips" role="group" aria-label="เลือกเหตุการณ์"></div>
+      <div class="out" id="seOut" aria-live="polite"><p class="mute">ยังไม่ได้เลือกเหตุการณ์</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 formula -->
+<section class="sec" id="formula">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 3</p>
+      <h2>สูตรความน่าจะเป็น</h2>
+      <p class="lead">เมื่อผลลัพธ์ทุกแบบมีโอกาสเกิดเท่า ๆ กัน (เหรียญเที่ยงตรง ลูกเต๋าเที่ยงตรง) ใช้สูตรนี้ได้เลย</p>
+    </div>
+    <div class="card rv">
+      <div class="formula big">P(E) = <span class="fr"><span>n(E)</span><span>n(S)</span></span></div>
+      <div class="grid2" style="gap:10px">
+        <p class="out" style="margin:0"><b>n(E)</b> = จำนวนแบบที่เราสนใจ</p>
+        <p class="out" style="margin:0"><b>n(S)</b> = จำนวนแบบทั้งหมด</p>
+      </div>
+    </div>
+
+    <div class="card rv">
+      <h3>ค่าของ P(E) อยู่ระหว่าง 0 ถึง 1 เสมอ</h3>
+      <p>0 ≤ P(E) ≤ 1 · ถ้าคำนวณได้ติดลบหรือเกิน 1 แปลว่านับผิดแน่นอน แตะตัวอย่างเพื่อดูตำแหน่ง</p>
+      <div class="scale" id="scale">
+        <div class="pin" id="pin"><span id="pinLab">?</span></div>
+        <div class="t" style="left:0;transform:none;text-align:left"><b>0</b>เป็นไปไม่ได้</div>
+        <div class="t" style="left:50%"><b>½</b>ครึ่ง ๆ</div>
+        <div class="t" style="left:100%;transform:translateX(-100%);text-align:right"><b>1</b>แน่นอน</div>
+      </div>
+      <div class="chips" id="scChips" role="group" aria-label="ตัวอย่างค่าความน่าจะเป็น"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <h3>ทางลัด: เหตุการณ์ตรงข้าม</h3>
+        <div class="formula">P(ไม่เกิด E) = 1 − P(E)</div>
+        <p>โจทย์ที่มีคำว่า <span class="hl">“อย่างน้อย 1”</span> มักหาง่ายกว่าถ้าคิดจากแบบที่ <b>ไม่มีเลย</b> แล้วเอา 1 ลบ</p>
+        <p class="out">บุตร 2 คน: P(ไม่มีชายเลย) = <span class="fr"><span>1</span><span>4</span></span><br>ดังนั้น P(มีชายอย่างน้อย 1 คน) = 1 − <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>3</span><span>4</span></span></p>
+      </div>
+      <div class="card rv">
+        <h3>ลองโยนเหรียญจริง ๆ</h3>
+        <div class="coinwrap">
+          <div class="coin" id="coin">H</div>
+          <div>
+            <p style="margin:0" id="coinTxt">ยังไม่ได้โยน</p>
+            <p class="mute" style="margin:0;font-size:15px">H = หัว · T = ก้อย</p>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="meter" style="width:0"></span></div>
+        <p class="mute" style="font-size:15px">แถบเหลือง = สัดส่วนที่ออกหัว · เส้นประ = ½ ยิ่งโยนเยอะ ยิ่งเข้าใกล้ ½</p>
+        <div class="row">
+          <button class="btn red" type="button" data-toss="1">โยน 1 ครั้ง</button>
+          <button class="btn ghost" type="button" data-toss="100">+100</button>
+          <button class="btn ghost" type="button" data-toss="1000">+1000</button>
+          <button class="btn ghost" type="button" data-toss="0">ล้าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 tree -->
+<section class="sec alt" id="tree">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 4</p>
+      <h2>นับ S ให้ครบด้วยแผนภาพต้นไม้</h2>
+      <p class="lead">ถ้าการทดลองมีหลายขั้น ให้แตกกิ่งทีละขั้น จำนวนปลายกิ่ง = n(S) หรือคิดเร็ว ๆ ด้วยการ<b>คูณ</b>จำนวนแบบของแต่ละขั้น</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <div class="chips" id="tmChips" role="group" aria-label="เลือกการทดลอง"></div>
+        <svg class="tree" id="treeSvg" role="img" aria-label="แผนภาพต้นไม้"></svg>
+        <p class="mute" style="font-size:15px;margin:.6em 0 0">ช = ชาย · ญ = หญิง · H = หัว · T = ก้อย</p>
+      </div>
+      <div class="card rv">
+        <h3>เลือกเหตุการณ์</h3>
+        <div class="chips" id="teChips" role="group" aria-label="เลือกเหตุการณ์"></div>
+        <div class="out" id="tOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>สูตรนับ n(S) แบบเร็ว</h3>
+      <ul class="ns">
+        <li>เหรียญ 1 อัน <b>2</b></li>
+        <li>บุตร 2 คน (หรือเหรียญ 2 อัน) <b>4</b><small>2 × 2</small></li>
+        <li>บุตร 3 คน (หรือเหรียญ 3 อัน) <b>8</b><small>2 × 2 × 2</small></li>
+        <li>ลูกเต๋า 1 ลูก <b>6</b></li>
+        <li>เหรียญ 1 อัน กับลูกเต๋า 1 ลูก <b>12</b><small>2 × 6</small></li>
+        <li>ลูกเต๋า 2 ลูก <b>36</b><small>6 × 6</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 dice grid -->
+<section class="sec" id="dice">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 5</p>
+      <h2>ตารางลูกเต๋า 2 ลูก</h2>
+      <p class="lead">เขียนผลเป็นคู่อันดับ (ลูกที่ 1, ลูกที่ 2) มีทั้งหมด 6 × 6 = 36 แบบ <span class="hl">(1, 4) กับ (4, 1) นับเป็นคนละแบบ</span></p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <div class="dgrid" id="dgrid" aria-label="ตารางผลลัพธ์ลูกเต๋า 2 ลูก"></div>
+        <p class="mute" style="font-size:14px;margin:.6em 0 0">แถว = ลูกที่ 1 · คอลัมน์ = ลูกที่ 2</p>
+      </div>
+      <div class="card rv">
+        <h3>เลือกเหตุการณ์</h3>
+        <div class="chips" id="deChips" role="group" aria-label="เลือกเหตุการณ์"></div>
+        <label for="sumR" class="mute">หรือเลือกผลรวมเอง: <b id="sumLab">7</b></label>
+        <input type="range" id="sumR" min="2" max="12" value="7">
+        <div class="out" id="dOut" aria-live="polite"><p class="mute">แตะเหตุการณ์เพื่อไฮไลต์ในตาราง</p></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <h3>เหรียญ 1 อัน + ลูกเต๋า 1 ลูก</h3>
+        <p>n(S) = 2 × 6 = 12 · H = หัว, T = ก้อย</p>
+        <div class="dgrid cd" id="cgrid" aria-label="ตารางเหรียญกับลูกเต๋า"></div>
+      </div>
+      <div class="card rv">
+        <h3>เลือกเหตุการณ์</h3>
+        <div class="chips" id="ceChips" role="group" aria-label="เลือกเหตุการณ์"></div>
+        <div class="out" id="cOut" aria-live="polite"><p class="mute">แตะเหตุการณ์เพื่อไฮไลต์ในตาราง</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 examples -->
+<section class="sec alt" id="examples">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 6</p>
+      <h2>ทำโจทย์ในใบงานทีละขั้น</h2>
+      <p class="lead">ลองคิดเองก่อน แล้วค่อยกด “ขั้นต่อไป” เพื่อเช็กทีละบรรทัด</p>
+    </div>
+    <div class="grid2" id="exList"></div>
+  </div>
+</section>
+
+<!-- 7 quiz -->
+<section class="sec dark" id="quiz">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 7</p>
+      <h2>แบบฝึกหัด 15 ข้อ</h2>
+      <p class="lead">ข้อสอบจริงจะคล้ายแบบนี้ ตอบผิดได้ ระบบจะอธิบายให้ทันที ลำดับข้อสลับทุกครั้งที่เริ่มใหม่</p>
+    </div>
+    <div class="quiz rv" id="quizCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 8 summary -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 8</p>
+      <h2>สรุปก่อนเข้าห้องสอบ</h2>
+    </div>
+    <div class="sum">
+      <div class="card rv">
+        <h3>ทำโจทย์ความน่าจะเป็นใน 4 ขั้น</h3>
+        <ol class="steps4">
+          <li><div><b>เขียน S</b> ให้ครบทุกแบบ ใช้แผนภาพต้นไม้หรือตาราง</div></li>
+          <li><div><b>นับ n(S)</b> หรือใช้การคูณ เช่น 2 × 2 × 2 = 8</div></li>
+          <li><div><b>เขียน E และนับ n(E)</b> เลือกจาก S เฉพาะแบบที่ตรงเงื่อนไข</div></li>
+          <li><div><b>หาร n(E) ด้วย n(S)</b> แล้วทอนเศษส่วนให้ต่ำสุด</div></li>
+        </ol>
+      </div>
+      <div class="card rv">
+        <h3>สูตรที่ต้องจำ</h3>
+        <ul class="ns">
+          <li>n! = n × (n − 1) × … × 1 <b>n!</b></li>
+          <li>0! และ 1! <b>1</b></li>
+          <li>P(E) = n(E) ÷ n(S) <b>0 ถึง 1</b></li>
+          <li>P(ไม่เกิด E) <b>1 − P(E)</b></li>
+          <li>จำนวนเฉพาะบนลูกเต๋า <b>2, 3, 5</b><small>1 ไม่ใช่จำนวนเฉพาะ</small></li>
+          <li>เลขคู่บนลูกเต๋า <b>2, 4, 6</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">ทำไว้ทบทวนเรื่องความน่าจะเป็นของเหตุการณ์ (Probability of Event) · ทุกส่วนในหน้านี้ใช้ได้แบบออฟไลน์เมื่อโหลดแล้ว</p>
+  </div>
+</footer>
+
+<button id="up" type="button" aria-label="กลับขึ้นด้านบน">↑</button>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const P=(e,s)=>{
+  if(e===0) return `${F(0,s)} = 0`;
+  if(e===s) return `${F(e,s)} = 1`;
+  const g=gcd(e,s);
+  return g>1?`${F(e,s)} = ${F(e/g,s/g)}`:F(e,s);
+};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+const rnd=()=>1+Math.floor(Math.random()*6);
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const pipHTML=n=>Array.from({length:9},(_,i)=>`<i${PIPS[n].includes(i)?' class="on"':''}></i>`).join('');
+const die=(n,cls='')=>`<span class="die ${cls}" data-n="${n}" role="img" aria-label="แต้ม ${n}">${pipHTML(n)}</span>`;
+const setDie=(el,n)=>{el.dataset.n=n;el.innerHTML=pipHTML(n);el.setAttribute('aria-label','แต้ม '+n)};
+function chipGroup(box,items,onPick){
+  box.innerHTML=items.map((it,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}">${it[0]}</button>`).join('');
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));
+    onPick(items[+b.dataset.i],+b.dataset.i);
+  });
+}
+const unpress=box=>box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+
+/* hero dice */
+const d1=$('#d1'),d2=$('#d2'),hr=$('#heroRes');
+setDie(d1,3);setDie(d2,5);
+let rolling=false;
+$('#rollBtn').addEventListener('click',()=>{
+  if(rolling) return; rolling=true;
+  const a=rnd(),b=rnd();
+  [d1,d2].forEach(d=>{d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll')});
+  let t=0;
+  const iv=setInterval(()=>{
+    setDie(d1,rnd());setDie(d2,rnd());
+    if(++t>9||reduce){clearInterval(iv);setDie(d1,a);setDie(d2,b);hr.textContent=`ได้ (${a}, ${b}) · ผลรวม ${a+b}`;pop(hr);rolling=false}
+  },85);
+});
+
+/* factorial slider */
+const fn=$('#fn'),fchips=$('#fchips'),fval=$('#fval'),flab=$('#flab'),fnote=$('#fnote');
+const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+let shown=120,raf=0;
+function countTo(v){
+  cancelAnimationFrame(raf);
+  const from=shown,t0=performance.now(),d=reduce?1:650;
+  const step=t=>{
+    const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;
+    shown=Math.round(from+(v-from)*e);
+    fval.textContent=shown.toLocaleString('en-US');
+    if(k<1) raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+function renderF(){
+  const n=+fn.value; flab.textContent=n;
+  const parts=n===0?['1']:Array.from({length:n},(_,i)=>n-i);
+  fchips.innerHTML=`<span class="fl">${n}! =</span>`+parts.map((p,i)=>(i?`<span class="x" style="animation-delay:${i*55-25}ms">×</span>`:'')+`<span class="n" style="animation-delay:${i*55}ms">${p}</span>`).join('');
+  fnote.textContent=n===0?'0! = 1 เป็นข้อตกลง ดูเหตุผลในกล่องข้าง ๆ':n===1?'1! = 1 (มีแค่เลข 1 ตัวเดียว)':n>=8?'โตเร็วมาก! เพราะคูณเพิ่มทีละตัว':'n! คือการคูณ ไม่ใช่การบวก';
+  countTo(fact(n));
+}
+fn.addEventListener('input',renderF);
+renderF();
+
+/* cancel stepper */
+const CX=[
+  ['10! ÷ 7!',[`${F('10!','7!')}`,`= ${F('10 × 9 × 8 × 7!','7!')}`,`= ${F('10 × 9 × 8 × <s>7!</s>','<s>7!</s>')}`,'= 10 × 9 × 8 = <b class="red">720</b>']],
+  ['5! ÷ (3! 2!)',[`${F('5!','3! × 2!')}`,`= ${F('5 × 4 × 3!','3! × 2!')}`,`= ${F('5 × 4 × <s>3!</s>','<s>3!</s> × 2 × 1')}`,`= ${F('20','2')} = <b class="red">10</b>`]],
+  ['8! ÷ 6!',[`${F('8!','6!')}`,`= ${F('8 × 7 × 6!','6!')}`,`= ${F('8 × 7 × <s>6!</s>','<s>6!</s>')}`,'= 8 × 7 = <b class="red">56</b>']]
+];
+const cx=$('#cx'),cxNext=$('#cxNext');let cxi=0,cxs=1;
+function renderCX(){
+  cx.innerHTML=CX[cxi][1].map((s,i)=>`<div class="st${i<cxs?' show':''}">${s}</div>`).join('');
+  cxNext.disabled=cxs>=CX[cxi][1].length;
+  cxNext.style.opacity=cxNext.disabled?.4:1;
+}
+chipGroup($('#cxTabs'),CX,(it,i)=>{cxi=i;cxs=1;renderCX()});
+$('#cxTabs .chip').setAttribute('aria-pressed','true');
+cxNext.addEventListener('click',()=>{
+  if(cxs>=CX[cxi][1].length) return;
+  const st=cx.children[cxs++];
+  st.classList.add('show');
+  cxNext.disabled=cxs>=CX[cxi][1].length;cxNext.style.opacity=cxNext.disabled?.4:1;
+});
+$('#cxReset').addEventListener('click',()=>{cxs=1;renderCX()});
+renderCX();
+
+/* basics: S box */
+const sbox=$('#sbox'),seOut=$('#seOut');
+sbox.innerHTML=[1,2,3,4,5,6].map(n=>die(n,'m')).join('');
+const SE=[
+  ['แต้มคู่',n=>n%2===0,''],
+  ['จำนวนเฉพาะ',n=>[2,3,5].includes(n),'1 ไม่ใช่จำนวนเฉพาะ เพราะจำนวนเฉพาะต้องมีตัวหารที่เป็นบวก 2 ตัวพอดี'],
+  ['มากกว่า 4',n=>n>4,''],
+  ['ได้แต้ม 7',n=>n===7,'ลูกเต๋าไม่มีแต้ม 7 จึงเป็นเหตุการณ์ที่เป็นไปไม่ได้ E เป็นเซตว่าง'],
+  ['แต้มไม่เกิน 6',n=>n<=6,'ทุกแต้มอยู่ใน E จึงเป็นเหตุการณ์ที่เกิดขึ้นแน่นอน']
+];
+chipGroup($('#seChips'),SE,it=>{
+  sbox.classList.add('act');
+  const list=[];let k=0;
+  sbox.querySelectorAll('.die').forEach(d=>{
+    const n=+d.dataset.n,on=it[1](n);
+    d.style.transitionDelay=on?(k++*70)+'ms':'0ms';
+    d.classList.toggle('on',on);
+    if(on) list.push(n);
+  });
+  seOut.innerHTML=`<p>E = {${list.join(', ')||' '}} ${list.length?'':'(เซตว่าง)'}</p><p>n(E) = ${list.length} · n(S) = 6</p><p class="big">P(E) = ${P(list.length,6)}</p>${it[2]?`<p class="mute" style="font-size:15px">${it[2]}</p>`:''}`;
+  pop(seOut);
+});
+
+/* scale */
+const SC=[['ทอยลูกเต๋าได้ 7',0,1],['ทอยได้แต้ม 6',1,6],['บุตร 3 คน หญิงทั้งหมด',1,8],['โยนเหรียญได้หัว',1,2],['บุตร 2 คน มีชายอย่างน้อย 1',3,4],['บุตร 3 คน มีชายอย่างน้อย 1',7,8],['ทอยได้แต้มไม่เกิน 6',1,1]];
+const pin=$('#pin'),pinLab=$('#pinLab');
+chipGroup($('#scChips'),SC,it=>{
+  const v=it[1]/it[2];
+  pin.style.left=(v*100)+'%';
+  pinLab.innerHTML=v===0?'0':v===1?'1':`${it[1]}/${it[2]}`;
+});
+
+/* coin sim */
+let H=0,T=0;const coin=$('#coin'),coinTxt=$('#coinTxt'),meter=$('#meter');
+function coinUpdate(last){
+  const n=H+T;
+  if(!n){coinTxt.textContent='ยังไม่ได้โยน';meter.style.width='0';coin.textContent='H';return}
+  if(last) coin.textContent=last;
+  coinTxt.innerHTML=`โยน ${n.toLocaleString('en-US')} ครั้ง<br>หัว ${H.toLocaleString('en-US')} · ก้อย ${T.toLocaleString('en-US')} · สัดส่วนหัว <b>${(H/n).toFixed(3)}</b>`;
+  meter.style.width=(H/n*100)+'%';
+}
+$$('[data-toss]').forEach(b=>b.addEventListener('click',()=>{
+  const k=+b.dataset.toss;
+  if(!k){H=0;T=0;coinUpdate();return}
+  let last='H';
+  for(let i=0;i<k;i++){if(Math.random()<.5){H++;last='H'}else{T++;last='T'}}
+  coin.classList.remove('flip');void coin.offsetWidth;coin.classList.add('flip');
+  setTimeout(()=>coinUpdate(last),reduce?0:350);
+}));
+
+/* tree */
+const cnt=(s,c)=>[...s].filter(x=>x===c).length;
+const TM=[
+  ['บุตร 2 คน',{n:2,sym:['ช','ญ'],col:'คนที่',ev:[['ชายอย่างน้อย 1 คน',s=>s.includes('ช')],['ไม่มีชายเลย',s=>!s.includes('ช')],['คนโตเป็นชาย',s=>s[0]==='ช']]}],
+  ['บุตร 3 คน',{n:3,sym:['ช','ญ'],col:'คนที่',ev:[['ชาย 2 หญิง 1',s=>cnt(s,'ช')===2],['ชายอย่างน้อย 1 คน',s=>s.includes('ช')],['หญิงทั้งหมด',s=>!s.includes('ช')]]}],
+  ['เหรียญ 3 อัน',{n:3,sym:['H','T'],col:'อันที่',ev:[['หัว 2 อันพอดี',s=>cnt(s,'H')===2],['หัวอย่างน้อย 1 อัน',s=>s.includes('H')],['ก้อยทั้งหมด',s=>!s.includes('H')]]}]
+];
+const svg=$('#treeSvg'),tOut=$('#tOut');
+let tm=TM[0][1],leaves=[];
+function drawTree(){
+  const k=tm.n,L=2**k,rowH=k===2?46:34,top=30,W=340,x0=14,leafW=k===3?62:52;
+  const colW=(W-x0-leafW-16)/k,Ht=top+L*rowH+4;
+  const yOf=(lvl,j)=>top+(j+.5)*(2**(k-lvl))*rowH;
+  const pre=(j,lvl)=>Array.from({length:lvl},(_,i)=>tm.sym[(j>>(lvl-1-i))&1]).join('');
+  const st=reduce?0:.38;
+  let edges='',nodes='',lfs='',heads='';
+  leaves=[];
+  for(let lvl=1;lvl<=k;lvl++){
+    const x=x0+lvl*colW;
+    heads+=`<text class="hd" x="${x}" y="14" text-anchor="middle">${tm.col} ${lvl}</text>`;
+    for(let j=0;j<2**lvl;j++){
+      const p=pre(j,lvl),y=yOf(lvl,j),px=x0+(lvl-1)*colW,py=yOf(lvl-1,j>>1),mx=(px+x)/2;
+      edges+=`<path data-p="${p}" pathLength="1" style="animation-delay:${(lvl-1)*st}s" d="M${px} ${py}C${mx} ${py} ${mx} ${y} ${x} ${y}"/>`;
+      nodes+=`<g class="nd" data-p="${p}" style="animation-delay:${(lvl-1)*st+st*.7}s"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle">${p.slice(-1)}</text></g>`;
+      if(lvl===k){leaves.push(p);lfs+=`<text class="lf" data-p="${p}" x="${x+22}" y="${y}" dy=".35em" style="animation-delay:${k*st}s">${p}</text>`}
+    }
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
+  svg.innerHTML=heads+edges+`<circle class="root" cx="${x0}" cy="${yOf(0,0)}" r="5"/>`+nodes+lfs;
+  tOut.innerHTML=`<p>S = {${leaves.join(', ')}}</p><p class="big">n(S) = ${L}</p><p class="mute" style="font-size:15px">${Array(k).fill(2).join(' × ')} = ${L} · แตะเหตุการณ์ด้านบนเพื่อดู E</p>`;
+}
+function markTree(it){
+  const m=leaves.filter(it[1]);
+  svg.querySelectorAll('[data-p]').forEach(el=>{
+    const p=el.dataset.p;
+    el.classList.toggle('on',m.some(s=>s.startsWith(p)));
+  });
+  tOut.innerHTML=`<p><b>${it[0]}</b></p><p>S = {${leaves.join(', ')}} · n(S) = ${leaves.length}</p><p>E = {${m.join(', ')}}</p><p>n(E) = ${m.length}</p><p class="big">P(E) = ${P(m.length,leaves.length)}</p>`;
+  pop(tOut);
+}
+function setMode(i){tm=TM[i][1];drawTree();chipGroupReset(tm.ev)}
+function chipGroupReset(ev){
+  const old=$('#teChips'),fresh=old.cloneNode(false);old.replaceWith(fresh);
+  chipGroup(fresh,ev,markTree);
+}
+chipGroup($('#tmChips'),TM,(it,i)=>setMode(i));
+$('#tmChips .chip').setAttribute('aria-pressed','true');
+setMode(0);
+
+/* dice grid */
+const dgrid=$('#dgrid'),dOut=$('#dOut');
+let dh='<div class="h"></div>'+[1,2,3,4,5,6].map(n=>`<div class="h">${die(n,'s')}</div>`).join('');
+for(let a=1;a<=6;a++){dh+=`<div class="h">${die(a,'s')}</div>`;for(let b=1;b<=6;b++)dh+=`<div class="c" data-a="${a}" data-b="${b}">${a},${b}</div>`}
+dgrid.innerHTML=dh;
+const dcells=[...dgrid.querySelectorAll('.c')];
+function markGrid(cells,out,fn,label,nS,fmt){
+  const list=[];let k=0;
+  cells.forEach(c=>{
+    const on=fn(c);
+    c.style.transitionDelay=on?(k++*28)+'ms':'0ms';
+    c.classList.toggle('on',on);
+    if(on) list.push(fmt(c));
+  });
+  out.innerHTML=`<p><b>${label}</b></p><p>E = {${list.join(', ')}}</p><p>n(E) = ${list.length} · n(S) = ${nS}</p><p class="big">P(E) = ${P(list.length,nS)}</p>`;
+  pop(out);
+}
+const dfmt=c=>`(${c.dataset.a},${c.dataset.b})`;
+const DE=[
+  ['แต้มเหมือนกัน',(a,b)=>a===b],
+  ['ผลรวม = 5',(a,b)=>a+b===5],
+  ['ผลรวม = 7',(a,b)=>a+b===7],
+  ['ผลรวมมากกว่า 9',(a,b)=>a+b>9],
+  ['ลูกแรกเป็นเลขคู่',a=>a%2===0]
+];
+const deBox=$('#deChips');
+chipGroup(deBox,DE,it=>markGrid(dcells,dOut,c=>it[1](+c.dataset.a,+c.dataset.b),it[0],36,dfmt));
+const sumR=$('#sumR'),sumLab=$('#sumLab');
+sumR.addEventListener('input',()=>{
+  const s=+sumR.value;sumLab.textContent=s;unpress(deBox);
+  markGrid(dcells,dOut,c=>+c.dataset.a + +c.dataset.b===s,`ผลรวม = ${s}`,36,dfmt);
+});
+
+/* coin + die grid */
+const cgrid=$('#cgrid'),cOut=$('#cOut');
+let ch='<div class="h"></div>'+[1,2,3,4,5,6].map(n=>`<div class="h">${die(n,'s')}</div>`).join('');
+['H','T'].forEach(s=>{ch+=`<div class="h"><span class="minicoin">${s}</span></div>`;for(let b=1;b<=6;b++)ch+=`<div class="c" data-s="${s}" data-b="${b}">${s}${b}</div>`});
+cgrid.innerHTML=ch;
+const ccells=[...cgrid.querySelectorAll('.c')];
+const CE=[
+  ['ก้อย และแต้มคี่',(s,b)=>s==='T'&&b%2===1],
+  ['หน้าอะไรก็ได้ และแต้มคู่',(s,b)=>b%2===0],
+  ['หัว และแต้มมากกว่า 4',(s,b)=>s==='H'&&b>4],
+  ['ได้หัว',s=>s==='H']
+];
+chipGroup($('#ceChips'),CE,it=>markGrid(ccells,cOut,c=>it[1](c.dataset.s,+c.dataset.b),it[0],12,c=>c.dataset.s+c.dataset.b));
+
+/* worked examples */
+const EX=[
+  {t:'ข้อ 3',q:'สุ่มครอบครัวที่มีบุตร 2 คน จงหาความน่าจะเป็นที่ 3.1 มีบุตรชายอย่างน้อย 1 คน 3.2 ไม่มีบุตรชายเลย',s:[
+    'เขียน S ด้วยแผนภาพต้นไม้: S = {ชช, ชญ, ญช, ญญ} ดังนั้น n(S) = 4',
+    `3.1 E = {ชช, ชญ, ญช} → n(E) = 3 → P(E) = ${F(3,4)}`,
+    `3.2 E = {ญญ} → n(E) = 1 → P(E) = ${F(1,4)}`,
+    `<span class="tip">สังเกต ${F(3,4)} + ${F(1,4)} = 1 เพราะ “อย่างน้อย 1 ชาย” กับ “ไม่มีชายเลย” เป็นเหตุการณ์ตรงข้ามกัน</span>`]},
+  {t:'ข้อ 4',q:'โยนลูกเต๋า 1 ลูก จงหาความน่าจะเป็นที่ 4.1 ลูกเต๋าขึ้นแต้มคู่ 4.2 ลูกเต๋าขึ้นแต้มที่เป็นจำนวนเฉพาะ',s:[
+    'S = {1, 2, 3, 4, 5, 6} → n(S) = 6',
+    `4.1 E = {2, 4, 6} → n(E) = 3 → P(E) = ${P(3,6)}`,
+    `4.2 E = {2, 3, 5} → n(E) = 3 → P(E) = ${P(3,6)}`,
+    '<span class="tip">1 ไม่ใช่จำนวนเฉพาะ อย่าใส่ 1 ลงใน E</span>']},
+  {t:'ข้อ 5',q:'ทอดลูกเต๋า 2 ลูก 1 ครั้ง จงหาความน่าจะเป็นที่ 5.1 ได้แต้มเหมือนกัน 5.2 ผลรวมของแต้มเป็น 5',s:[
+    'S = {(1,1), (1,2), …, (6,6)} → n(S) = 6 × 6 = 36',
+    `5.1 E = {(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)} → n(E) = 6 → P(E) = ${P(6,36)}`,
+    `5.2 E = {(1,4), (2,3), (3,2), (4,1)} → n(E) = 4 → P(E) = ${P(4,36)}`,
+    '<span class="tip">(1,4) กับ (4,1) ต้องนับแยก เพราะลูกที่ 1 กับลูกที่ 2 เป็นคนละลูก</span>']},
+  {t:'ข้อ 6',q:'ครอบครัวหนึ่งมีบุตร 2 คน จงหาความน่าจะเป็นที่ 6.1 มีบุตรคนโตเป็นชาย 6.2 มีบุตรชายอย่างน้อย 1 คน',s:[
+    'S = {ชช, ชญ, ญช, ญญ} → n(S) = 4 (ตัวอักษรตัวแรก = คนโต)',
+    `6.1 E = {ชช, ชญ} → n(E) = 2 → P(E) = ${P(2,4)}`,
+    `6.2 E = {ชช, ชญ, ญช} → n(E) = 3 → P(E) = ${F(3,4)}`]},
+  {t:'ข้อ 7',q:'ครอบครัวหนึ่งมีบุตร 3 คน จงหาความน่าจะเป็นที่ 7.1 เป็นชาย 2 คน หญิง 1 คน 7.2 เป็นชายอย่างน้อย 1 คน',s:[
+    'S = {ชชช, ชชญ, ชญช, ชญญ, ญชช, ญชญ, ญญช, ญญญ} → n(S) = 2 × 2 × 2 = 8',
+    `7.1 E = {ชชญ, ชญช, ญชช} → n(E) = 3 → P(E) = ${F(3,8)}`,
+    `7.2 E = ทุกแบบยกเว้น ญญญ → n(E) = 7 → P(E) = ${F(7,8)}`,
+    `<span class="tip">ทางลัด: 1 − P(ญญญ) = 1 − ${F(1,8)} = ${F(7,8)}</span>`]},
+  {t:'ข้อ 8',q:'โยนเหรียญ 1 อัน แล้วทอดลูกเต๋า 1 ลูก จงหาความน่าจะเป็นที่ 8.1 เหรียญขึ้นก้อย แต้มเป็นจำนวนคี่ 8.2 เหรียญขึ้นหน้าอะไรก็ได้ แต้มเป็นจำนวนคู่',s:[
+    'S = {H1, H2, …, H6, T1, T2, …, T6} → n(S) = 2 × 6 = 12',
+    `8.1 E = {T1, T3, T5} → n(E) = 3 → P(E) = ${P(3,12)}`,
+    `8.2 E = {H2, H4, H6, T2, T4, T6} → n(E) = 6 → P(E) = ${P(6,12)}`]}
+];
+const exList=$('#exList');
+exList.innerHTML=EX.map((e,i)=>`<div class="card ex rv" data-i="${i}"><h3>${e.t}</h3><p class="q">${e.q}</p><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><button class="btn red" type="button" data-a="next">ขั้นต่อไป</button><button class="btn ghost" type="button" data-a="all">ดูเฉลยทั้งหมด</button></div></div>`).join('');
+exList.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b) return;
+  const card=b.closest('.ex'),lis=[...card.querySelectorAll('li')],nb=card.querySelector('[data-a=next]');
+  if(b.dataset.a==='all'){
+    const allShown=lis.every(l=>l.classList.contains('show'));
+    lis.forEach((l,i)=>{l.style.animationDelay=allShown?'0s':(i*.12)+'s';l.classList.toggle('show',!allShown)});
+    b.textContent=allShown?'ดูเฉลยทั้งหมด':'ซ่อนเฉลย';
+  } else {
+    const nx=lis.find(l=>!l.classList.contains('show'));
+    if(nx){nx.style.animationDelay='0s';nx.classList.add('show')}
+  }
+  const done=lis.every(l=>l.classList.contains('show'));
+  nb.disabled=done;nb.style.opacity=done?.4:1;
+  card.querySelector('[data-a=all]').textContent=done?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด';
+});
+
+/* quiz */
+const Q=[
+  {q:'6! มีค่าเท่าไร',o:['720','120','36','5,040'],w:'6! = 6 × 5 × 4 × 3 × 2 × 1 = 720'},
+  {q:`${F('8!','6!')} มีค่าเท่าไร`,o:['56','48','2','14'],w:'กระจาย 8! = 8 × 7 × 6! แล้วตัด 6! ทั้งบนและล่าง เหลือ 8 × 7 = 56'},
+  {q:'0! + 1! มีค่าเท่าไร',o:['2','1','0','ไม่มีค่า'],w:'0! = 1 และ 1! = 1 ดังนั้น 1 + 1 = 2'},
+  {q:`${F('4!','2! × 2!')} มีค่าเท่าไร`,o:['6','1','12','4'],w:'4! = 24 และ 2! × 2! = 2 × 2 = 4 ดังนั้น 24 ÷ 4 = 6'},
+  {q:'โยนเหรียญ 2 อัน ความน่าจะเป็นที่ได้หัวทั้งสองอัน',o:[F(1,4),F(1,2),F(1,3),F(3,4)],w:`S = {HH, HT, TH, TT} มี 4 แบบ ได้หัวทั้งคู่มีแบบเดียวคือ HH → ${F(1,4)}`},
+  {q:'โยนเหรียญ 3 อัน ความน่าจะเป็นที่ได้หัวอย่างน้อย 1 อัน',o:[F(7,8),F(3,8),F(1,8),F(1,2)],w:`n(S) = 2 × 2 × 2 = 8 แบบที่ไม่มีหัวเลยคือ TTT แบบเดียว จึงเหลือ 8 − 1 = 7 แบบ → ${F(7,8)}`},
+  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้มมากกว่า 4',o:[F(1,3),F(1,2),F(2,3),F(1,6)],w:`E = {5, 6} มี 2 แบบ จาก 6 แบบ → ${P(2,6)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 7',o:[F(1,6),F(7,36),F(1,12),F(1,9)],w:`E = {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)} มี 6 แบบ → ${P(6,36)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมเป็น 12',o:[F(1,36),F(1,12),F(1,6),'0'],w:`ผลรวม 12 มีแบบเดียวคือ (6,6) → ${F(1,36)}`},
+  {q:'โยนเหรียญ 1 อัน และทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่เหรียญขึ้นหัวและแต้มมากกว่า 4',o:[F(1,6),F(1,3),F(1,12),F(1,4)],w:`n(S) = 2 × 6 = 12, E = {H5, H6} → ${P(2,12)}`},
+  {q:'ทอยลูกเต๋า 1 ลูก ความน่าจะเป็นที่ได้แต้ม 7',o:['0','1',F(1,7),F(1,6)],w:'ลูกเต๋ามีแค่แต้ม 1–6 ไม่มีทางได้ 7 → n(E) = 0 → P(E) = 0 (เหตุการณ์ที่เป็นไปไม่ได้)'},
+  {q:'ครอบครัวหนึ่งมีบุตร 3 คน ความน่าจะเป็นที่เป็นหญิงทั้งหมด',o:[F(1,8),F(1,3),F(3,8),F(1,6)],w:`n(S) = 8 แบบที่เป็นหญิงทั้งหมดคือ ญญญ แบบเดียว → ${F(1,8)}`},
+  {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมไม่เกิน 3',o:[F(1,12),F(1,18),F(1,6),F(1,9)],w:`E = {(1,1), (1,2), (2,1)} มี 3 แบบ → ${P(3,36)}`},
+  {q:'กล่องมีลูกบอลสีแดง 3 ลูก สีน้ำเงิน 2 ลูก หยิบมา 1 ลูก ความน่าจะเป็นที่ได้สีแดง',o:[F(3,5),F(2,5),F(3,2),F(1,3)],w:`n(S) = 3 + 2 = 5 ลูก, n(E) = 3 → ${F(3,5)}`},
+  {q:'ข้อใด<b>เป็นค่าความน่าจะเป็นไม่ได้</b>',o:[F(5,4),'0','1',F(1,2)],w:`ความน่าจะเป็นต้องอยู่ระหว่าง 0 ถึง 1 เสมอ แต่ ${F(5,4)} มากกว่า 1`}
+];
+const qc=$('#quizCard');
+let order=[],qi=0,score=0,answered=false;
+function swap(fn){
+  if(reduce){fn();return}
+  qc.classList.add('out');
+  setTimeout(()=>{fn();qc.classList.remove('out','inr');void qc.offsetWidth;qc.classList.add('inr')},250);
+}
+function showQ(){
+  if(qi>=order.length){showEnd();return}
+  answered=false;
+  const it=Q[order[qi]];
+  const opts=shuffle(it.o.map((h,i)=>({h,ok:i===0})));
+  qc.innerHTML=`<p class="qm">ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน</p><div class="qbar"><span style="width:${qi/order.length*100}%"></span></div><h3 class="qq">${it.q}</h3><div class="opts">${opts.map(o=>`<button type="button" class="opt" data-ok="${o.ok?1:0}">${o.h}</button>`).join('')}</div><div id="qwhy"></div>`;
+}
+function showEnd(){
+  const n=order.length,r=score/n;
+  const msg=r>=.85?'พร้อมสอบแล้ว! ทบทวนบทที่ 8 อีกรอบก่อนนอน':r>=.6?'ดีมาก เหลือแค่ทวนข้อที่ผิดอีกนิด':'ไม่เป็นไร ลองย้อนอ่านบทที่ 3–5 แล้วทำใหม่อีกรอบ';
+  qc.innerHTML=`<p class="qm">ทำครบแล้ว</p><div class="qbar"><span style="width:100%"></span></div><div class="score">${score}/${n}</div><p>${msg}</p><button type="button" class="btn sun" id="qRestart">ทำใหม่ (สลับข้อ)</button>`;
+}
+function startQuiz(){order=shuffle(Q.map((_,i)=>i));qi=0;score=0;showQ()}
+qc.addEventListener('click',e=>{
+  if(e.target.closest('#qRestart')){swap(startQuiz);return}
+  if(e.target.closest('#qNext')){qi++;swap(showQ);return}
+  const b=e.target.closest('.opt');if(!b||answered) return;
+  answered=true;
+  const ok=b.dataset.ok==='1';
+  if(ok) score++;
+  qc.querySelectorAll('.opt').forEach(o=>{
+    if(o.dataset.ok==='1') o.classList.add('right');
+    else if(o===b) o.classList.add('wrong');
+    else o.classList.add('dim');
+  });
+  const it=Q[order[qi]];
+  qc.querySelector('#qwhy').innerHTML=`<div class="why"><p><b>${ok?'ถูกต้อง!':'ยังไม่ใช่'}</b> ${it.w}</p><button type="button" class="btn sun" id="qNext">${qi+1<order.length?'ข้อต่อไป':'ดูคะแนน'}</button></div>`;
+  qc.querySelector('.qm').textContent=`ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน`;
+});
+startQuiz();
+
+/* reveal on scroll */
+const rvEls=$$('.rv');
+if('IntersectionObserver' in window&&!reduce){
+  const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");if(en.target.contains(svg))drawTree();revealIO.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  rvEls.forEach(el=>revealIO.observe(el));
+} else rvEls.forEach(el=>el.classList.add('in'));
+
+/* toc highlight */
+const tocLinks=$$('.toc a');
+if('IntersectionObserver' in window){
+  const secIO=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){
+      const l=tocLinks.find(a=>a.getAttribute('href')==='#'+en.target.id);
+      tocLinks.forEach(a=>a.classList.toggle('cur',a===l));
+      if(l&&l.parentElement.scrollWidth>l.parentElement.clientWidth) l.parentElement.scrollTo({left:l.offsetLeft-40,behavior:reduce?'auto':'smooth'});
+    }
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main section').forEach(s=>secIO.observe(s));
+}
+
+/* progress bar + up button */
+const bar=$('#bar'),up=$('#up');let ticking=false;
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  bar.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;
+  up.classList.toggle('show',h.scrollTop>700);
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+up.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+onScroll();
+}
+</script>
+</body>
+</html>
