@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติวความน่าจะเป็น</title>
-<meta name="claude:search" content="บทเรียนภาษาไทยแบบโต้ตอบสำหรับทบทวนความน่าจะเป็นก่อนสอบ ตั้งแต่แฟกทอเรียล แซมเปิลสเปซ เหตุการณ์ ไปจนถึงสูตร P(E) = n(E)/n(S) มีลูกเต๋าให้ทอย แผนภาพต้นไม้ ตารางลูกเต๋า 2 ลูก ตัวอย่างโจทย์ทีละขั้น และแบบฝึกหัดพร้อมเฉลย หน้าตาเป็นแถบสีแดงสดกับลูกเต๋าสีขาว ออกแบบมาให้อ่านบนมือถือ">
+<meta name="claude:search" content="บทเรียนภาษาไทยแบบโต้ตอบสำหรับทบทวนก่อนสอบ เรื่องแฟกทอเรียล การเรียงสับเปลี่ยน การจัดหมู่ และความน่าจะเป็น มีช่องให้เติมทีละช่อง ตัวอักษรสีสำหรับคำที่มีตัวซ้ำ การเลือกคนเข้ากลุ่ม เส้นจับคู่ แผนภาพต้นไม้ ตารางลูกเต๋า โจทย์จากชีทพร้อมเฉลยทีละขั้น และแบบฝึกหัดที่มีภาพประกอบ หน้าตาเป็นแถบสีแดงสดกับลูกเต๋าสีขาว ออกแบบให้อ่านบนมือถือ">
 <meta name="theme-color" content="#e03b3b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,6 +271,92 @@ s::after{content:"";position:absolute;left:-6%;top:50%;height:3px;width:112%;bac
 .steps4 li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:18px}
 footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 
+/* counting: tiles, slots, people */
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{--c:#e03b3b;display:inline-grid;place-items:center;min-width:38px;height:42px;padding:0 7px;border-radius:10px;background:var(--c);color:#fff;font-family:Mitr,sans-serif;font-size:19px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.tile.s{min-width:28px;height:30px;font-size:15px;border-radius:8px;padding:0 5px}
+.tile.fix{outline:3px solid var(--ink);outline-offset:2px}
+.tile.used{opacity:.2;transform:scale(.8)}
+.tile.drop{animation:dropIn .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-34px) scale(.7)}}
+.tile sub{font-size:.55em;margin-left:1px}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.slot{min-width:66px;border:2px dashed var(--mute);border-radius:14px;padding:6px 8px;text-align:center;display:grid;justify-items:center;gap:2px;animation:chipIn .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+.slot .sf{min-height:44px;display:grid;place-items:center}
+.slot b{font-family:Mitr,sans-serif;font-size:26px;font-weight:500;color:var(--redt);line-height:1.1}
+.vis .slot .sf,.pic .slot .sf{display:none}
+.slot small{font-size:13px;color:var(--mute);line-height:1.3}
+.sx{font-family:Mitr,sans-serif;font-size:22px;color:var(--mute)}
+.sres{font-family:Mitr,sans-serif;font-size:30px;font-weight:500;color:var(--redt)}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pc{font-family:Mitr,sans-serif;font-size:15px;padding:4px 9px;border-radius:8px;background:var(--panel);animation:chipIn .35s backwards}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin-top:12px}
+.rc{background:var(--panel);border-radius:12px;padding:8px 10px;animation:chipIn .4s backwards}
+.rc b{font-family:Mitr,sans-serif;font-size:20px;font-weight:500;letter-spacing:.08em;display:block}
+.rc small{display:block;font-size:13px;color:var(--mute);line-height:1.6}
+.cnts{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.cnt{display:inline-flex;align-items:center;gap:6px;font-family:Mitr,sans-serif}
+.avs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.av{--c:#e03b3b;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:inline-grid;place-items:center;font-family:Mitr,sans-serif;font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);flex:none}
+.av.s{width:28px;height:28px;font-size:13px}
+.cstep{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:16px 0;align-items:start}
+.sn{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:Mitr,sans-serif}
+.ords{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ord{display:inline-flex;gap:2px;padding:4px;border-radius:10px;background:var(--panel);animation:chipIn .35s backwards;transition:box-shadow .4s}
+.ords.same .ord{box-shadow:0 0 0 3px var(--sun)}
+.glist{display:flex;flex-wrap:wrap;gap:6px}
+.gc{display:inline-flex;gap:2px;padding:5px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:44px;align-items:center;animation:chipIn .35s backwards;transition:border-color .2s,background .2s}
+.gc[aria-pressed=true]{border-color:var(--ink);background:var(--hi)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.dt{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-family:Mitr,sans-serif;animation:chipIn .4s backwards}
+.dt.keep{background:var(--red);color:#fff}
+.dt.drop{border:2px dashed var(--mute);color:var(--mute)}
+.hs{width:100%;max-width:300px;display:block;margin:6px auto}
+.hs path{stroke:var(--red);stroke-width:1.6;fill:none;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7;animation:draw .5s ease forwards}
+.hs circle{stroke:var(--card);stroke-width:2}
+.hs text{fill:#fff;font-family:Mitr,sans-serif;font-size:13px}
+.rcq{border-top:1px solid var(--line);padding:12px 0}
+.rcq p{margin:0 0 6px}
+.rcq .chip.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rcq .chip.no{background:var(--badbg);border-color:var(--red)}
+.rcw{font-size:15px;animation:stepIn .4s}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0}
+.cn{display:inline-grid;place-items:center;min-width:34px;height:38px;padding:0 9px;border-radius:10px;font-family:Mitr,sans-serif;font-size:17px;animation:chipIn .4s backwards}
+.cn.k{background:var(--red);color:#fff}
+.cn.r{background:var(--line);color:var(--ink)}
+.chain i{font-style:normal;color:var(--mute)}
+.bk{display:inline-block;padding:0 .35em;border-radius:8px;background:var(--hi);box-shadow:inset 0 0 0 2px var(--sun);font-family:Mitr,sans-serif;line-height:1.5}
+.bn{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .45em;border-inline:2px solid currentColor;border-radius:.7em;margin:0 .12em}
+.lines>p{margin:.3em 0;font-family:Mitr,sans-serif;font-size:19px}
+.js .rv .lines>p{opacity:0}
+.js .rv.in .lines>p{animation:lineIn .5s forwards}
+.rv.in .lines>p:nth-child(2){animation-delay:.5s}
+.rv.in .lines>p:nth-child(3){animation-delay:1s}
+.rv.in .lines>p:nth-child(4){animation-delay:1.5s}
+@keyframes lineIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.pic{margin:12px 0;display:grid;gap:10px}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.pg .ul{width:100%;margin:0}
+.pg .chip{min-width:46px;padding:0 12px}
+.pcard.swap>.ex{animation:stepIn .4s cubic-bezier(.2,.8,.2,1)}
+.pcard .ex{margin-bottom:0}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.flag{--c:#e03b3b;width:34px;height:42px;position:relative;display:inline-block;animation:chipIn .4s backwards}
+.flag::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:3px;background:var(--mute);border-radius:2px}
+.flag::after{content:"";position:absolute;left:6px;top:2px;width:27px;height:20px;background:var(--c);border-radius:2px 5px 5px 2px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25)}
+.bulb{--c:#e03b3b;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffaa,var(--c) 62%);box-shadow:0 0 12px var(--c);display:inline-block;animation:chipIn .4s backwards}
+.book{--c:#e03b3b;width:24px;height:36px;border-radius:3px 6px 6px 3px;background:var(--c);color:#fff;display:inline-grid;place-items:center;font-size:13px;font-family:Mitr,sans-serif;box-shadow:inset 4px 0 0 rgba(0,0,0,.22);animation:chipIn .4s backwards}
+.bgroup{display:inline-flex;gap:2px;padding:5px;border-radius:10px;background:var(--panel)}
+.vis .after{display:none}
+.vis.done .after{display:flex;flex-wrap:wrap;gap:6px}
+.dark .vis .slot{border-color:rgba(255,255,255,.4)}
+.dark .vis .slot small,.dark .vis .sx,.dark .vis .chain i{color:#cfc6e6}
+.dark .vis .slot b,.dark .vis .sres{color:var(--sun)}
+.dark .vis .cn.r{background:rgba(255,255,255,.16);color:#fff}
+.dark .vis .bk{background:rgba(255,200,61,.18);color:#fff}
+.dark .vis .gcq{background:rgba(255,255,255,.1)}
+.gcq{display:inline-flex;gap:2px;padding:4px;border-radius:10px;background:var(--panel);animation:chipIn .35s backwards}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -280,9 +366,9 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag">ชุดกิจกรรมที่ 4 · ความน่าจะเป็นของเหตุการณ์</span>
+      <span class="tag">การเรียงสับเปลี่ยน การจัดหมู่ และความน่าจะเป็น</span>
       <h1>ความน่าจะเป็น เริ่มจากศูนย์</h1>
-      <p class="lead">ทบทวนทุกเรื่องที่อยู่ในใบงาน ตั้งแต่ n! แซมเปิลสเปซ เหตุการณ์ จนถึงสูตร P(E) ทุกส่วนแตะลองเล่นได้ ลองทอยลูกเต๋าก่อนเลย</p>
+      <p class="lead">ทบทวนทุกเรื่องในชีท ตั้งแต่ n! การเรียงสับเปลี่ยน การจัดหมู่ ไปจนถึงสูตร P(E) ทุกส่วนแตะลองเล่นได้ ลองทอยลูกเต๋าก่อนเลย</p>
     </div>
     <div class="stage" aria-live="polite">
       <div class="pair" id="pair"><span class="die" id="d1" data-n="3"></span><span class="die" id="d2" data-n="5"></span></div>
@@ -295,13 +381,15 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 
 <nav class="toc scroll" aria-label="สารบัญ">
   <a href="#factorial">1 · แฟกทอเรียล</a>
-  <a href="#basics">2 · S กับ E</a>
-  <a href="#formula">3 · สูตร P(E)</a>
-  <a href="#tree">4 · แผนภาพต้นไม้</a>
-  <a href="#dice">5 · ลูกเต๋า 2 ลูก</a>
-  <a href="#examples">6 · โจทย์ใบงาน</a>
-  <a href="#quiz">7 · แบบฝึกหัด</a>
-  <a href="#summary">8 · สรุปก่อนสอบ</a>
+  <a href="#perm">2 · เรียงสับเปลี่ยน</a>
+  <a href="#comb">3 · จัดหมู่</a>
+  <a href="#basics">4 · S กับ E</a>
+  <a href="#formula">5 · สูตร P(E)</a>
+  <a href="#tree">6 · แผนภาพต้นไม้</a>
+  <a href="#dice">7 · ลูกเต๋า 2 ลูก</a>
+  <a href="#examples">8 · โจทย์ใบงาน</a>
+  <a href="#quiz">9 · แบบฝึกหัด</a>
+  <a href="#summary">10 · สรุปก่อนสอบ</a>
 </nav>
 
 <main>
@@ -355,6 +443,136 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
       <div class="card rv"><div class="bad">(2 + 3)! ≠ 2! + 3!</div><p>ทำในวงเล็บก่อน: (2 + 3)! = 5! = <b>120</b> แต่ 2! + 3! = 2 + 6 = 8</p></div>
       <div class="card rv"><div class="bad">10! ÷ 5! ≠ 2!</div><p>ห้ามหารเลขข้างในตรง ๆ: 10! ÷ 5! = 10 × 9 × 8 × 7 × 6 = <b>30,240</b></p></div>
     </div>
+
+    <div class="grid2" style="margin-top:28px">
+      <div class="card rv" id="fcommon">
+        <h3>เทคนิค: ดึงตัวร่วม เมื่อตัวบนมี + หรือ −</h3>
+        <p>ถ้ามีการบวกลบ <b>ห้ามตัดกับตัวล่างตรง ๆ</b> ให้หา factorial ที่เล็กที่สุด แล้วดึงออกมาเป็นก้อนเดียวกันก่อน</p>
+        <div class="out lines">
+          <p>8! − 6!</p>
+          <p>= 8 × 7 × <span class="bk">6!</span> − 1 × <span class="bk">6!</span></p>
+          <p>= <span class="bk">6!</span> × (56 − 1)</p>
+          <p>= <span class="bk">6!</span> × 55</p>
+        </div>
+        <p class="mute" style="font-size:15px;margin:.8em 0 0">ก้อนสีเหลืองคือตัวร่วม พอดึงออกมาแล้วค่อยเอาไปตัดกับตัวล่างได้</p>
+      </div>
+      <div class="card rv" id="fconv">
+        <h3>เทคนิค: เปลี่ยนผลคูณเป็นรูป n!</h3>
+        <p>ผลคูณที่ลดลงทีละ 1 คือ factorial ที่ขาดหาง ตัวบน = ตัวแรก! ตัวล่าง = ตัวที่อยู่ถัดจากตัวสุดท้าย!</p>
+        <div class="chain"><span class="cn k">12</span><i>×</i><span class="cn k">11</span><i>×</i><span class="cn k">10</span><i>×</i><span class="cn r">9 × 8 × … × 1 = 9!</span></div>
+        <div class="out lines">
+          <p>12! = 12 × 11 × 10 × <span class="bk">9!</span></p>
+          <p>ดังนั้น 12 × 11 × 10 = <span class="fr"><span>12!</span><span>9!</span></span></p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">โจทย์จากชีท: แฟกทอเรียล</h3>
+    <p class="rv mute">แตะเลขข้อเพื่อเปลี่ยนโจทย์ แล้วกด “ขั้นต่อไป” ดูทีละบรรทัด</p>
+    <div class="pset rv" id="setF"></div>
+  </div>
+</section>
+
+<!-- 2 permutation -->
+<section class="sec alt" id="perm">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 2</p>
+      <h2>การเรียงสับเปลี่ยน (Permutation)</h2>
+      <p class="lead">หยิบของมา<b>เรียง</b>โดยสนใจลำดับ สลับที่กันแล้วนับเป็นคนละแบบ เช่น 123 กับ 321 เป็นคนละจำนวน</p>
+    </div>
+    <div class="card rv">
+      <h3>เติมช่องทีละช่อง</h3>
+      <p>มีของ n ชิ้น เอามาเรียง r ช่อง ช่องแรกเลือกได้ n แบบ ช่องถัดไปเหลือน้อยลงทีละ 1 เพราะใช้แล้วหยิบออก แล้วเอาจำนวนแบบของทุกช่องมา<b>คูณ</b>กัน</p>
+      <div class="grid2" style="gap:4px 18px">
+        <label class="mute">ของทั้งหมด n = <b id="pnL">5</b><input type="range" id="pn" min="1" max="8" value="5"></label>
+        <label class="mute">เอามาเรียง r = <b id="prL">3</b><input type="range" id="pr" min="1" max="5" value="3"></label>
+      </div>
+      <p class="ul">ของที่มี</p>
+      <div class="tiles" id="pPool"></div>
+      <p class="ul" style="margin-top:16px">ช่องที่ต้องเติม (เลขสีแดง = จำนวนตัวเลือกของช่องนั้น)</p>
+      <div id="pSlots"></div>
+      <p class="formula" id="pForm" style="font-size:clamp(18px,4.8vw,24px)"></p>
+      <div class="row">
+        <button class="btn red" id="pTry" type="button">ลองหยิบ 1 แบบ</button>
+        <button class="btn ghost" id="pAll" type="button">ดูทุกแบบ</button>
+      </div>
+      <p id="pMsg" style="margin:.8em 0 0"></p>
+      <div class="plist" id="pList" hidden></div>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>สูตร</h3>
+        <div class="formula big">P<sub>n,r</sub> = <span class="fr"><span>n!</span><span>(n − r)!</span></span></div>
+        <p>อาจเขียนเป็น <sup>n</sup>P<sub>r</sub> หรือ P(n, r) ก็ได้ ใช้เมื่อของ n ชิ้นแตกต่างกันทั้งหมด และ 1 ≤ r ≤ n</p>
+        <p class="out" style="margin-top:0">เรียง<b>ครบทุกชิ้น</b> (r = n): P<sub>n,n</sub> = <span class="fr"><span>n!</span><span>0!</span></span> = <b>n!</b><br>เช่น เรียงคน 4 คนเป็นแถว = 4! = 24 แบบ</p>
+        <span class="tip">สูตรนี้ก็คือ n × (n − 1) × … คูณลงมา r ตัว เหมือนการเติมช่องด้านบนเป๊ะ</span>
+      </div>
+      <div class="card rv" id="rep">
+        <h3>ถ้ามีของซ้ำกัน</h3>
+        <p>ของที่หน้าตาเหมือนกัน สลับกันเองแล้วได้แบบเดิม จึงต้อง<b>หาร</b>ด้วย factorial ของจำนวนที่ซ้ำ</p>
+        <div class="formula big"><span class="fr"><span>n!</span><span>a! × b! × c! × …</span></span></div>
+        <p class="mute" style="font-size:15px">n = จำนวนของทั้งหมด · a, b, c = จำนวนของแต่ละชนิดที่ซ้ำกัน</p>
+        <span class="tip">ใช้กับคำที่มีตัวอักษรซ้ำ ธงสีเดียวกัน หลอดไฟสีเดียวกัน</span>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>ดูให้เห็นกับตา: ทำไมของซ้ำต้องหาร</h3>
+      <div class="chips" id="repChips" role="group" aria-label="เลือกคำ"></div>
+      <div id="repOut"></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">โจทย์จากชีท: การเรียงสับเปลี่ยน</h3>
+    <p class="rv mute">แตะเลขข้อเพื่อเปลี่ยนโจทย์</p>
+    <div class="pset rv" id="setP"></div>
+  </div>
+</section>
+
+<!-- 3 combination -->
+<section class="sec" id="comb">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 3</p>
+      <h2>การจัดหมู่ (Combination)</h2>
+      <p class="lead"><b>เลือก</b>ของมาเป็นกลุ่ม โดย<b>ไม่สนใจลำดับ</b> เลือก A แล้ว B กับเลือก B แล้ว A ได้กลุ่มเดียวกัน</p>
+    </div>
+    <div class="card rv">
+      <h3>เลือกคนเข้ากลุ่ม: ทำไมต้องหารด้วย r!</h3>
+      <div class="grid2" style="gap:4px 18px">
+        <label class="mute">คนทั้งหมด n = <b id="cnL">5</b><input type="range" id="cn" min="2" max="7" value="5"></label>
+        <label class="mute">เลือกมา r = <b id="crL">3</b><input type="range" id="cr" min="1" max="5" value="3"></label>
+      </div>
+      <div class="avs" id="cPeople"></div>
+      <div id="cSteps"></div>
+      <p class="ul">กลุ่มทั้งหมด · แตะกลุ่มไหนก็ได้เพื่อดูว่ามันถูกนับซ้ำกี่ครั้ง</p>
+      <div class="glist" id="cList"></div>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>สูตร</h3>
+        <div class="formula" style="font-size:clamp(24px,6.5vw,34px)"><sup>n</sup>C<sub>r</sub> = <span class="bn"><span>n</span><span>r</span></span> = <span class="fr"><span>n!</span><span>(n − r)! r!</span></span></div>
+        <p>อ่านว่า “n เลือก r” · ก็คือ P<sub>n,r</sub> ÷ r! (เอาแบบเรียง มาหารจำนวนครั้งที่นับซ้ำ)</p>
+        <p class="ul">สมบัติช่วยคิดเร็ว</p>
+        <div class="formula"><span class="bn"><span>10</span><span>7</span></span> = <span class="bn"><span>10</span><span>3</span></span></div>
+        <div class="dots" id="symDots"></div>
+        <p class="mute" style="font-size:15px;text-align:center">เลือก<b class="red">เอา</b> 7 คน ก็คือการเลือก<b>ทิ้ง</b> 3 คน จำนวนวิธีจึงเท่ากัน</p>
+      </div>
+      <div class="card rv">
+        <h3>ถ่ายรูปคู่ / จับมือ = เลือก 2 คน</h3>
+        <label class="mute">จำนวนคน = <b id="hnL">6</b><input type="range" id="hn" min="2" max="12" value="6"></label>
+        <svg class="hs" id="hsSvg" viewBox="0 0 300 300" role="img" aria-label="เส้นเชื่อมทุกคู่"></svg>
+        <div class="out" id="hsOut"></div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>เรียง (P) หรือ เลือก (C)?</h3>
+      <p>ถามตัวเองว่า <span class="hl">“ถ้าสลับลำดับแล้ว ได้ผลต่างจากเดิมไหม”</span> ต่าง → เรียงสับเปลี่ยน · เหมือนเดิม → จัดหมู่</p>
+      <div id="rcGame"></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">โจทย์จากชีท: การจัดหมู่</h3>
+    <p class="rv mute">แตะเลขข้อเพื่อเปลี่ยนโจทย์</p>
+    <div class="pset rv" id="setC"></div>
   </div>
 </section>
 
@@ -362,7 +580,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec alt" id="basics">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 2</p>
+      <p class="num">บทที่ 4</p>
       <h2>คำศัพท์ 3 คำที่ต้องรู้</h2>
       <p class="lead">ทุกโจทย์ความน่าจะเป็นใช้แค่ 3 อย่างนี้ เข้าใจตรงนี้แล้วที่เหลือคือการนับ</p>
     </div>
@@ -386,7 +604,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec" id="formula">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 3</p>
+      <p class="num">บทที่ 5</p>
       <h2>สูตรความน่าจะเป็น</h2>
       <p class="lead">เมื่อผลลัพธ์ทุกแบบมีโอกาสเกิดเท่า ๆ กัน (เหรียญเที่ยงตรง ลูกเต๋าเที่ยงตรง) ใช้สูตรนี้ได้เลย</p>
     </div>
@@ -444,7 +662,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec alt" id="tree">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 4</p>
+      <p class="num">บทที่ 6</p>
       <h2>นับ S ให้ครบด้วยแผนภาพต้นไม้</h2>
       <p class="lead">ถ้าการทดลองมีหลายขั้น ให้แตกกิ่งทีละขั้น จำนวนปลายกิ่ง = n(S) หรือคิดเร็ว ๆ ด้วยการ<b>คูณ</b>จำนวนแบบของแต่ละขั้น</p>
     </div>
@@ -478,7 +696,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec" id="dice">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 5</p>
+      <p class="num">บทที่ 7</p>
       <h2>ตารางลูกเต๋า 2 ลูก</h2>
       <p class="lead">เขียนผลเป็นคู่อันดับ (ลูกที่ 1, ลูกที่ 2) มีทั้งหมด 6 × 6 = 36 แบบ <span class="hl">(1, 4) กับ (4, 1) นับเป็นคนละแบบ</span></p>
     </div>
@@ -515,7 +733,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec alt" id="examples">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 6</p>
+      <p class="num">บทที่ 8</p>
       <h2>โจทย์ในใบงาน ใช้อะไรบ้าง</h2>
       <p class="lead">ทุกข้อจากใบงานและสมุด แต่ละข้อบอกว่าต้องใช้ความรู้อะไร (แตะป้ายสีแดงเพื่อกลับไปอ่านบทนั้น) คำในโจทย์แปลว่าอะไร แล้วค่อยกด “ขั้นต่อไป” ดูเฉลยทีละบรรทัด</p>
     </div>
@@ -527,8 +745,8 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec dark" id="quiz">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 7</p>
-      <h2>แบบฝึกหัด 15 ข้อ</h2>
+      <p class="num">บทที่ 9</p>
+      <h2 id="quizTitle">แบบฝึกหัด</h2>
       <p class="lead">ข้อสอบจริงจะคล้ายแบบนี้ ตอบผิดได้ ระบบจะอธิบายให้ทันที ลำดับข้อสลับทุกครั้งที่เริ่มใหม่</p>
     </div>
     <div class="quiz rv" id="quizCard" aria-live="polite"></div>
@@ -539,7 +757,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 <section class="sec" id="summary">
   <div class="wrap">
     <div class="rv">
-      <p class="num">บทที่ 8</p>
+      <p class="num">บทที่ 10</p>
       <h2>สรุปก่อนเข้าห้องสอบ</h2>
     </div>
     <div class="sum">
@@ -563,6 +781,27 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
           <li>เลขคู่บนลูกเต๋า <b>2, 4, 6</b></li>
         </ul>
       </div>
+      <div class="card rv">
+        <h3>นับวิธี: เรียง หรือ เลือก</h3>
+        <p>ถามตัวเองว่า <span class="hl">สลับลำดับแล้วได้ผลต่างไหม</span> ต่าง → เรียง (P) · เหมือนเดิม → เลือก (C)</p>
+        <ul class="ns">
+          <li>เรียง r จาก n (สนลำดับ) <b>P<sub>n,r</sub> = <span class="fr"><span>n!</span><span>(n − r)!</span></span></b></li>
+          <li>เรียงครบทุกชิ้น <b>n!</b></li>
+          <li>เรียงของที่มีซ้ำ <b><span class="fr"><span>n!</span><span>a! b! c!</span></span></b><small>เช่น STATISTICS = 10! ÷ (3! 3! 2!)</small></li>
+          <li>เลือก r จาก n (ไม่สนลำดับ) <b><span class="bn"><span>n</span><span>r</span></span> = <span class="fr"><span>n!</span><span>(n − r)! r!</span></span></b></li>
+          <li>เลือกเอา = เลือกทิ้ง <b><span class="bn"><span>n</span><span>r</span></span> = <span class="bn"><span>n</span><span>n − r</span></span></b></li>
+          <li>รูปคู่ / จับมือ n คน <b><span class="fr"><span>n(n − 1)</span><span>2</span></span></b></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>แฟกทอเรียล: เทคนิคที่ต้องใช้บ่อย</h3>
+        <ul class="ns">
+          <li>เศษส่วน: กระจายตัวบนจนเจอตัวล่างแล้วตัด <b>10!/7! = 720</b></li>
+          <li>มี + หรือ − ข้างบน: ดึงตัวเล็กสุดออกมาก่อน <b>8! − 6! = 55 × 6!</b></li>
+          <li>เปลี่ยนผลคูณเป็น n! <b>12 × 11 × 10 = <span class="fr"><span>12!</span><span>9!</span></span></b></li>
+          <li>ทำในวงเล็บก่อน <b>(5 − 3)! = 2!</b></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -570,7 +809,7 @@ footer{background:var(--red);color:#fff;padding:30px 0 90px;font-size:15px}
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">ทำไว้ทบทวนเรื่องความน่าจะเป็นของเหตุการณ์ (Probability of Event) · ทุกส่วนในหน้านี้ใช้ได้แบบออฟไลน์เมื่อโหลดแล้ว</p>
+    <p style="margin:0">ทำไว้ทบทวนเรื่องแฟกทอเรียล การเรียงสับเปลี่ยน การจัดหมู่ และความน่าจะเป็น · ทุกส่วนในหน้านี้ใช้ได้แบบออฟไลน์เมื่อโหลดแล้ว</p>
   </div>
 </footer>
 
@@ -691,12 +930,56 @@ chipGroup($('#seChips'),SE,it=>{
   pop(seOut);
 });
 
+/* counting helpers */
+const PAL=['#e03b3b','#2f6fd6','#e3a008','#1f9d6b','#8a4fd6','#d94f96','#0fa3b1','#7a6a58','#3c8d2f','#c4512a','#5161c9','#b5462f'];
+const PPL='ABCDEFGHIJKL';
+const fmt=n=>n.toLocaleString('en-US');
+const tile=(t,c,cls='')=>`<span class="tile ${cls}" style="--c:${c}"><span>${t}</span></span>`;
+const av=(i,cls='')=>`<span class="av ${cls}" style="--c:${PAL[i%PAL.length]}">${PPL[i]}</span>`;
+const bk=t=>`<span class="bk">${t}</span>`;
+const binom=(n,r)=>`<span class="bn"><span>${n}</span><span>${r}</span></span>`;
+const fall=(n,r)=>{let p=1;for(let i=0;i<r;i++)p*=n-i;return p};
+const perms=(a,r)=>r?a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)],r-1).map(p=>[x,...p])):[[]];
+const combs=(a,r)=>r?a.flatMap((x,i)=>combs(a.slice(i+1),r-1).map(c=>[x,...c])):[[]];
+function slotsHTML(nums,labels,quiz){
+  const tot=nums.reduce((a,b)=>a*b,1);
+  return `<div class="slots">${nums.map((n,i)=>`${i?'<span class="sx">×</span>':''}<div class="slot" style="animation-delay:${i*120}ms"><span class="sf"></span><b>${n}</b><small>${labels[i]}</small></div>`).join('')}<span class="sx">=</span><b class="sres">${quiz?`<b class="qm2">?</b><b class="ans">${fmt(tot)}</b>`:fmt(tot)}</b></div>`;
+}
+function wordTiles(w,fix=[],keys){
+  const ch=[...w];keys=keys||[...new Set(ch)];
+  return `<div class="tiles">${ch.map((c,i)=>tile(c,PAL[keys.indexOf(c)%PAL.length],fix.includes(i)?'fix':'')).join('')}</div>`;
+}
+function wordCounts(w,keys){
+  const ch=[...w];keys=keys||[...new Set(ch)];
+  return `<div class="cnts">${keys.filter(k=>ch.includes(k)).map(k=>`<span class="cnt">${tile(k,PAL[keys.indexOf(k)%PAL.length],'s')} × ${ch.filter(c=>c===k).length}</span>`).join('')}</div>`;
+}
+const chainHTML=(keep,rest,quiz)=>`<div class="chain">${keep.map((x,i)=>`<span class="cn k" style="animation-delay:${i*90}ms">${x}</span>`).join('<i>×</i>')}<i>×</i><span class="cn r">${quiz?`<b class="qm2">?</b><b class="ans">${rest}</b>`:rest}</span></div>`;
+const factRow=(n,lab)=>`<div class="chain"><span class="cn r">${lab||n+'!'}</span><i>=</i>${Array.from({length:n},(_,i)=>`<span class="cn k" style="animation-delay:${i*70}ms">${n-i}</span>`).join('<i>×</i>')}</div>`;
+const things=(cls,colors)=>`<div class="row2">${colors.map((c,i)=>`<span class="${cls}" style="--c:${c};animation-delay:${i*70}ms"></span>`).join('')}</div>`;
+const books=n=>`<div class="row2">${[...Array(n)].map((_,i)=>`<span class="book" style="--c:${PAL[i%PAL.length]};animation-delay:${i*60}ms">${i+1}</span>`).join('')}</div>`;
+const dots=(n,k)=>`<div class="dots">${[...Array(n)].map((_,i)=>`<span class="dt ${i<k?'keep':'drop'}" style="animation-delay:${i*50}ms">${i+1}</span>`).join('')}</div><p class="mute" style="font-size:14px;margin:0;text-align:center">สีแดง = เลือก ${k} · เส้นประ = ไม่ได้เลือก ${n-k}</p>`;
+function hsSVG(n,stagger=true){
+  const R=112,c=150,pts=[...Array(n)].map((_,i)=>[c+R*Math.sin(2*Math.PI*i/n),c-R*Math.cos(2*Math.PI*i/n)]);
+  const tot=n*(n-1)/2,step=Math.min(60,1600/Math.max(tot,1));let ls='',k=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)ls+=`<path pathLength="1" style="animation-delay:${stagger&&!reduce?Math.round((k++)*step):0}ms" d="M${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}L${pts[j][0].toFixed(1)} ${pts[j][1].toFixed(1)}"/>`;
+  return ls+pts.map(([x,y],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="${PAL[i%PAL.length]}"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" dy=".35em" text-anchor="middle">${PPL[i]}</text>`).join('');
+}
+
 /* pictures: draw S, light up E */
 const gen=(sym,n)=>n?gen(sym,n-1).flatMap(p=>sym.map(c=>p+c)):[''];
 const coinsH=s=>`<span class="grp">${[...s].map(c=>`<span class="mc">${c}</span>`).join('')}</span>`;
 const kidsH=s=>`<span class="grp">${[...s].map(c=>`<span class="kid ${c==='ช'?'kb':'kg'}">${c}</span>`).join('')}</span>`;
 function vis(v){
   let items=[],cls='';
+  if(v.t==='slots') return {html:`<div class="vis"><p class="vh">${v.lab}</p>${slotsHTML(v.nums,v.labels,true)}<p class="vc">${v.cap}</p></div>`};
+  if(v.t==='tiles') return {html:`<div class="vis"><p class="vh">ตัวอักษรทั้งหมด ${[...v.w].length} ตัว · สีเดียวกัน = ตัวซ้ำ</p>${wordTiles(v.w)}${wordCounts(v.w)}<p class="vc">${v.cap}</p></div>`};
+  if(v.t==='chain') return {html:`<div class="vis"><p class="vh">มองให้เป็น factorial ที่ขาดหาง</p>${chainHTML(v.keep,v.rest,true)}<p class="vc">${v.cap}</p></div>`};
+  if(v.t==='pick'){
+    const gs=combs([...Array(v.n).keys()],v.r);
+    return {html:`<div class="vis"><p class="vh">คนทั้งหมด ${v.n} คน</p><div class="avs" style="margin:0">${[...Array(v.n)].map((_,i)=>av(i)).join('')}</div><div class="after" style="margin-top:10px">${gs.map((g,i)=>`<span class="gcq" style="animation-delay:${i*70}ms">${g.map(x=>av(x,'s')).join('')}</span>`).join('')}</div><p class="vc">${v.cap}</p></div>`};
+  }
+  if(v.t==='blocks') return {html:`<div class="vis"><p class="vh">ตัวบนมีบวก ต้องดึงตัวร่วมออกก่อน</p><div class="after" style="flex-direction:column;font-family:Mitr,sans-serif;font-size:18px"><span>12! + 11! = 12 × ${bk('11!')} + 1 × ${bk('11!')}</span><span>= 13 × ${bk('11!')}</span></div><p class="vc">หารด้วย 11! แล้วก้อนสีเหลืองตัดกันหมด เหลือ 13</p></div>`};
+  if(v.t==='sym') return {html:`<div class="vis"><p class="vh">คน 10 คน เลือกมา 7 คน</p><div class="its">${[...Array(10)].map((_,i)=>`<span class="it" data-e="${i<7?1:0}">${i+1}</span>`).join('')}</div><p class="vc">ไฮไลต์ = 7 คนที่เลือก · ที่จาง = 3 คนที่ถูกทิ้ง เลือกเอา 7 จึงเท่ากับเลือกทิ้ง 3</p></div>`};
   if(v.t==='frac'){
     const k=v.bot.length?v.bot[0]:0;
     const top=Array.from({length:v.top},(_,i)=>v.top-i).map(n=>`<span class="it fc" data-x="${n<=k?1:0}" data-e="1">${n}</span>`).join('<i>×</i>');
@@ -944,22 +1227,264 @@ const EX=[
     `8.1 E = {T1, T3, T5} → n(E) = 3 → P(E) = ${P(3,12)}`,
     `8.2 E = {H2, H4, H6, T2, T4, T6} → n(E) = 6 → P(E) = ${P(6,12)}`]}
 ];
+const exHTML=(e,cls='')=>`<div class="card ex ${cls}"><h3>${e.t}</h3><p class="q">${e.q}</p>${e.pic?`<div class="pic">${e.pic}</div>`:''}${e.u||e.k?`<div class="use">${e.u?`<p class="ul">ต้องใช้ความรู้</p><div class="tags">${e.u.map(([l,h])=>`<a class="tag2" href="${h}">${l}</a>`).join('')}</div>`:''}${e.k?`<p class="ul">คำสำคัญในโจทย์</p>${e.k.map(x=>`<p class="kw">${x}</p>`).join('')}`:''}</div>`:''}<p class="ul" style="margin-top:14px">เฉลยทีละขั้น</p><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><button class="btn red" type="button" data-a="next">ขั้นต่อไป</button><button class="btn ghost" type="button" data-a="all">ดูเฉลยทั้งหมด</button></div></div>`;
+function bindSteps(box){
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-a]');if(!b) return;
+    const card=b.closest('.ex'),lis=[...card.querySelectorAll('ol>li')],nb=card.querySelector('[data-a=next]');
+    if(b.dataset.a==='all'){
+      const allShown=lis.every(l=>l.classList.contains('show'));
+      lis.forEach((l,i)=>{l.style.animationDelay=allShown?'0s':(i*.12)+'s';l.classList.toggle('show',!allShown)});
+    } else {
+      const nx=lis.find(l=>!l.classList.contains('show'));
+      if(nx){nx.style.animationDelay='0s';nx.classList.add('show')}
+    }
+    const done=lis.every(l=>l.classList.contains('show'));
+    nb.disabled=done;nb.style.opacity=done?.4:1;
+    card.querySelector('[data-a=all]').textContent=done?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด';
+  });
+}
 const exList=$('#exList');
-exList.innerHTML=EX.map((e,i)=>`<div class="card ex rv" data-i="${i}"><h3>${e.t}</h3><p class="q">${e.q}</p><div class="use"><p class="ul">ต้องใช้ความรู้</p><div class="tags">${e.u.map(([l,h])=>`<a class="tag2" href="${h}">${l}</a>`).join('')}</div><p class="ul">คำสำคัญในโจทย์</p>${e.k.map(x=>`<p class="kw">${x}</p>`).join('')}</div><p class="ul" style="margin-top:14px">เฉลยทีละขั้น</p><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><button class="btn red" type="button" data-a="next">ขั้นต่อไป</button><button class="btn ghost" type="button" data-a="all">ดูเฉลยทั้งหมด</button></div></div>`).join('');
-exList.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');if(!b) return;
-  const card=b.closest('.ex'),lis=[...card.querySelectorAll('li')],nb=card.querySelector('[data-a=next]');
-  if(b.dataset.a==='all'){
-    const allShown=lis.every(l=>l.classList.contains('show'));
-    lis.forEach((l,i)=>{l.style.animationDelay=allShown?'0s':(i*.12)+'s';l.classList.toggle('show',!allShown)});
-    b.textContent=allShown?'ดูเฉลยทั้งหมด':'ซ่อนเฉลย';
-  } else {
-    const nx=lis.find(l=>!l.classList.contains('show'));
-    if(nx){nx.style.animationDelay='0s';nx.classList.add('show')}
-  }
-  const done=lis.every(l=>l.classList.contains('show'));
-  nb.disabled=done;nb.style.opacity=done?.4:1;
-  card.querySelector('[data-a=all]').textContent=done?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด';
+exList.innerHTML=EX.map(e=>exHTML(e,'rv')).join('');
+bindSteps(exList);
+
+/* problem sets from the sheets */
+function renderSet(box,groups){
+  const all=[];
+  box.innerHTML=groups.map(g=>`<div class="pg"><p class="ul">${g.g}</p>${g.items.map(p=>{all.push({...p,t:`${g.g} · ข้อ ${p.b}`});return `<button type="button" class="chip" aria-pressed="false" data-i="${all.length-1}">${p.b}</button>`}).join('')}</div>`).join('')+'<div class="pcard"></div>';
+  const card=box.querySelector('.pcard'),chips=[...box.querySelectorAll('.pg .chip')];
+  const show=i=>{
+    chips.forEach((c,j)=>c.setAttribute('aria-pressed',i===j?'true':'false'));
+    card.innerHTML=exHTML(all[i]);
+    card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap');
+  };
+  box.addEventListener('click',e=>{const c=e.target.closest('.pg .chip');if(c) show(+c.dataset.i)});
+  bindSteps(card);show(0);
+}
+const UF=[['การตัดทอน','#factorial']],UD=[['ดึงตัวร่วม','#fcommon'],['การตัดทอน','#factorial']],UV=[['เปลี่ยนผลคูณเป็น n!','#fconv']];
+const KV='ตัวแรก (มากสุด) เป็นตัวบน! ส่วนตัวล่าง! คือตัวที่อยู่ <b>ถัดจาก</b>ตัวสุดท้าย';
+const big=h=>`<p class="formula" style="font-size:clamp(17px,4.6vw,21px);padding:6px 0;margin:0">${h}</p>`;
+renderSet($('#setF'),[
+  {g:'ตัวอย่าง (จงหาค่าของ)',items:[
+    {b:'1',q:'3! 6!',u:[['นิยาม n!','#factorial']],k:['<b>3! 6!</b> เขียนติดกันแปลว่า<b>คูณ</b>กัน คือ 3! × 6!'],pic:factRow(3)+factRow(6),
+     s:['3! = 3 × 2 × 1 = 6','6! = 6 × 5 × 4 × 3 × 2 × 1 = 720','3! 6! = 6 × 720 = <b class="red">4,320</b>']},
+    {b:'2',q:'(5 − 3)! (7 − 2)!',u:[['ทำในวงเล็บก่อน','#factorial']],k:['ทำในวงเล็บก่อน แล้วค่อยใส่ !','<b>กับดัก:</b> (5 − 3)! ไม่ใช่ 5! − 3!'],pic:factRow(2,'(5 − 3)! = 2!')+factRow(5,'(7 − 2)! = 5!'),
+     s:['(5 − 3)! = 2! และ (7 − 2)! = 5!','= 2 × 120','= <b class="red">240</b>']},
+    {b:'3',q:F('8!','5! 3!'),u:UF,k:['กระจาย 8! (ตัวบน) ลงมาจนเจอ 5! แล้วตัดทิ้ง'],pic:chainHTML(['8','7','6'],'5!'),
+     s:[`= ${F('8 × 7 × 6 × <s>5!</s>','<s>5!</s> × 3 × 2 × 1')}`,`= ${F('8 × 7 × 6','6')} (6 บนกับ 3 × 2 × 1 = 6 ล่างตัดกันได้อีก)`,'= 8 × 7 = <b class="red">56</b>']},
+    {b:'4',q:F('(3!)²','(7 − 2)!'),k:['<b>(3!)²</b> = 3! ยกกำลัง 2 = 6 × 6 ไม่ใช่ 6!','ตัวล่างทำในวงเล็บก่อน: (7 − 2)! = 5!'],pic:`<div class="chain"><span class="cn r">(3!)²</span><i>=</i><span class="cn k">6</span><i>×</i><span class="cn k">6</span><i>=</i><span class="cn r">36</span></div>`,
+     s:['(3!)² = 6² = 36','(7 − 2)! = 5! = 120',`= ${F(36,120)} = <b class="red">${F(3,10)}</b> (หารด้วย 12 ทั้งบนและล่าง)`]}
+  ]},
+  {g:'แบบฝึกหัด 3.2',items:[
+    {b:'1',q:F('(3!)²','2! 4!'),k:['(3!)² = 6 × 6 = 36','2! 4! = 2 × 24 = 48'],
+     s:['ตัวบน (3!)² = 6² = 36','ตัวล่าง 2! 4! = 2 × 24 = 48',`= ${F(36,48)} = <b class="red">${F(3,4)}</b> (หารด้วย 12 ทั้งบนและล่าง)`]},
+    {b:'2',q:F('8! − 6!','5! 4!'),u:UD,k:['<b>ตัวบนมีเครื่องหมายลบ</b> ห้ามตัดกับตัวล่างตรง ๆ ต้องดึง 6! ออกมาเป็นตัวร่วมก่อน'],pic:big(`8! − 6! = 56 × ${bk('6!')} − 1 × ${bk('6!')} = 55 × ${bk('6!')}`),
+     s:[`8! = 8 × 7 × ${bk('6!')} = 56 × ${bk('6!')}`,`8! − 6! = 56 × ${bk('6!')} − ${bk('6!')} = 55 × ${bk('6!')}`,`6! = 6 × 5! จึงได้ ${F('55 × 6 × <s>5!</s>','<s>5!</s> × 4!')}`,`= ${F('330','24')} = <b class="red">${F(55,4)}</b> (หรือ 13.75)`]},
+    {b:'3',q:F('10! 8!','9! 7!'),u:UF,k:['จับคู่ตัวที่ติดกัน: 10! กับ 9! และ 8! กับ 7!'],pic:chainHTML(['10'],'9!')+chainHTML(['8'],'7!'),
+     s:['10! = 10 × 9! และ 8! = 8 × 7!',`= ${F('10 × <s>9!</s> × 8 × <s>7!</s>','<s>9!</s> × <s>7!</s>')}`,'= 10 × 8 = <b class="red">80</b>']},
+    {b:'4',q:F('9!','2! 3! 4!'),u:UF,k:['กระจาย 9! ลงมาจนเจอ 4! (ตัวใหญ่สุดข้างล่าง) แล้วตัด','2! 3! = 2 × 6 = 12'],pic:chainHTML(['9','8','7','6','5'],'4!'),
+     s:[`= ${F('9 × 8 × 7 × 6 × 5 × <s>4!</s>','2 × 6 × <s>4!</s>')}`,`= ${F('15,120','12')}`,'= <b class="red">1,260</b>']},
+    {b:'5',q:F('15! + 14!','13! 4!'),u:UD,k:['<b>ตัวบนมีบวก</b> ดึง 14! (ตัวเล็กกว่า) ออกมาก่อน','14! = 14 × 13! เอาไปตัดกับ 13! ข้างล่างได้'],pic:big(`15! + 14! = 15 × ${bk('14!')} + 1 × ${bk('14!')} = 16 × ${bk('14!')}`),
+     s:[`15! = 15 × ${bk('14!')}`,`15! + 14! = 15 × ${bk('14!')} + ${bk('14!')} = 16 × ${bk('14!')}`,`14! = 14 × 13! จึงได้ ${F('16 × 14 × <s>13!</s>','<s>13!</s> × 24')}`,`= ${F(224,24)} = <b class="red">${F(28,3)}</b>`]},
+    {b:'6',q:F('12! − 10!','10! 3!'),u:UD,k:['<b>ตัวบนมีลบ</b> ดึง 10! ออกมาก่อน','12! = 12 × 11 × 10! = 132 × 10!'],pic:big(`12! − 10! = 132 × ${bk('10!')} − 1 × ${bk('10!')} = 131 × ${bk('10!')}`),
+     s:[`12! = 12 × 11 × ${bk('10!')} = 132 × ${bk('10!')}`,`12! − 10! = 132 × ${bk('10!')} − ${bk('10!')} = 131 × ${bk('10!')}`,`= ${F('131 × <s>10!</s>','<s>10!</s> × 6')} = <b class="red">${F(131,6)}</b> (ทอนต่อไม่ได้แล้ว)`,`<span class="tip">อีกวิธี แยกเป็น 2 เศษ: ${F('12!','10! 3!')} − ${F('10!','10! 3!')} = 22 − ${F(1,6)} = ${F(131,6)}</span>`]},
+    {b:'7',q:F('8!','6! 2!'),u:UF,pic:chainHTML(['8','7'],'6!'),
+     s:[`= ${F('8 × 7 × <s>6!</s>','<s>6!</s> × 2 × 1')}`,`= ${F(56,2)} = <b class="red">28</b>`]},
+    {b:'8',q:F('12! + 11!','11!'),u:UD,k:['<b>ตัวบนมีบวก</b> ดึง 11! ออกมาก่อน'],pic:big(`12! + 11! = 12 × ${bk('11!')} + 1 × ${bk('11!')} = 13 × ${bk('11!')}`),
+     s:[`12! + 11! = 12 × ${bk('11!')} + ${bk('11!')} = 13 × ${bk('11!')}`,`= ${F('13 × <s>11!</s>','<s>11!</s>')} = <b class="red">13</b>`,`<span class="tip">อีกวิธี: ${F('12!','11!')} + ${F('11!','11!')} = 12 + 1 = 13</span>`]}
+  ]},
+  {g:'เปลี่ยนให้เป็นรูปแฟกทอเรียล',items:[
+    {b:'1',q:'5 × 4 × 3 × 2',u:UV,k:['คูณ 1 เพิ่มเข้าไปได้ ค่าไม่เปลี่ยน'],pic:chainHTML(['5','4','3','2'],'1'),s:['5 × 4 × 3 × 2 = 5 × 4 × 3 × 2 × 1','= <b class="red">5!</b>']},
+    {b:'2',q:'12 × 11 × 10',u:UV,k:[KV],pic:chainHTML(['12','11','10'],'9!'),s:[`12! = 12 × 11 × 10 × ${bk('9!')}`,`ดังนั้น 12 × 11 × 10 = <b class="red">${F('12!','9!')}</b>`]},
+    {b:'3',q:'40 × 39 × 38 × 37 × 36 × 35',u:UV,k:[KV],pic:chainHTML(['40','39','38','37','36','35'],'34!'),s:[`40! = 40 × 39 × 38 × 37 × 36 × 35 × ${bk('34!')}`,`ดังนั้น = <b class="red">${F('40!','34!')}</b>`]},
+    {b:'4',q:'5040',u:UV,k:['ไล่ค่า factorial ขึ้นไปเรื่อย ๆ จนเจอ 5040'],pic:`<div class="chain">${[3,4,5,6,7].map((n,i)=>`<span class="cn ${n===7?'k':'r'}" style="animation-delay:${i*90}ms">${n}! = ${fmt(fact(n))}</span>`).join('')}</div>`,s:['5! = 120, 6! = 720, 7! = 5,040','5040 = <b class="red">7!</b>']},
+    {b:'5',q:'(n + r)(n + r − 1)(n + r − 2)',u:UV,k:[KV,'ตัวที่ถัดจาก (n + r − 2) คือ (n + r − 3)'],pic:chainHTML(['(n+r)','(n+r−1)','(n+r−2)'],'(n+r−3)!'),s:[`(n + r)! = (n + r)(n + r − 1)(n + r − 2) × ${bk('(n + r − 3)!')}`,`ดังนั้น = <b class="red">${F('(n + r)!','(n + r − 3)!')}</b>`]},
+    {b:'8',q:'10 × 9 × 8 × 7',u:UV,k:[KV],pic:chainHTML(['10','9','8','7'],'6!'),s:[`10! = 10 × 9 × 8 × 7 × ${bk('6!')}`,`ดังนั้น = <b class="red">${F('10!','6!')}</b>`]},
+    {b:'9',q:'(n + 5)(n + 4)(n + 3)(n + 2)',u:UV,k:[KV,'ตัวที่ถัดจาก (n + 2) คือ (n + 1)'],pic:chainHTML(['(n+5)','(n+4)','(n+3)','(n+2)'],'(n+1)!'),s:[`(n + 5)! = (n + 5)(n + 4)(n + 3)(n + 2) × ${bk('(n + 1)!')}`,`ดังนั้น = <b class="red">${F('(n + 5)!','(n + 1)!')}</b>`]},
+    {b:'10',q:'(n + 3)(n + 2)(n + 1)',u:UV,k:[KV,'ตัวที่ถัดจาก (n + 1) คือ n'],pic:chainHTML(['(n+3)','(n+2)','(n+1)'],'n!'),s:[`(n + 3)! = (n + 3)(n + 2)(n + 1) × ${bk('n!')}`,`ดังนั้น = <b class="red">${F('(n + 3)!','n!')}</b>`]}
+  ]}
+]);
+const UP=[['เติมช่อง','#perm'],['สูตร P(n,r)','#perm']],UR=[['ของซ้ำ','#rep']],SK='STAIC';
+renderSet($('#setP'),[
+  {g:'ตัวอย่าง',items:[
+    {b:'1',q:'ต้องการเขียนจำนวนเต็มบวกที่มี 3 หลัก จากตัวเลข 1, 2, 3, 4 และ 5 โดยแต่ละตำแหน่งจะไม่ใช้ตัวเลขซ้ำ จะเขียนได้ทั้งหมดกี่จำนวน',u:UP,
+     k:['<b>“3 หลัก”</b> = มี 3 ช่องให้เติม และ 123 กับ 321 เป็นคนละจำนวน → สนใจลำดับ = เรียงสับเปลี่ยน','<b>“ไม่ใช้ตัวเลขซ้ำ”</b> = ใช้แล้วหยิบออก ช่องถัดไปจึงเหลือตัวเลือกน้อยลงทีละ 1'],
+     pic:wordTiles('12345')+slotsHTML([5,4,3],['หลักร้อย','หลักสิบ','หลักหน่วย']),
+     s:['หลักร้อยเลือกได้ 5 ตัว หลักสิบเหลือ 4 ตัว หลักหน่วยเหลือ 3 ตัว','5 × 4 × 3 = 60',`หรือใช้สูตร n = 5, r = 3: P<sub>5,3</sub> = ${F('5!','(5 − 3)!')} = ${F('120','2')} = <b class="red">60</b> จำนวน`]},
+    {b:'2',q:'มีพยัญชนะไทย 5 ตัว คือ ก ข ค ง และ จ ต้องการเลือกพยัญชนะไทย 3 ตัว มาเรียงสับเปลี่ยนแนวตรง จะมีกี่วิธี',u:UP,
+     k:['<b>“เรียงสับเปลี่ยนแนวตรง”</b> = สนใจลำดับ กขค กับ คขก เป็นคนละแบบ','n = 5 (ตัวที่มี), r = 3 (ตัวที่เอามาเรียง)'],
+     pic:wordTiles('กขคงจ')+slotsHTML([5,4,3],['ตัวที่ 1','ตัวที่ 2','ตัวที่ 3']),
+     s:['n = 5, r = 3',`P<sub>5,3</sub> = ${F('5!','2!')} = 5 × 4 × 3 = <b class="red">60</b> วิธี`,'<span class="tip">เหมือนตัวอย่าง 1 ทุกอย่าง แค่เปลี่ยนจากตัวเลขเป็นตัวอักษร</span>']}
+  ]},
+  {g:'แบบฝึกหัด',items:[
+    {b:'3',q:'นำอักษร A, B, C, D, E มาจัดเรียงสับเปลี่ยน คราวละ 3 ตัว จะมีกี่วิธี',u:UP,k:['<b>“คราวละ 3 ตัว”</b> = r = 3','ทุกตัวไม่ซ้ำกัน ใช้ P(n,r) ได้เลย'],
+     pic:wordTiles('ABCDE')+slotsHTML([5,4,3],['ตัวที่ 1','ตัวที่ 2','ตัวที่ 3']),
+     s:['n = 5, r = 3',`P<sub>5,3</sub> = ${F('5!','2!')} = 5 × 4 × 3 = <b class="red">60</b> วิธี`]},
+    {b:'4ก',q:'จากคำว่า STATISTICS นำมาเรียงสับเปลี่ยนได้ทั้งหมดกี่วิธี ก. ไม่มีเงื่อนไขใด ๆ',u:UR,
+     k:['<b>มีตัวอักษรซ้ำ</b> S 3 ตัว, T 3 ตัว, I 2 ตัว สลับ S กับ S กันเองแล้วได้คำเดิม','<b>กับดัก:</b> ถ้าตอบ 10! จะนับคำเดิมซ้ำหลายรอบ ต้องหารด้วยตัวที่ซ้ำ'],
+     pic:wordTiles('STATISTICS',[],[...SK])+wordCounts('STATISTICS',[...SK]),
+     s:['นับ: S × 3, T × 3, A × 1, I × 2, C × 1 รวม 10 ตัว','ถ้าทุกตัวต่างกัน จะได้ 10! = 3,628,800 แบบ',`แต่ต้องหารตัวที่ซ้ำ: ${F('10!','3! × 3! × 2!')} = ${F('3,628,800','72')}`,'= <b class="red">50,400</b> วิธี']},
+    {b:'4ข',q:'จากคำว่า STATISTICS ข. คำที่ได้ต้องขึ้นต้นด้วย A และลงท้ายด้วย T',u:UR,
+     k:['<b>ขึ้นต้นด้วย A ลงท้ายด้วย T</b> = ล็อกตัวแรกกับตัวสุดท้ายไว้ (กรอบดำ) เหลือ 8 ตัวตรงกลางให้เรียง','T ถูกใช้ไปแล้ว 1 ตัว ตรงกลางจึงเหลือ T แค่ 2 ตัว'],
+     pic:wordTiles('ASSSTTIICT',[0,9],[...SK])+wordCounts('SSSTTIIC',[...SK]),
+     s:['ล็อก A ไว้หน้า T ไว้ท้าย มีแบบเดียว','ตัวกลางเหลือ 8 ตัว: S × 3, T × 2, I × 2, C × 1',`= ${F('8!','3! × 2! × 2!')} = ${F('40,320','24')}`,'= <b class="red">1,680</b> วิธี']},
+    {b:'5',q:'มีธงสีแดง 2 ผืน สีขาว 3 ผืน สีเหลือง 1 ผืน นำมาเรียงกันทั้งหมดเป็นสัญญาณต่าง ๆ ได้กี่แบบ',u:UR,
+     k:['<b>“เรียงกันทั้งหมด”</b> = ใช้ธงครบทั้ง 6 ผืน','ธงสีเดียวกันสลับกันเองแล้วดูเหมือนเดิม → หารด้วย 2! (แดง) และ 3! (ขาว)'],
+     pic:things('flag',['#e03b3b','#e03b3b','#ffffff','#ffffff','#ffffff','#f5c518']),
+     s:['ธงทั้งหมด 2 + 3 + 1 = 6 ผืน',`${F('6!','2! × 3! × 1!')} = ${F(720,12)}`,'= <b class="red">60</b> แบบ']},
+    {b:'6',q:'มีวิธีการจัดหลอดไฟสีแดง 3 หลอด สีเหลือง 4 หลอด และสีน้ำเงิน 2 หลอด เพื่อประดับ… ได้กี่วิธี <span class="mute">(โจทย์ในรูปถูกบังท้ายข้อ ข้อนี้คิดแบบเรียงเป็นแถวเดียว)</span>',u:UR,
+     k:['หลอดสีเดียวกันสลับกันเองแล้วเหมือนเดิม → หารด้วย 3!, 4!, 2!'],
+     pic:things('bulb',['#e03b3b','#e03b3b','#e03b3b','#f5c518','#f5c518','#f5c518','#f5c518','#2f6fd6','#2f6fd6']),
+     s:['รวม 3 + 4 + 2 = 9 หลอด',`${F('9!','3! × 4! × 2!')} = ${F('362,880','288')}`,'= <b class="red">1,260</b> วิธี']}
+  ]}
+]);
+const UC=[['สูตร C(n,r)','#comb']],UPC=[['สูตร C(n,r)','#comb'],['เรียง หรือ เลือก','#comb']];
+const bookGroups=combs([0,1,2,3,4,5],3).map((g,i)=>`<span class="bgroup" style="animation:chipIn .35s ${i*50}ms backwards">${g.map(x=>`<span class="book" style="--c:${PAL[x]};animation:none">${x+1}</span>`).join('')}</span>`).join('');
+renderSet($('#setC'),[
+  {g:'ตัวอย่าง (จงหาค่าของ)',items:[
+    {b:'1',q:binom(10,3),u:UC,k:['n = 10, r = 3 แทนในสูตร n! ÷ ((n − r)! r!)'],pic:dots(10,3),
+     s:[`= ${F('10!','(10 − 3)! 3!')} = ${F('10!','7! 3!')}`,`= ${F('10 × 9 × 8 × <s>7!</s>','<s>7!</s> × 3 × 2 × 1')}`,`= ${F(720,6)} = <b class="red">120</b>`]},
+    {b:'2',q:binom(10,7),u:UC,k:['n = 10, r = 7 → (n − r)! = 3!','สังเกตว่าคำตอบเท่ากับข้อ 1'],pic:dots(10,7),
+     s:[`= ${F('10!','3! 7!')}`,`= ${F('10 × 9 × 8 × <s>7!</s>','3 × 2 × 1 × <s>7!</s>')} = ${F(720,6)} = <b class="red">120</b>`,`<span class="tip">${binom(10,7)} = ${binom(10,3)} เพราะเลือกเอา 7 คน ก็คือเลือกทิ้ง 3 คน</span>`]},
+    {b:'3',q:binom(8,6),u:UC,k:['n = 8, r = 6 → (n − r)! = 2!'],pic:dots(8,6),
+     s:[`= ${F('8!','2! 6!')}`,`= ${F('8 × 7 × <s>6!</s>','2 × 1 × <s>6!</s>')}`,`= ${F(56,2)} = <b class="red">28</b>`]}
+  ]},
+  {g:'แบบฝึกหัด',items:[
+    {b:'4',q:binom(8,2),u:UC,pic:dots(8,2),
+     s:[`= ${F('8!','6! 2!')} = ${F('8 × 7 × <s>6!</s>','<s>6!</s> × 2 × 1')}`,`= ${F(56,2)} = <b class="red">28</b>`,`<span class="tip">เท่ากับ ${binom(8,6)} ในตัวอย่าง 3 เพราะ 2 + 6 = 8</span>`]},
+    {b:'5',q:'มีหนังสือในห้อง 6 เล่ม ต้องการหยิบมาอ่าน 3 เล่ม จะมีวิธีเลือกหยิบหนังสือกี่วิธี',u:UPC,
+     k:['<b>“เลือกหยิบ”</b> หยิบเล่ม 1, 2, 3 หรือ 3, 2, 1 ได้หนังสือชุดเดิม → ไม่สนลำดับ = จัดหมู่','n = 6 (เล่มที่มี), r = 3 (เล่มที่หยิบ)'],
+     pic:books(6)+`<p class="ul" style="margin:6px 0 0">ชุดที่หยิบได้ทั้งหมด</p><div class="row2">${bookGroups}</div>`,
+     s:[`${binom(6,3)} = ${F('6!','3! 3!')}`,`= ${F('6 × 5 × 4 × <s>3!</s>','3 × 2 × 1 × <s>3!</s>')} = ${F(120,6)}`,'= <b class="red">20</b> วิธี ตรงกับที่นับในภาพพอดี']},
+    {b:'6',q:'จังหวัดหนึ่งมีผู้แทนได้ 3 คน ถ้ามีผู้สมัคร 10 คน จะเลือกผู้แทน 3 คนได้กี่วิธี',u:UPC,
+     k:['ผู้แทนทั้ง 3 คนไม่มีตำแหน่งต่างกัน ได้คนชุดเดิมก็คือแบบเดิม → จัดหมู่','n = 10, r = 3'],
+     pic:`<div class="avs" style="margin:0">${[...Array(10)].map((_,i)=>av(i)).join('')}</div>`,
+     s:[`${binom(10,3)} = ${F('10!','7! 3!')}`,`= ${F('10 × 9 × 8','3 × 2 × 1')} = ${F(720,6)}`,'= <b class="red">120</b> วิธี',`<span class="tip">ถ้าโจทย์เป็น “ประธาน รองประธาน เลขา” ตำแหน่งต่างกัน จะกลายเป็นเรียงสับเปลี่ยน P<sub>10,3</sub> = 720</span>`]},
+    {b:'7',q:'มีหนังสือ 7 เล่มที่แตกต่างกัน ให้เพื่อนขอยืม 4 เล่ม จะมีวิธีให้ยืมกี่วิธี',u:UPC,
+     k:['สนแค่ว่าเพื่อนยืมเล่มไหนไป ไม่สนลำดับ → จัดหมู่','n = 7, r = 4'],pic:books(7),
+     s:[`${binom(7,4)} = ${F('7!','3! 4!')}`,`= ${F('7 × 6 × 5 × <s>4!</s>','3 × 2 × 1 × <s>4!</s>')} = ${F(210,6)}`,'= <b class="red">35</b> วิธี']},
+    {b:'8',q:'ในงานปัจฉิมนิเทศ นักเรียนทั้ง 50 คนในห้อง 6/1 ต้องการถ่ายรูปคู่ จะต้องถ่ายรูปทั้งหมดกี่ใบ จึงจะมีรูปคู่ของทุกคน',u:UPC,
+     k:['<b>“รูปคู่”</b> = เลือกคน 2 คน และ A คู่ B กับ B คู่ A คือรูปเดียวกัน → จัดหมู่','n = 50, r = 2'],
+     pic:`<svg class="hs" viewBox="0 0 300 300" role="img" aria-label="ทุกคู่ของ 6 คน">${hsSVG(6)}</svg><p class="mute" style="font-size:15px;margin:0;text-align:center">ตัวอย่างย่อ 6 คน: เส้น 1 เส้น = รูปคู่ 1 ใบ มีทั้งหมด 15 เส้น = ${binom(6,2)}</p>`,
+     s:[`${binom(50,2)} = ${F('50!','48! 2!')}`,`= ${F('50 × 49 × <s>48!</s>','<s>48!</s> × 2 × 1')}`,`= ${F('2,450','2')} = <b class="red">1,225</b> ใบ`]}
+  ]}
+]);
+
+/* permutation playground */
+const pn=$('#pn'),pr=$('#pr'),LET='ABCDEFGH';
+let pBusy=false;
+function renderPerm(){
+  const n=+pn.value;pr.max=n;if(+pr.value>n) pr.value=n;
+  const r=+pr.value,nums=Array.from({length:r},(_,i)=>n-i),tot=fall(n,r);
+  $('#pnL').textContent=n;$('#prL').textContent=r;
+  $('#pPool').innerHTML=[...LET.slice(0,n)].map((c,i)=>tile(c,PAL[i])).join('');
+  $('#pSlots').innerHTML=slotsHTML(nums,nums.map((_,i)=>'ช่องที่ '+(i+1)));
+  $('#pForm').innerHTML=`P<sub>${n},${r}</sub> = ${F(n+'!',`(${n} − ${r})!`)} = ${nums.join(' × ')} = <b class="red">${fmt(tot)}</b>`;
+  $('#pList').hidden=true;$('#pMsg').textContent='';
+  const pa=$('#pAll');pa.disabled=tot>360;pa.style.opacity=pa.disabled?.5:1;
+  pa.textContent=tot>360?`เยอะเกินจะแสดง (${fmt(tot)} แบบ)`:`ดูทุกแบบ (${tot} แบบ)`;
+}
+pn.addEventListener('input',()=>{if(!pBusy) renderPerm()});
+pr.addEventListener('input',()=>{if(!pBusy) renderPerm()});
+$('#pTry').addEventListener('click',()=>{
+  if(pBusy) return;pBusy=true;renderPerm();
+  const tiles=[...$('#pPool').children],slots=[...document.querySelectorAll('#pSlots .slot')],tot=fall(+pn.value,+pr.value);
+  const avail=tiles.map((_,i)=>i),word=[];
+  slots.forEach((s,k)=>setTimeout(()=>{
+    const j=avail.splice(Math.floor(Math.random()*avail.length),1)[0];
+    tiles[j].classList.add('used');
+    s.querySelector('.sf').innerHTML=tile(LET[j],PAL[j],'drop');
+    word.push(LET[j]);
+    if(k===slots.length-1){$('#pMsg').innerHTML=`ได้ <b>“${word.join('')}”</b> ซึ่งเป็นแค่ 1 ใน ${fmt(tot)} แบบ · ลองกดอีกครั้งดู`;pBusy=false}
+  },reduce?0:350+k*600));
+});
+$('#pAll').addEventListener('click',()=>{
+  const list=$('#pList');
+  if(!list.hidden){list.hidden=true;return}
+  const ps=perms([...LET.slice(0,+pn.value)],+pr.value);
+  list.innerHTML=ps.map((p,i)=>`<span class="pc" style="animation-delay:${Math.min(i*12,1500)}ms">${p.join('')}</span>`).join('');
+  list.hidden=false;
+});
+renderPerm();
+
+/* repeated letters */
+const repOut=$('#repOut');
+chipGroup($('#repChips'),[['AAB'],['BOOK'],['LEVEL'],['STATISTICS']],it=>{
+  const w=it[0],ch=[...w],n=ch.length,keys=[...new Set(ch)];
+  const cnt=k=>ch.filter(c=>c===k).length,col=c=>PAL[keys.indexOf(c)%PAL.length];
+  const seen={},lab=ch.map(c=>{seen[c]=(seen[c]||0)+1;return cnt(c)>1?`${c}<sub>${seen[c]}</sub>`:c});
+  const dup=keys.filter(k=>cnt(k)>1),div=dup.reduce((a,k)=>a*fact(cnt(k)),1),total=fact(n),ans=total/div;
+  let h=`<div class="tiles">${ch.map((c,i)=>tile(lab[i],col(c),'drop')).join('')}</div>${wordCounts(w)}
+  <p>ถ้าใส่เลขกำกับให้ตัวที่ซ้ำ (เหมือนเป็นคนละตัว) จะเรียงได้ ${n}! = ${fmt(total)} แบบ แต่พอลบเลขกำกับออก ตัวที่ซ้ำสลับกันเองได้ ${dup.map(k=>cnt(k)+'!').join(' × ')} = ${div} แบบ ซึ่งหน้าตาเหมือนกันหมด จึงต้องหารออก</p>
+  <p class="formula" style="font-size:clamp(18px,5vw,24px)">${F(n+'!',dup.map(k=>cnt(k)+'!').join(' × '))} = ${F(fmt(total),div)} = <b class="red">${fmt(ans)}</b> แบบ</p>`;
+  if(n<=5){
+    const groups=new Map();
+    perms([...Array(n).keys()],n).forEach(p=>{const k=p.map(i=>ch[i]).join('');if(!groups.has(k)) groups.set(k,[]);groups.get(k).push(p.map(i=>lab[i]).join(''))});
+    const arr=[...groups],cap=12;
+    h+=`<p class="ul">การ์ด 1 ใบ = 1 คำ · ในการ์ดคือแบบที่ใส่เลขกำกับแล้วถูกนับซ้ำ (${div} แบบต่อใบ)</p><div class="rcards">${arr.slice(0,cap).map(([k,v],i)=>`<div class="rc" style="animation-delay:${i*70}ms"><b>${k}</b><small>${v.join(' · ')}</small></div>`).join('')}</div>${arr.length>cap?`<p class="mute">… และอีก ${arr.length-cap} คำ</p>`:''}`;
+  } else h+=`<p class="mute">คำนี้ยาวเกินจะแสดงทุกแบบ แต่ใช้หลักเดียวกันเป๊ะ</p>`;
+  repOut.innerHTML=h;pop(repOut);
+});
+$('#repChips .chip').click();
+
+/* combination playground */
+const cnR=$('#cn'),crR=$('#cr'),cList=$('#cList');
+function showGroup(g){
+  const n=+cnR.value,r=g.length,pnr=fall(n,r),rf=fact(r),c=pnr/rf,ords=perms(g,r),cap=24;
+  $('#cSteps').innerHTML=`
+  <div class="cstep"><span class="sn">1</span><div>ถ้าสนใจลำดับ (เรียง): P<sub>${n},${r}</sub> = ${Array.from({length:r},(_,i)=>n-i).join(' × ')} = <b>${pnr}</b> แบบ</div></div>
+  <div class="cstep"><span class="sn">2</span><div>แต่กลุ่ม {${g.map(x=>PPL[x]).join(', ')}} ถูกนับซ้ำ ${r}! = <b>${rf}</b> ครั้ง เพราะสลับลำดับได้ ${rf} แบบ:<div class="ords" id="ords">${ords.slice(0,cap).map((o,i)=>`<span class="ord" style="animation-delay:${i*70}ms">${o.map(x=>av(x,'s')).join('')}</span>`).join('')}${ords.length>cap?`<span class="mute">… อีก ${ords.length-cap} แบบ</span>`:''}</div><p class="mute" style="font-size:15px;margin:.5em 0 0">ทั้ง ${rf} แบบนี้คือคนชุดเดียวกัน นับเป็นแค่ 1 กลุ่ม</p></div></div>
+  <div class="cstep"><span class="sn">3</span><div>ดังนั้นจำนวนกลุ่ม = ${pnr} ÷ ${rf} = <b class="red" style="font-size:24px">${c}</b> กลุ่ม<br>${binom(n,r)} = ${F(n+'!',`${n-r}! ${r}!`)} = ${c}</div></div>`;
+  const o=$('#ords');setTimeout(()=>o.classList.add('same'),reduce?0:Math.min(ords.length,cap)*70+450);
+}
+function renderComb(){
+  const n=+cnR.value;crR.max=n;if(+crR.value>n) crR.value=n;
+  const r=+crR.value,gs=combs([...Array(n).keys()],r);
+  $('#cnL').textContent=n;$('#crL').textContent=r;
+  $('#cPeople').innerHTML=[...Array(n)].map((_,i)=>av(i)).join('');
+  cList.innerHTML=gs.map((g,i)=>`<button type="button" class="gc" aria-pressed="${i?'false':'true'}" data-g="${g.join(',')}" aria-label="กลุ่ม ${g.map(x=>PPL[x]).join(' ')}" style="animation-delay:${Math.min(i,40)*30}ms">${g.map(x=>av(x,'s')).join('')}</button>`).join('');
+  showGroup(gs[0]);
+}
+cnR.addEventListener('input',renderComb);crR.addEventListener('input',renderComb);
+cList.addEventListener('click',e=>{
+  const b=e.target.closest('.gc');if(!b) return;
+  cList.querySelectorAll('.gc').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  showGroup(b.dataset.g.split(',').map(Number));
+});
+renderComb();
+$('#symDots').innerHTML=dots(10,7);
+
+/* handshake */
+const hn=$('#hn');
+function renderHS(){
+  const n=+hn.value,p=n*(n-1)/2;
+  $('#hnL').textContent=n;
+  $('#hsSvg').innerHTML=hsSVG(n);
+  $('#hsOut').innerHTML=`<p>${n} คน → ${binom(n,2)} = ${F(`${n} × ${n-1}`,'2')} = <b class="red">${p}</b> คู่</p><p class="mute" style="font-size:15px">เส้น 1 เส้น = 1 คู่ (A–B กับ B–A คือเส้นเดียวกัน) · ห้อง 6/1 มี 50 คน → ${F('50 × 49','2')} = 1,225 รูป</p>`;
+}
+hn.addEventListener('input',renderHS);
+renderHS();
+
+/* permutation or combination */
+const RC=[
+  ['ตั้งรหัส 3 หลัก จากเลข 1–5 โดยไม่ใช้เลขซ้ำ','P','123 กับ 321 เป็นคนละรหัส ลำดับมีผล'],
+  ['เลือกผู้แทน 3 คน จากผู้สมัคร 10 คน','C','ผู้แทนไม่มีตำแหน่ง ได้คนชุดเดิมก็คือแบบเดิม'],
+  ['เลือกประธาน รองประธาน และเลขานุการ จาก 10 คน','P','ตำแหน่งต่างกัน A เป็นประธานกับ A เป็นเลขาคือคนละแบบ'],
+  ['หยิบหนังสือ 3 เล่ม จาก 6 เล่ม มาอ่าน','C','หยิบเล่มไหนก่อนก็ได้หนังสือชุดเดิม'],
+  ['จัดนักเรียน 4 คนยืนเรียงแถวถ่ายรูป','P','สลับที่ยืนแล้วได้รูปคนละแบบ'],
+  ['ถ่ายรูปคู่ จากนักเรียน 50 คน','C','A คู่ B กับ B คู่ A คือรูปเดียวกัน'],
+  ['นำอักษร A, B, C, D, E มาเรียงคราวละ 3 ตัว','P','ABC กับ CBA เป็นคนละคำ'],
+  ['ให้เพื่อนยืมหนังสือ 4 เล่ม จาก 7 เล่ม','C','สนแค่ว่ายืมเล่มไหนไป ไม่สนลำดับ']
+];
+const rcBox=$('#rcGame');
+rcBox.innerHTML=RC.map((x,i)=>`<div class="rcq" data-i="${i}"><p>${i+1}. ${x[0]}</p><div class="row"><button type="button" class="chip" data-v="P">เรียง (P)</button><button type="button" class="chip" data-v="C">เลือก (C)</button></div><p class="rcw" hidden></p></div>`).join('');
+rcBox.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b) return;
+  const q=b.closest('.rcq'),x=RC[+q.dataset.i],ok=b.dataset.v===x[1],w=q.querySelector('.rcw');
+  q.querySelectorAll('.chip').forEach(c=>c.classList.remove('ok','no'));
+  b.classList.add(ok?'ok':'no');
+  if(!ok) q.querySelector(`.chip[data-v="${x[1]}"]`).classList.add('ok');
+  w.hidden=false;w.innerHTML=`<b class="${ok?'':'red'}">${ok?'ถูกต้อง':'ยังไม่ใช่'}</b> · ${x[1]==='P'?'เรียงสับเปลี่ยน':'จัดหมู่'} เพราะ${x[2]}`;
 });
 
 /* quiz */
@@ -978,7 +1503,13 @@ const Q=[
   {q:'ครอบครัวหนึ่งมีบุตร 3 คน ความน่าจะเป็นที่เป็นหญิงทั้งหมด',o:[F(1,8),F(1,3),F(3,8),F(1,6)],v:{t:'kids',n:3,f:s=>!s.includes('ช')},w:`บุตรแต่ละคนเป็นได้ 2 แบบ (ช หรือ ญ) 3 คนจึงมี 2 × 2 × 2 = 8 แบบ ตามภาพ แบบที่เป็นหญิงทั้ง 3 คนมีแค่ ญญญ แบบเดียว → n(E) = 1 → P(E) = ${F(1,8)}`},
   {q:'ทอยลูกเต๋า 2 ลูก ความน่าจะเป็นที่ผลรวมไม่เกิน 3',o:[F(1,12),F(1,18),F(1,6),F(1,9)],v:{t:'die2',f:(a,b)=>a+b<=3},w:`“ไม่เกิน 3” = ได้ 2 หรือ 3: E = {(1,1), (1,2), (2,1)} มี 3 แบบ (มุมซ้ายบนของตาราง) → ${P(3,36)}`},
   {q:'กล่องมีลูกบอลสีแดง 3 ลูก สีน้ำเงิน 2 ลูก หยิบมา 1 ลูก ความน่าจะเป็นที่ได้สีแดง',o:[F(3,5),F(2,5),F(3,2),F(1,3)],v:{t:'balls',r:3,b:2},w:`ลูกบอลทั้งหมด 3 + 2 = 5 ลูก จึง n(S) = 5 เป็นสีแดง 3 ลูก n(E) = 3 → ${F(3,5)}`},
-  {q:'ข้อใด<b>เป็นค่าความน่าจะเป็นไม่ได้</b>',o:[F(5,4),'0','1',F(1,2)],v:{t:'range'},w:`ความน่าจะเป็นต้องอยู่ระหว่าง 0 ถึง 1 เสมอ (n(E) มากกว่า n(S) ไม่ได้) แต่ ${F(5,4)} = 1.25 มากกว่า 1`}
+  {q:'ข้อใด<b>เป็นค่าความน่าจะเป็นไม่ได้</b>',o:[F(5,4),'0','1',F(1,2)],v:{t:'range'},w:`ความน่าจะเป็นต้องอยู่ระหว่าง 0 ถึง 1 เสมอ (n(E) มากกว่า n(S) ไม่ได้) แต่ ${F(5,4)} = 1.25 มากกว่า 1`},
+  {q:'มีนักเรียน 5 คน เลือกประธาน 1 คน และรองประธาน 1 คน ได้กี่วิธี',o:['20','10','25','120'],v:{t:'slots',nums:[5,4],labels:['ประธาน','รองประธาน'],lab:'เติมทีละตำแหน่ง',cap:'ตำแหน่งต่างกัน สลับแล้วได้คนละแบบ → เรียงสับเปลี่ยน'},w:'ประธานกับรองประธานเป็นคนละตำแหน่ง A เป็นประธาน B เป็นรอง ไม่เหมือนกับ B เป็นประธาน A เป็นรอง → เรียงสับเปลี่ยน: ประธานเลือกได้ 5 คน รองประธานเหลือ 4 คน → 5 × 4 = 20'},
+  {q:'มีนักเรียน 5 คน เลือกตัวแทน 2 คนไปแข่งขัน ได้กี่วิธี',o:['10','20','25','5'],v:{t:'pick',n:5,r:2,cap:'นับได้ 10 คู่ · AB กับ BA คือคู่เดียวกัน'},w:`ตัวแทนไม่มีตำแหน่ง AB = BA → จัดหมู่ ${binom(5,2)} = ${F('5!','3! 2!')} = ${F('5 × 4','2')} = 10 ตรงกับที่นับในภาพ`},
+  {q:'คำว่า BOOK นำมาเรียงสับเปลี่ยนได้กี่แบบ',o:['12','24','6','4'],v:{t:'tiles',w:'BOOK',cap:'O ซ้ำ 2 ตัว สลับ O กับ O แล้วได้คำเดิม จึงต้องหาร 2!'},w:`มี 4 ตัว แต่ O ซ้ำ 2 ตัว → ${F('4!','2!')} = ${F(24,2)} = 12`},
+  {q:'12 × 11 × 10 เขียนในรูปแฟกทอเรียลได้ตรงกับข้อใด',o:[F('12!','9!'),F('12!','10!'),F('12!','3!'),'10!'],v:{t:'chain',keep:['12','11','10'],rest:'9!',cap:'12! = 12 × 11 × 10 × 9! จึงเอา 9! ไปหารทิ้ง'},w:`ตัวที่อยู่ถัดจาก 10 คือ 9 ดังนั้น 12 × 11 × 10 = ${F('12!','9!')}`},
+  {q:`${F('12! + 11!','11!')} มีค่าเท่าไร`,o:['13','12','2','1'],v:{t:'blocks'},w:'ดึง 11! ออก: 12! + 11! = 12 × 11! + 11! = 13 × 11! หารด้วย 11! เหลือ 13'},
+  {q:`${binom(10,7)} มีค่าเท่ากับข้อใด`,o:[binom(10,3),binom(10,1),binom(7,3),'70'],v:{t:'sym'},w:`เลือกเอา 7 จาก 10 คน ก็คือเลือกทิ้ง 3 คน จึงเท่ากับ ${binom(10,3)} = 120`}
 ];
 const qc=$('#quizCard');
 let order=[],qi=0,score=0,answered=false;
@@ -996,7 +1527,7 @@ function showQ(){
 }
 function showEnd(){
   const n=order.length,r=score/n;
-  const msg=r>=.85?'พร้อมสอบแล้ว! ทบทวนบทที่ 8 อีกรอบก่อนนอน':r>=.6?'ดีมาก เหลือแค่ทวนข้อที่ผิดอีกนิด':'ไม่เป็นไร ลองย้อนอ่านบทที่ 3–5 แล้วทำใหม่อีกรอบ';
+  const msg=r>=.85?'พร้อมสอบแล้ว! ทบทวนบทที่ 10 อีกรอบก่อนนอน':r>=.6?'ดีมาก เหลือแค่ทวนข้อที่ผิดอีกนิด':'ไม่เป็นไร ลองย้อนอ่านบทที่ 1–3 และ 5–7 แล้วทำใหม่อีกรอบ';
   qc.innerHTML=`<p class="qm">ทำครบแล้ว</p><div class="qbar"><span style="width:100%"></span></div><div class="score">${score}/${n}</div><p>${msg}</p><button type="button" class="btn sun" id="qRestart">ทำใหม่ (สลับข้อ)</button>`;
 }
 function startQuiz(){order=shuffle(Q.map((_,i)=>i));qi=0;score=0;showQ()}
@@ -1018,6 +1549,7 @@ qc.addEventListener('click',e=>{
   qc.querySelector('.qm').textContent=`ข้อ ${qi+1} จาก ${order.length} · ได้ ${score} คะแนน`;
 });
 startQuiz();
+$("#quizTitle").textContent=`แบบฝึกหัด ${Q.length} ข้อ`;
 
 /* reveal on scroll */
 const rvEls=$$('.rv');
