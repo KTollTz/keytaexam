@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวเคมี: มวลอะตอม โมล และสารละลาย</title>
+<meta name="claude:search" content="บทเรียนเคมีภาษาไทยแบบโต้ตอบสำหรับทบทวนก่อนสอบ เรื่องมวลอะตอม มวลอะตอมเฉลี่ย มวลโมเลกุล โมล ร้อยละโดยมวล ความเข้มข้นของสารละลาย เศษส่วนโมล การเตรียมสารละลาย และจุดเดือดของสารละลาย มีตาชั่งอะตอม ตัวต่อโมเลกุล แผนผังแปลงหน่วยโมล บีกเกอร์ที่เปลี่ยนสีตามความเข้มข้น เทอร์โมมิเตอร์ และโจทย์จากชีทพร้อมเฉลยทีละขั้น หน้าตาเป็นแถบสีเขียวน้ำทะเลกับขวดวัดปริมาตร ออกแบบให้อ่านบนมือถือ">
+<meta name="theme-color" content="#0b7a8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#fff;--ink:#14232a;--mute:#56656b;--panel:#eef5f5;--line:#d5e3e4;--card:#fff;--acc:#0b7a8a;--acct:#08707e;--sun:#ffc83d;--deep:#0c363c;--ok:#12855a;--okbg:#e1f5ea;--badbg:#fde6e3;--bad:#c9342b;--hi:#fff0c2;--liq:11,122,138;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1517;--ink:#eaf3f4;--mute:#9db1b5;--panel:#152124;--line:#27393d;--card:#121c1f;--acct:#5fd0dc;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--liq:64,190,205;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1517;--ink:#eaf3f4;--mute:#9db1b5;--panel:#152124;--line:#27393d;--card:#121c1f;--acct:#5fd0dc;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--liq:64,190,205;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Thai","Sarabun","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Mitr","IBM Plex Sans Thai",sans-serif;font-weight:500;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(36px,9vw,56px);line-height:1.08}
+h2{font-size:clamp(28px,6.5vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:inherit}
+b,strong{font-weight:600}
+sub,sup{font-size:.68em;line-height:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.mute{color:var(--mute)}
+#bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(20px) scale(.8);transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:30}
+#up.show{opacity:1;transform:none;pointer-events:auto}
+
+/* hero */
+.hero{background:var(--acc);color:#fff;padding:22px 0 34px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr 1fr}.hero{padding:40px 0 64px}}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(0,0,0,.2);color:#fff;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.95}
+.hero .tag{display:inline-block;background:rgba(0,0,0,.18);padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:14px}
+.stage{background:rgba(0,0,0,.16);border-radius:28px;padding:22px 16px;display:grid;justify-items:center;gap:12px;text-align:center}
+.stage .res{font-family:Mitr,sans-serif;font-size:19px;min-height:2.6em;max-width:24em}
+.flask{width:min(210px,56vw);height:auto;display:block;overflow:visible}
+.flask .gl{fill:rgba(255,255,255,.12);stroke:#fff;stroke-width:4;stroke-linejoin:round}
+.flask .lq{fill:rgb(255,200,61);transition:fill-opacity .6s}
+.flask .mk{stroke:#fff;stroke-width:3}
+.flask .sd{fill:#fff;animation:float 3.2s ease-in-out infinite alternate}
+.flask .sd.new{animation:dropF .8s cubic-bezier(.3,.7,.4,1),float 3.2s .8s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(4px,-7px)}}
+@keyframes dropF{from{transform:translateY(-150px);opacity:0}60%{opacity:1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.sun{background:var(--sun);color:#1c1a24;box-shadow:0 4px 0 #c99a1d}
+.btn.sun:active{box-shadow:0 1px 0 #c99a1d;transform:translateY(3px)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.btn:disabled{opacity:.4}
+
+/* toc */
+.toc{display:flex;gap:8px;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--line);max-width:100%}
+.toc a{flex:none;text-decoration:none;padding:9px 15px;border-radius:99px;background:var(--panel);font-size:15px;min-height:42px;display:inline-flex;align-items:center;transition:background .25s,color .25s}
+.toc a.cur{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:20;justify-content:center;flex-wrap:wrap}}
+
+/* sections */
+.sec{padding:56px 0}
+.sec.alt{background:var(--panel)}
+.sec .num{display:inline-flex;align-items:center;gap:10px;font-family:Mitr,sans-serif;color:var(--acct);font-size:17px;margin-bottom:6px}
+.sec .num::before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor}
+.lead{font-size:18px;max-width:40em}
+.grid2{display:grid;gap:18px}
+@media(min-width:820px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+.sec.alt .card{border-color:transparent;box-shadow:0 1px 0 var(--line)}
+.grid2>.card{margin-bottom:0}
+.formula{font-family:Mitr,sans-serif;font-size:clamp(19px,5.2vw,28px);text-align:center;padding:14px 6px;line-height:1.6}
+.formula.box{background:var(--panel);border-radius:16px;border:2px dashed var(--acc)}
+.sec.alt .formula.box{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding:0 .3em .08em}
+.fr>span:last-child{padding:.08em .3em 0}
+.hl{background:var(--hi);padding:0 .25em;border-radius:6px}
+.ac{color:var(--acct)}
+.bad{color:var(--bad)}
+.out{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:12px}
+.sec.alt .out{background:var(--bg)}
+.out p{margin:.25em 0}
+.out .big{font-family:Mitr,sans-serif;font-size:24px;margin-top:.4em}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+label.sl{display:block;font-size:15px;margin-top:8px}
+label.sl b{font-family:Mitr,sans-serif;font-weight:500;color:var(--acct);font-size:18px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.warn{display:grid;gap:14px}
+@media(min-width:820px){.warn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.warn .card{margin:0;border-left:5px solid var(--bad)}
+.warn .x{font-family:Mitr,sans-serif;font-size:19px;color:var(--bad);margin:0 0 4px}
+.warn .ok{font-family:Mitr,sans-serif;font-size:19px;color:var(--ok);margin:0 0 4px}
+.note{border-left:4px solid var(--sun);padding:4px 0 4px 12px;margin:12px 0;font-size:15.5px}
+.ul{font-family:Mitr,sans-serif;font-size:15px;color:var(--mute);margin:0 0 6px}
+
+/* atom balls */
+.ab{--c:#888;--t:#fff;--s:34px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:inline-grid;place-items:center;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),transparent 42%),var(--c);color:var(--t);font:500 calc(var(--s)*.38)/1 Mitr,sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.14)}
+.mol{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;min-height:70px;padding:8px}
+.mol .ab{animation:ballIn .5s cubic-bezier(.2,.9,.3,1.4) backwards}
+@keyframes ballIn{from{opacity:0;transform:translateY(-26px) scale(.4)}}
+.mol .xn{font-family:Mitr,sans-serif;font-size:15px;color:var(--mute);margin:0 6px 0 2px}
+.terms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:Mitr,sans-serif;font-size:17px}
+.term{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:12px;padding:6px 10px;animation:ballIn .45s backwards}
+.sec.alt .term{background:var(--bg)}
+.term .ab{--s:26px}
+.tot{font-family:Mitr,sans-serif;font-size:clamp(30px,8vw,44px);color:var(--acct);text-align:center;line-height:1.2;margin-top:8px}
+.ptab{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.pt{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:12px;padding:8px}
+.sec.alt .pt{background:var(--bg)}
+.pt b{font-family:Mitr,sans-serif;font-weight:500;font-size:18px;display:block;line-height:1}
+.pt small{font-size:12.5px;color:var(--mute);display:block;line-height:1.3}
+.read{display:grid;gap:10px}
+.rd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 10px;background:var(--panel);border-radius:14px;padding:10px 12px}
+.sec.alt .rd{background:var(--bg)}
+.rd .f{font-family:Mitr,sans-serif;font-size:26px;width:100%}
+.rd span{font-size:14.5px}
+
+/* balance */
+.bal{position:relative;height:215px;max-width:380px;margin:8px auto 0}
+.bal .u{width:7px;height:7px}
+.bal .post{position:absolute;left:50%;top:44px;bottom:16px;width:12px;margin-left:-6px;background:var(--mute);border-radius:6px}
+.bal .base{position:absolute;left:50%;bottom:0;width:150px;margin-left:-75px;height:18px;border-radius:9px;background:var(--mute)}
+.bal .beam{--a:0deg;position:absolute;left:18%;right:18%;top:40px;height:10px;border-radius:5px;background:var(--ink);transform:rotate(var(--a));transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.bal .beam::after{content:"";position:absolute;left:50%;top:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--sun)}
+.bal .pan{position:absolute;top:5px;width:100px;transform-origin:50% 0;transform:rotate(calc(var(--a)*-1));transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.bal .pan.l{left:-50px}.bal .pan.r{right:-50px}
+.bal .str{height:70px;margin:0 16px;border:2px solid var(--mute);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;border-top-color:transparent}
+.bal .dish{height:12px;border-radius:0 0 70px 70px;background:var(--mute)}
+.bal .load{position:absolute;left:8px;right:8px;bottom:12px;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:2px}
+.u{width:9px;height:9px;border-radius:2px;background:var(--acc);animation:uIn .35s cubic-bezier(.2,.9,.3,1.4) backwards}
+@keyframes uIn{from{opacity:0;transform:translateY(-40px)}}
+.pie{width:120px;height:120px;flex:none}
+.pie path{fill:var(--line);stroke:var(--card);stroke-width:2;animation:ballIn .4s backwards}
+.pie path.on{fill:var(--acc);transform:translate(6px,-10px)}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;font-family:Mitr,sans-serif}
+.conv .bx{background:var(--panel);border-radius:14px;padding:12px 8px;font-size:16px}
+.sec.alt .conv .bx{background:var(--bg)}
+.conv .ar{display:grid;gap:4px;font-size:13.5px;color:var(--acct)}
+.conv .ar span{white-space:nowrap}
+
+/* isotopes + 100 grid */
+.iso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.iso .card{margin:0;padding:12px;text-align:center}
+.nuc{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:70px;margin:6px auto}
+.nuc i{width:12px;height:12px;border-radius:50%}
+.nuc i.p{background:#e2453b}.nuc i.n{background:var(--mute)}
+.iso .s{font-family:Mitr,sans-serif;font-size:22px}
+.g100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:300px;margin:8px auto}
+.g100 i{aspect-ratio:1;border-radius:50%;background:#7c4fd0;transition:background .4s}
+.g100 i.a{background:#2aa864}
+.nl{position:relative;height:60px;margin:18px 14px 4px}
+.nl .ln{position:absolute;left:0;right:0;top:36px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2aa864,#7c4fd0)}
+.nl .end{position:absolute;top:44px;font-family:Mitr,sans-serif;font-size:14px;transform:translateX(-50%)}
+.nl .mk{position:absolute;top:0;transform:translateX(-50%);transition:left .6s cubic-bezier(.2,.9,.3,1.2);text-align:center;font-family:Mitr,sans-serif}
+.nl .mk span{display:block;background:var(--ink);color:var(--bg);border-radius:10px;padding:2px 10px;font-size:15px;white-space:nowrap}
+.nl .mk::after{content:"";display:block;width:3px;height:12px;margin:0 auto;background:var(--ink)}
+
+/* mole */
+.carton{display:inline-grid;grid-template-columns:repeat(6,22px);gap:4px;padding:8px;background:#c9a27a;border-radius:10px}
+.carton i{width:22px;height:26px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:#fff6e6;animation:ballIn .4s backwards}
+.bign{font-family:Mitr,sans-serif;font-size:clamp(15px,4.2vw,22px);word-break:break-all;color:var(--acct)}
+.what{display:grid;gap:8px}
+.what div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:8px 12px}
+.sec.alt .what div{background:var(--bg)}
+.what b{font-family:Mitr,sans-serif;font-size:20px;font-weight:500}
+.co2s{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:52px;margin:10px 0}
+.co2{display:inline-flex;align-items:center;padding:4px 8px;border-radius:30px;background:var(--panel);animation:ballIn .45s backwards}
+.sec.alt .co2{background:var(--bg)}
+.co2 .ab{--s:28px;margin:0 -3px}
+.co2 small{margin-left:8px;font-size:12px;color:var(--mute)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.tally div{background:var(--panel);border-radius:12px;padding:8px 4px}
+.sec.alt .tally div{background:var(--bg)}
+.tally b{display:block;font-family:Mitr,sans-serif;font-size:22px;font-weight:500;color:var(--acct)}
+.tally small{font-size:13px;color:var(--mute)}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 64px auto;gap:0 8px;max-width:460px;margin:16px auto 0;text-align:center}
+.hub .hb.n{grid-column:1/-1;min-height:70px}
+.lk.up span::after{content:" ↑"}.lk.dn span::after{content:" ↓"}
+.hb{border:2px solid var(--line);border-radius:16px;padding:8px 4px;background:var(--card);display:grid;align-content:center;min-height:84px;transition:border-color .4s,background .4s,transform .4s}
+.hb small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.hb b{font-family:Mitr,sans-serif;font-weight:500;font-size:clamp(14px,4vw,18px);line-height:1.3;overflow-wrap:anywhere}
+.hb.src{border-color:var(--sun);background:var(--hi)}
+.hb.res{border-color:var(--acc)}
+.hb.n{border-color:var(--acc);background:var(--acc);color:#fff}
+.hb.n small{color:#e2f6f8}
+.lk{position:relative;display:grid;place-items:center;font-size:12.5px;color:var(--acct);font-family:Mitr,sans-serif}
+.lk::before{content:"";position:absolute;background:var(--line);border-radius:3px}
+.lk.v::before{left:50%;top:0;bottom:0;width:4px;margin-left:-2px}
+.lk.h::before{top:50%;left:0;right:0;height:4px;margin-top:-2px}
+.lk::after{content:"";position:absolute;background:var(--acc);border-radius:3px;transition:transform .5s ease}
+.lk.v::after{left:50%;top:0;bottom:0;width:4px;margin-left:-2px;transform:scaleY(0);transform-origin:top}
+.lk.h::after{top:50%;left:0;right:0;height:4px;margin-top:-2px;transform:scaleX(0);transform-origin:left}
+.lk.on.v::after{transform:scaleY(1)}.lk.on.h::after{transform:scaleX(1)}
+.lk.rev.v::after{transform-origin:bottom}.lk.rev.h::after{transform-origin:right}
+.lk span{position:relative;z-index:1;background:var(--card);padding:0 4px;border-radius:6px;white-space:nowrap}
+.sec.alt .lk span{background:var(--panel)}
+.hubin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}
+.hubin input{width:100%;min-height:48px;font-size:18px;font-family:Mitr,sans-serif;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* percent bar */
+.pbar{display:flex;height:54px;border-radius:14px;overflow:hidden;background:var(--panel);margin:12px 0}
+.sec.alt .pbar{background:var(--bg)}
+.pbar span{display:grid;place-items:center;width:0;color:#fff;font-family:Mitr,sans-serif;font-size:14px;white-space:nowrap;overflow:hidden;transition:width .9s cubic-bezier(.2,.8,.2,1);border-right:2px solid var(--card)}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.prow .ab{--s:30px}
+.prow b{font-family:Mitr,sans-serif;font-size:20px;font-weight:500;color:var(--acct)}
+
+/* beakers */
+.bkr{width:100%;max-width:200px;height:auto;display:block;margin:0 auto;overflow:visible}
+.bkr .gl{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.bkr .tk{stroke:var(--ink);stroke-width:2;opacity:.4}
+.bkr .lq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1),fill-opacity .8s}
+.bkr .dt{transition:transform .8s cubic-bezier(.2,.8,.2,1);fill:var(--sun);stroke:rgba(0,0,0,.35);stroke-width:1}
+.bkr .dt.nw{animation:dtIn .6s backwards}
+@keyframes dtIn{from{opacity:0}}
+.bkr .bb{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.6;animation:bub 1.6s linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:1}to{transform:translateY(-60px);opacity:0}}
+.pair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;align-items:end}
+.pair2 p{margin:6px 0 0;font-size:14.5px}
+.units{display:grid;gap:12px}
+@media(min-width:700px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.un{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;border-top:5px solid var(--acc)}
+.sec.alt .un{border-color:transparent}
+.un h3{font-size:18px;margin:0 0 2px}
+.un .sy{font-family:Mitr,sans-serif;color:var(--acct);font-size:15px;margin:0 0 6px}
+.un .formula{font-size:clamp(16px,4.4vw,20px);padding:6px 0;text-align:left}
+.un p{font-size:15px;margin:.3em 0}
+.cube{width:150px;height:auto;flex:none}
+.cube path{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.jar{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:220px;margin:6px auto;padding:10px;border:3px solid var(--mute);border-top:0;border-radius:0 0 22px 22px}
+.jar .ab{--s:26px;animation:ballIn .45s backwards}
+.xbar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-family:Mitr,sans-serif;font-size:14px;color:#fff}
+.xbar span{display:grid;place-items:center;white-space:nowrap}
+
+/* equipment */
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.eqc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.sec.alt .eqc{border-color:transparent}
+.eqc svg{width:100%;max-width:140px;height:96px;display:block;margin:0 auto 6px}
+.eqc b{font-family:Mitr,sans-serif;font-weight:500;display:block}
+.eqc small{font-size:13.5px;color:var(--mute);display:block;line-height:1.4}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fill{fill:var(--ink)}
+.lqd{fill:rgba(var(--liq),.45)}
+.steps{display:grid;gap:12px;counter-reset:st}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stp{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+@media(min-width:820px){.stp{grid-template-columns:1fr;text-align:center}}
+.sec.alt .stp{border-color:transparent}
+.stp svg{width:86px;height:86px;margin:0 auto}
+.stp p{margin:0;font-size:15px}
+.stp p::before{content:"ขั้นที่ " counter(st);display:block;font-family:Mitr,sans-serif;color:var(--acct);font-size:14px}
+.js .rv .stp{opacity:0}
+.js .rv.in .stp{animation:stepIn .6s forwards}
+.rv.in .stp:nth-child(2){animation-delay:.25s}.rv.in .stp:nth-child(3){animation-delay:.5s}.rv.in .stp:nth-child(4){animation-delay:.75s}
+.rv.in .fillup{animation:fillUp 1.6s 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+.fillup{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fillUp{from{transform:scaleY(.35)}}
+@keyframes stepIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+
+/* thermometer */
+.thermo{width:90px;height:auto;flex:none}
+.thermo .tb{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.thermo .hg{fill:#e2453b;transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.thermo text{fill:var(--ink);font:12px Mitr,sans-serif}
+.thermo .tk{stroke:var(--ink);stroke-width:1.5}
+.thermo .b100{stroke:var(--acc);stroke-width:2;stroke-dasharray:4 3}
+.bpw{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.same{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.same .bx{background:var(--panel);border-radius:14px;padding:10px 4px}
+.sec.alt .same .bx{background:var(--bg)}
+.same .sh{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:70px;margin:4px auto 6px;min-height:40px}
+.same .sh i{width:12px;height:12px;background:var(--acc)}
+.same .c i{border-radius:50%}.same .t i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.same b{font-family:Mitr,sans-serif;font-weight:500;display:block}
+.same small{font-size:13px;color:var(--mute)}
+
+/* worked examples */
+.ex{border-top:5px solid var(--acc)}
+.ex .q{font-size:17px}
+.ex ol{margin:12px 0;padding-left:1.4em}
+.use{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0 4px}
+.sec:not(.alt) .use{background:var(--panel)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag2{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-size:14.5px}
+.kw{margin:0 0 .5em;font-size:15.5px;padding-left:12px;border-left:3px solid var(--sun)}
+.ex li{display:none;padding:6px 0}
+.ex li.show{display:list-item;animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}
+.ex li::marker{color:var(--acct);font-family:Mitr,sans-serif}
+.fix{display:block;background:var(--badbg);border-radius:12px;padding:8px 12px;margin:.4em 0;font-size:15px}
+.tip{display:block;background:var(--hi);border-radius:12px;padding:8px 12px;margin:.4em 0;font-size:15px}
+.pic{margin:12px 0;display:grid;gap:10px;justify-items:center}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.pg .ul{width:100%;margin:0}
+.pg .chip{min-width:46px;padding:0 12px}
+.pcard.swap>.ex{animation:stepIn .4s cubic-bezier(.2,.8,.2,1)}
+.pcard .ex{margin-bottom:0}
+.ans{font-family:Mitr,sans-serif;font-size:20px;color:var(--acct)}
+
+/* quiz */
+.dark{background:var(--deep);color:#eef8f9}
+.dark .num{color:var(--sun)}
+.dark .lead{color:#cfe6e9}
+.quiz{max-width:640px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px;transition:opacity .3s,transform .3s}
+.quiz.out{opacity:0;transform:translateX(-30px)}
+.quiz.inr{animation:slideIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}}
+.qm{font-size:14px;color:#bfdde1;margin:0 0 8px}
+.qbar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:18px}
+.qbar span{display:block;height:100%;background:var(--sun);transition:width .5s}
+.qq{font-size:20px;line-height:1.5}
+.qpic{background:rgba(255,255,255,.08);border-radius:16px;padding:10px;margin:0 0 14px;display:grid;justify-items:center;gap:6px;font-size:14.5px;color:#d8eef0}
+.qpic .ab{--s:30px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{min-height:64px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-family:Mitr,sans-serif;font-size:18px;padding:8px;transition:background .25s,border-color .25s,transform .15s}
+.opt:active{transform:scale(.96)}
+.opt.right{background:#1aa36b;border-color:#1aa36b;animation:pop .45s}
+.opt.wrong{background:#d23a3a;border-color:#d23a3a;animation:shake .4s}
+.opt.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.why{margin-top:16px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px;animation:stepIn .4s}
+.why b{color:var(--sun)}
+.score{font-family:Mitr,sans-serif;font-size:64px;color:var(--sun);line-height:1;margin:10px 0}
+.dark .bkr .gl,.dark .bkr .tk{stroke:#fff}
+.qpic .term{background:rgba(255,255,255,.1)}.qpic small{color:#d8eef0}.qpic .ink{stroke:#fff}
+.opt.sm{font:500 15px/1.35 "IBM Plex Sans Thai",sans-serif}
+
+/* summary */
+.sum{display:grid;gap:14px}
+@media(min-width:820px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum .card{margin:0}
+.fl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fl li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fl li b{font-family:Mitr,sans-serif;font-weight:500;font-size:18px;color:var(--acct)}
+.fl li span{font-size:14.5px;color:var(--mute)}
+footer{background:var(--acc);color:#fff;padding:30px 0 90px;font-size:15px}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}.js .rv,.js .rv .stp{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← เลือกวิชา</a><br>
+      <span class="tag">เคมี · มวลอะตอม โมล และสารละลาย</span>
+      <h1>เคมี เริ่มจากศูนย์</h1>
+      <p class="lead">ไล่ตามชีทใบงาน 1.1 ถึง 2.3 ตั้งแต่ “อะตอมหนักเท่าไร” ไปจนถึง “เตรียมสารละลายยังไง” ทุกบทมีภาพที่แตะเล่นได้ และโจทย์จากชีทพร้อมเฉลยทีละขั้น</p>
+    </div>
+    <div class="stage">
+      <svg class="flask" viewBox="0 0 200 240" aria-label="ขวดวัดปริมาตรที่มีสารละลาย" role="img">
+        <defs><clipPath id="fc"><path d="M85 8 H115 V105 A65 65 0 1 1 85 105 Z"/></clipPath></defs>
+        <g clip-path="url(#fc)">
+          <rect x="0" y="122" width="200" height="120" fill="#fff" fill-opacity=".3"/>
+          <rect class="lq" id="hLiq" x="0" y="122" width="200" height="120" fill-opacity="0"/>
+          <g id="hDots"></g>
+        </g>
+        <path class="gl" d="M85 8 H115 V105 A65 65 0 1 1 85 105 Z"/>
+        <line class="mk" x1="80" y1="58" x2="120" y2="58"/>
+      </svg>
+      <div class="res" id="hRes">น้ำเปล่า (ตัวทำละลาย) ยังไม่มีตัวละลายเลย</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn sun" id="hAdd" type="button">เติมตัวละลาย</button>
+        <button class="btn ghost" id="hReset" type="button">เทใหม่</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#atom">1 · มวลอะตอม</a>
+  <a href="#avg">2 · มวลอะตอมเฉลี่ย</a>
+  <a href="#mw">3 · มวลโมเลกุล</a>
+  <a href="#mole">4 · โมล</a>
+  <a href="#pct">5 · ร้อยละโดยมวล</a>
+  <a href="#conc">6 · ความเข้มข้น</a>
+  <a href="#xfrac">7 · เศษส่วนโมล</a>
+  <a href="#prep">8 · เตรียมสารละลาย</a>
+  <a href="#bp">9 · จุดเดือด</a>
+  <a href="#quiz">10 · แบบฝึกหัด</a>
+  <a href="#summary">11 · สรุปสูตร</a>
+</nav>
+
+<main>
+<!-- 1 atomic mass -->
+<section class="sec" id="atom">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 1 · ใบงาน 1.1</p>
+      <h2>มวลอะตอม คือ “หนักกี่เท่า”</h2>
+      <p class="lead">อะตอมเล็กมากจนชั่งตรง ๆ ไม่ได้ เช่น H 1 อะตอม หนักแค่ 0.00000000000000000000000166 กรัม ตัวเลขยาวแบบนี้ใช้ลำบาก นักเคมีเลยตกลงกันว่าจะเอาอะตอมไป<b>เทียบกับก้อนมาตรฐาน</b> แล้วบอกว่าหนักเป็น<b>กี่เท่า</b>ของก้อนนั้น ตัวเลข “กี่เท่า” นี่แหละคือ<b>มวลอะตอม</b></p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>ก้อนมาตรฐานคืออะไร</h3>
+        <div class="row" style="flex-wrap:nowrap;align-items:center">
+          <svg class="pie" id="pie" viewBox="-60 -60 120 120" role="img" aria-label="อะตอม C-12 แบ่งเป็น 12 ส่วน เน้น 1 ส่วน"></svg>
+          <p style="margin:0">เอาอะตอม <b>C-12</b> (คาร์บอน-12) 1 อะตอมมาแบ่งเป็น <b>12 ส่วนเท่า ๆ กัน</b> 1 ส่วน (สีเขียว) คือก้อนมาตรฐาน</p>
+        </div>
+        <p class="formula box" style="margin-top:12px">ก้อนมาตรฐาน = <span class="fr"><span>1</span><span>12</span></span> ของ C-12 = <span class="hl">1.66 × 10<sup>−24</sup> g</span></p>
+        <p class="mute" style="font-size:15px;margin:0">ตัวเลข 1.66 × 10<sup>−24</sup> g ต้องจำ เพราะใช้แทบทุกข้อในใบงาน 1.1</p>
+      </div>
+      <div class="card rv">
+        <h3>ลองชั่งเทียบดู</h3>
+        <p style="margin:0">เลือกธาตุวางบนจานซ้าย แล้วดูว่าต้องใส่ก้อนมาตรฐาน <span class="u" style="display:inline-block;animation:none"></span> กี่ก้อนจานขวาถึงจะเท่ากัน</p>
+        <div class="chips" id="balChips"></div>
+        <div class="bal" id="bal">
+          <div class="post"></div><div class="base"></div>
+          <div class="beam" id="beam">
+            <div class="pan l"><div class="str"></div><div class="dish"></div><div class="load" id="lLoad"></div></div>
+            <div class="pan r"><div class="str"></div><div class="dish"></div><div class="load" id="rLoad"></div></div>
+          </div>
+        </div>
+        <div class="out" id="balOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>สูตรของใบงาน 1.1 และวิธีกลับไปกลับมา</h3>
+      <p class="formula">มวลอะตอม = <span class="fr"><span>มวลของธาตุ 1 อะตอม (g)</span><span>1.66 × 10<sup>−24</sup> g</span></span></p>
+      <div class="conv">
+        <div class="bx">มวลอะตอม<br><b class="ac">เช่น 23</b><br><small class="mute">ไม่มีหน่วย</small></div>
+        <div class="ar"><span>× 1.66 × 10<sup>−24</sup> →</span><span>← ÷ 1.66 × 10<sup>−24</sup></span></div>
+        <div class="bx">มวล 1 อะตอม<br><b class="ac">23 × 1.66 × 10<sup>−24</sup></b><br><small class="mute">หน่วย g</small></div>
+      </div>
+      <p class="note">ถ้าโจทย์ถาม <b>หลายอะตอม</b> (เช่น 5 อะตอม) ให้หามวล 1 อะตอมก่อน แล้ว<b>คูณจำนวนอะตอม</b>ทีหลัง</p>
+    </div>
+    <div class="card rv">
+      <h3>มวลอะตอมที่ใช้บ่อย</h3>
+      <p class="mute" style="font-size:15px">ลูกบอลยิ่งใหญ่ = ยิ่งหนัก · โจทย์มักให้ค่ามา แต่ H C N O Na ควรจำได้เลย</p>
+      <div class="ptab" id="ptab"></div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท</h3>
+    <div class="rv" id="setAtom"></div>
+  </div>
+</section>
+
+<!-- 2 average -->
+<section class="sec alt" id="avg">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 2 · ใบงาน 1.2</p>
+      <h2>มวลอะตอมเฉลี่ย</h2>
+      <p class="lead">ธาตุชนิดเดียวกันมีหลาย “รุ่น” ที่หนักไม่เท่ากัน เรียกว่า<b>ไอโซโทป</b> ในธรรมชาติมีหลายรุ่นปนกันอยู่ มวลอะตอมในตารางธาตุจึงเป็น<b>ค่าเฉลี่ยแบบถ่วงน้ำหนัก</b> รุ่นที่มีเยอะก็มีผลต่อค่าเฉลี่ยมาก</p>
+    </div>
+    <div class="card rv">
+      <h3>ไอโซโทปของออกซิเจน: โปรตอนเท่ากัน นิวตรอนไม่เท่ากัน</h3>
+      <div class="iso" id="iso"></div>
+      <p class="note">อ่านสัญลักษณ์ <b><sup>16</sup><sub>8</sub>O</b>: เลขบน 16 = <b>เลขมวล</b> (โปรตอน + นิวตรอน) เลขล่าง 8 = <b>เลขอะตอม</b> (จำนวนโปรตอน) ออกซิเจนทุกรุ่นมีเลขล่าง 8 เหมือนกัน</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>ลองเล่น: คลอรีน 100 อะตอม</h3>
+        <p style="margin:0">คลอรีนมี 2 รุ่น <b style="color:#2aa864">Cl-35</b> กับ <b style="color:#7c4fd0">Cl-37</b> (ปัดมวลเป็นเลขกลมให้ดูง่าย) เลื่อนดูว่าถ้าสัดส่วนเปลี่ยน ค่าเฉลี่ยขยับยังไง</p>
+        <label class="sl" for="clp">Cl-35 มีร้อยละ <b id="clpv">75</b></label>
+        <input type="range" id="clp" min="0" max="100" step="5" value="75">
+        <div class="g100" id="g100"></div>
+        <div class="nl"><div class="ln"></div><span class="end" style="left:0">35</span><span class="end" style="left:100%">37</span><div class="mk" id="clMk"><span id="clMv">35.5</span></div></div>
+      </div>
+      <div class="card rv">
+        <h3>วิธีคิด</h3>
+        <div class="out" id="clOut" style="margin-top:0"></div>
+        <p class="formula box" style="font-size:clamp(16px,4.4vw,22px)">มวลอะตอมเฉลี่ย = <span class="fr"><span>Σ (มวลแต่ละไอโซโทป × %)</span><span>100</span></span></p>
+        <p style="margin:0">Σ (ซิกมา) แปลว่า “<b>บวกทุกตัว</b>” ทำ 3 ขั้น: <b>1</b> คูณมวลกับ % ของแต่ละรุ่น <b>2</b> บวกกันให้หมด <b>3</b> หาร 100</p>
+        <p class="note">ถ้าโจทย์บอก % ไม่ครบ (เช่น “ที่เหลือเป็น ¹⁸O”) ให้หาเอง: <b>% ที่เหลือ = 100 − % ที่ให้มาทั้งหมด</b></p>
+      </div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท</h3>
+    <div class="rv" id="setAvg"></div>
+  </div>
+</section>
+
+<!-- 3 molecular mass -->
+<section class="sec" id="mw">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 3 · ใบงาน 1.3</p>
+      <h2>มวลโมเลกุล = เอามวลอะตอมมาบวกกัน</h2>
+      <p class="lead">โมเลกุลคืออะตอมหลายตัวจับกัน มวลโมเลกุล (Mw) ก็แค่<b>นับว่ามีอะตอมอะไรกี่ตัว</b> แล้ว<b>บวกมวลอะตอมทุกตัว</b> เข้าด้วยกัน</p>
+    </div>
+    <div class="card rv">
+      <h3>อ่านสูตรเคมีให้ถูกก่อน</h3>
+      <div class="read">
+        <div class="rd"><span class="f">H<sub>2</sub>SO<sub>4</sub></span><span>เลขห้อยท้าย = จำนวนของธาตุ<b>ที่อยู่หน้ามัน</b></span><span>H <b>2</b> ตัว · S <b>1</b> ตัว (ไม่มีเลข = 1) · O <b>4</b> ตัว</span></div>
+        <div class="rd"><span class="f">Ca(OH)<sub>2</sub></span><span>เลขนอกวงเล็บ <b>คูณทุกตัวในวงเล็บ</b></span><span>Ca 1 · O 1×2 = <b>2</b> · H 1×2 = <b>2</b></span></div>
+        <div class="rd"><span class="f">CH<sub>3</sub>COOH</span><span>ธาตุเดียวกันอยู่หลายที่ <b>นับรวมทุกที่</b></span><span>C 1+1 = <b>2</b> · H 3+1 = <b>4</b> · O 1+1 = <b>2</b></span></div>
+        <div class="rd"><span class="f">Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O</span><span>เลขตัวใหญ่ข้างหน้า <b>คูณทั้งก้อนหลังมัน</b></span><span>มี H<sub>2</sub>O ติดมา <b>10</b> โมเลกุล = 10 × 18</span></div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>ตัวต่อโมเลกุล: แตะสูตรเพื่อดูวิธีคิด</h3>
+      <div id="mwChips"></div>
+      <div id="mwOut" aria-live="polite"></div>
+    </div>
+    <div class="warn rv">
+      <div class="card"><p class="x">H<sub>2</sub>SO<sub>4</sub> = 100 ✗</p><p class="ok">H<sub>2</sub>SO<sub>4</sub> = 98 ✓</p><p style="margin:0;font-size:15px">ข้อนี้ในชีทโดนกากบาท: (1×2) + 32 + (16×4) = 2 + 32 + 64 = <b>98</b></p></div>
+      <div class="card"><p class="x">CO<sub>2</sub> = 12 + 16 ✗</p><p class="ok">CO<sub>2</sub> = 12 + 16×2 ✓</p><p style="margin:0;font-size:15px">อย่าลืมคูณเลขห้อยท้าย O มี 2 ตัว ได้ 44 ไม่ใช่ 28 (28 คือ CO)</p></div>
+      <div class="card"><p class="x">Cl<sub>2</sub> = 35.5 ✗</p><p class="ok">Cl<sub>2</sub> = 71 ✓</p><p style="margin:0;font-size:15px">แก๊สบางตัวอยู่เป็นคู่ เช่น H<sub>2</sub> O<sub>2</sub> N<sub>2</sub> Cl<sub>2</sub> ต้องคูณ 2</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 mole -->
+<section class="sec alt" id="mole">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 4 · ใบงาน 1.4</p>
+      <h2>โมล คือ “หน่วยนับ” ของนักเคมี</h2>
+      <p class="lead">เหมือนคำว่า <b>โหล</b> 1 โหล = 12 ชิ้น อะตอมเล็กมากจนต้องใช้หน่วยนับที่ใหญ่มาก ๆ นักเคมีจึงใช้ <b>1 โมล = 6.02 × 10<sup>23</sup> อนุภาค</b> เรียกเลขนี้ว่า<b>เลขอาโวกาโดร</b></p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>โหล กับ โมล</h3>
+        <div class="row" style="flex-wrap:nowrap">
+          <div class="carton" id="carton"></div>
+          <p style="margin:0">ไข่ <b>1 โหล</b> = 12 ฟอง<br>ไข่ <b>2 โหล</b> = 24 ฟอง</p>
+        </div>
+        <p style="margin:14px 0 4px">ส่วน <b>1 โมล</b> คือ 6.02 × 10<sup>23</sup> ซึ่งถ้าเขียนเต็ม ๆ คือ</p>
+        <p class="bign">602,000,000,000,000,000,000,000</p>
+        <p class="mute" style="font-size:15px;margin:0">ใช้นับอะไรก็ได้ที่เล็กมาก: อะตอม โมเลกุล ไอออน อิเล็กตรอน</p>
+      </div>
+      <div class="card rv">
+        <h3>1 โมลของอะไร ต้องดูว่าสารนั้นเป็นอนุภาคแบบไหน</h3>
+        <div class="what">
+          <div><b>Zn</b><span>1 โมล<b>อะตอม</b> = 6.02 × 10<sup>23</sup> อะตอม</span></div>
+          <div><b>CO<sub>2</sub></b><span>1 โมล<b>โมเลกุล</b> = 6.02 × 10<sup>23</sup> โมเลกุล</span></div>
+          <div><b>Ca<sup>2+</sup></b><span>1 โมล<b>ไอออน</b> = 6.02 × 10<sup>23</sup> ไอออน</span></div>
+          <div><b>e<sup>−</sup></b><span>1 โมล<b>อิเล็กตรอน</b> = 6.02 × 10<sup>23</sup> อิเล็กตรอน</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3>ข้างใน CO<sub>2</sub> 1 โมล มีอะไรบ้าง</h3>
+      <p style="margin:0">CO<sub>2</sub> 1 โมเลกุลมี C 1 ตัว และ O 2 ตัว ดังนั้นถ้ามี CO<sub>2</sub> n โมล ก็จะมี C n โมล และ O 2n โมล กดเพิ่ม/ลดดู (1 รูป = 1 โมล)</p>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="co2m" type="button" aria-label="ลด">−</button><span class="ans" id="co2n">CO₂ 1 โมล</span><button class="btn ghost" id="co2p" type="button" aria-label="เพิ่ม">+</button></div>
+      <div class="co2s" id="co2s"></div>
+      <div class="tally" id="co2t"></div>
+      <p class="fix" style="margin-top:12px">ในชีทเขียนว่า “C = 6.02 × 10<sup>23</sup> โมล” ซึ่งไม่ถูก ที่ถูกคือ CO<sub>2</sub> 1 โมล มี <b>C 1 โมล</b> (= 6.02 × 10<sup>23</sup> อะตอม) และ <b>O 2 โมล</b> (= 2 × 6.02 × 10<sup>23</sup> อะตอม) เลข 6.02 × 10<sup>23</sup> เป็น “จำนวนอนุภาค” ไม่ใช่ “จำนวนโมล”</p>
+    </div>
+    <div class="card rv">
+      <h3>สูตรเพิ่มเติม (สูตรที่สำคัญที่สุดของบทนี้)</h3>
+      <p class="formula box">n = <span class="fr"><span>g</span><span>Mw</span></span> = <span class="fr"><span>CV</span><span>1000</span></span> = <span class="fr"><span>V</span><span>22.4</span></span> = <span class="fr"><span>N</span><span>6.02 × 10<sup>23</sup></span></span></p>
+      <div class="units" style="margin-top:12px">
+        <div class="un"><h3>n = g ÷ Mw</h3><p>รู้<b>มวล</b> (g) ของสาร หารด้วยมวลโมเลกุล เช่น น้ำ 36 g = 36 ÷ 18 = 2 โมล</p></div>
+        <div class="un"><h3>n = CV ÷ 1000</h3><p>สารที่<b>ละลายน้ำ</b> C = ความเข้มข้น (mol/dm³) V = ปริมาตร (<b>cm³</b>) ใช้ในบทที่ 6–8</p></div>
+        <div class="un"><h3>n = V ÷ 22.4</h3><p><b>แก๊ส</b>ที่ STP (0 °C 1 บรรยากาศ) แก๊ส 1 โมลมีปริมาตร 22.4 dm³ เสมอ V ต้องเป็น dm³</p></div>
+        <div class="un"><h3>n = N ÷ 6.02×10<sup>23</sup></h3><p>รู้<b>จำนวนอนุภาค</b> (N = จำนวนอะตอม/โมเลกุล) หารด้วยเลขอาโวกาโดร</p></div>
+      </div>
+      <p class="note">ไอเดียหลัก: ทุกสูตร<b>ผ่านโมลเสมอ</b> โจทย์ให้อะไรมา ให้แปลงเป็นโมลก่อน แล้วค่อยแปลงจากโมลไปเป็นสิ่งที่โจทย์ถาม</p>
+    </div>
+    <div class="card rv">
+      <h3>แผนที่โมล: ใส่สิ่งที่รู้ แล้วดูว่ามันวิ่งผ่านโมลยังไง</h3>
+      <p class="ul">สาร</p><div class="chips" id="hubSub" style="margin-top:0"></div>
+      <p class="ul">โจทย์ให้อะไรมา</p><div class="chips" id="hubKnow" style="margin-top:0"></div>
+      <div class="hubin"><label class="sl" style="margin:0">ค่า <span class="mute" id="hubUnit">(g)</span><input id="hubVal" type="text" inputmode="decimal" value="36" aria-label="ค่าที่รู้"></label><button class="btn acc" id="hubGo" type="button">คำนวณ</button></div>
+      <div class="hub" id="hub">
+        <div class="hb n"><small>จำนวนโมล n (ศูนย์กลาง)</small><b id="hubN">–</b></div>
+        <div class="lk v" data-k="g"><span></span></div><div class="lk v" data-k="N"><span></span></div><div class="lk v" data-k="V"><span></span></div>
+        <div class="hb" data-k="g"><small>มวล (g)</small><b>–</b></div>
+        <div class="hb" data-k="N"><small>จำนวนอนุภาค</small><b>–</b></div>
+        <div class="hb" data-k="V"><small>แก๊ส STP (dm³)</small><b>–</b></div>
+      </div>
+      <div class="out" id="hubOut" aria-live="polite"></div>
+    </div>
+    <h3 class="rv">ฝึกใช้สูตรโมล <span class="mute" style="font-size:15px">(ตัวอย่างเพิ่ม ไม่ได้อยู่ในชีท)</span></h3>
+    <div class="rv" id="setMole"></div>
+  </div>
+</section>
+
+<!-- 5 percent -->
+<section class="sec" id="pct">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 5 · ใบงาน 1.5</p>
+      <h2>มวลร้อยละจากสูตรเคมี</h2>
+      <p class="lead">ถามว่า “ในสารนี้ ธาตุ X หนักคิดเป็นกี่ % ของทั้งหมด” เหมือนถามว่าในถุงขนม 100 g มีน้ำตาลกี่ g ให้เอา<b>มวลของธาตุนั้นทั้งหมดในสูตร</b> ไปหาร<b>มวลโมเลกุล</b> แล้วคูณ 100</p>
+    </div>
+    <div class="card rv">
+      <p class="formula box">มวลร้อยละของธาตุ = <span class="fr"><span>จำนวนอะตอมในสูตร × มวลอะตอม</span><span>มวลโมเลกุลของสาร</span></span> × 100</p>
+      <h3 style="margin-top:16px">ลองแบ่งเค้กมวล: แตะสารเพื่อดูว่าแต่ละธาตุกินพื้นที่กี่ %</h3>
+      <div class="chips" id="pctChips"></div>
+      <div class="pbar" id="pbar"></div>
+      <div id="pctRows"></div>
+      <p class="note">เช็กคำตอบง่าย ๆ: <b>ทุก % รวมกันต้องได้ 100</b> (อาจคลาดไป 0.01 เพราะปัดเศษ)</p>
+    </div>
+    <h3 class="rv">โจทย์จากชีท</h3>
+    <div class="rv" id="setPct"></div>
+  </div>
+</section>
+
+<!-- 6 concentration -->
+<section class="sec alt" id="conc">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 6 · ใบงาน 2.1</p>
+      <h2>สารละลาย และความเข้มข้น</h2>
+      <p class="lead"><b>สารละลาย</b> คือของผสมเนื้อเดียวที่เกิดจากสาร 2 ชนิดขึ้นไปมารวมกัน เช่น น้ำเชื่อม = น้ำตาล + น้ำ ตัวที่ถูกละลาย (น้ำตาล) เรียกว่า<b>ตัวละลาย</b> ตัวที่มีมากกว่าและเป็นตัวทำให้ละลาย (น้ำ) เรียกว่า<b>ตัวทำละลาย</b></p>
+    </div>
+    <div class="card rv">
+      <p class="formula" style="padding:4px 0"><span class="ac">ตัวละลาย</span> + <span>ตัวทำละลาย</span> = <b>สารละลาย</b></p>
+      <p style="margin:0"><b>ความเข้มข้น</b> บอกว่ามีตัวละลาย “มากแค่ไหน” เมื่อเทียบกับสารละลายหรือตัวทำละลาย ยิ่งตัวละลายเยอะในน้ำเท่าเดิม ยิ่งเข้มข้น (ในบีกเกอร์ข้างล่าง สียิ่งเข้มขึ้น)</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>บีกเกอร์ทดลอง</h3>
+        <div class="chips" id="cMode"></div>
+        <div id="cSliders"></div>
+        <svg class="bkr" id="cBk" viewBox="0 0 160 190" role="img" aria-label="บีกเกอร์สารละลาย"></svg>
+      </div>
+      <div class="card rv">
+        <h3>คำนวณให้ดู</h3>
+        <div class="out" id="cOut" style="margin-top:0" aria-live="polite"></div>
+        <p class="note">สังเกต: ตัวละลายเท่าเดิม แต่เพิ่มน้ำ → <b>จางลง</b> · น้ำเท่าเดิม แต่เพิ่มตัวละลาย → <b>เข้มขึ้น</b></p>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:12px">หน่วยความเข้มข้น 8 แบบ (จากชีท 2.1)</h3>
+    <p class="rv mute">ดู<b>ตัวส่วน</b>ให้ดี บางหน่วยใช้ “สารละลาย” บางหน่วยใช้ “ตัวทำละลาย” นี่คือจุดที่คนผิดบ่อยที่สุด</p>
+    <div class="units rv" id="units"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card rv">
+        <h3>หน่วยปริมาตรที่ต้องแปลงเป็น</h3>
+        <div class="row" style="flex-wrap:nowrap">
+          <svg class="cube" viewBox="0 0 150 140" role="img" aria-label="ลูกบาศก์ด้านละ 10 เซนติเมตร"><path d="M20 45 L75 20 L130 45 L75 70 Z" fill="rgba(var(--liq),.35)"/><path d="M20 45 V110 L75 135 V70 Z" fill="rgba(var(--liq),.55)"/><path d="M130 45 V110 L75 135 V70 Z" fill="rgba(var(--liq),.2)"/><text x="30" y="132" font-size="12" fill="currentColor">10 cm</text><text x="104" y="132" font-size="12" fill="currentColor">10 cm</text></svg>
+          <div><p style="margin:0">กล่องด้านละ 10 cm จุ 10 × 10 × 10 = 1000 cm³</p><p class="ans" style="margin:.3em 0">1 dm³ = 1 L = 1000 cm³ = 1000 mL</p></div>
+        </div>
+        <p class="note">ในสูตร n = <span class="fr"><span>CV</span><span>1000</span></span> ถ้า V เป็น <b>cm³ หรือ mL → หาร 1000</b> · ถ้า V เป็น <b>dm³ หรือ L → ไม่ต้องหาร</b> ใช้ n = C × V ได้เลย (ตรงกับที่จดไว้ท้ายชีท 2.2)</p>
+      </div>
+      <div class="card rv">
+        <h3>ทางลัดเมื่อโจทย์ให้ % กับความหนาแน่น (d)</h3>
+        <p class="formula box" style="font-size:clamp(18px,5vw,24px)">C (mol/dm³) = <span class="fr"><span>% โดยมวล × 10 × d</span><span>Mw</span></span></p>
+        <p style="margin:0 0 6px">ที่มาของสูตร (ไม่ต้องจำ แต่เข้าใจแล้วจะไม่ลืม):</p>
+        <ol style="margin:0;padding-left:1.3em;font-size:15.5px">
+          <li>คิดสารละลาย 1 dm³ = 1000 cm³</li>
+          <li>มวลสารละลาย = d × 1000 g</li>
+          <li>มวลตัวละลาย = <span class="fr"><span>%</span><span>100</span></span> × d × 1000 = % × 10 × d</li>
+          <li>หาร Mw ให้เป็นโมล → ได้โมลใน 1 dm³ = C พอดี</li>
+        </ol>
+      </div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท (แบบฝึกหัด 2.1)</h3>
+    <div class="rv" id="setConc"></div>
+  </div>
+</section>
+
+<!-- 7 mole fraction -->
+<section class="sec" id="xfrac">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 7 · ใบงาน 2.1 เพิ่มเติม</p>
+      <h2>เศษส่วนโมล (X)</h2>
+      <p class="lead">นับเป็น<b>โมล</b>ทั้งหมดในสารละลาย แล้วถามว่าสารตัวนี้กินส่วนแบ่งเท่าไร เหมือนห้องที่มีนักเรียน 6 คน เป็นผู้หญิง 2 คน สัดส่วนผู้หญิง = 2/6</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <p class="formula box">X<sub>A</sub> = <span class="fr"><span>โมลของ A</span><span>โมลรวมทุกสาร</span></span></p>
+        <p style="margin:0">ร้อยละโดยโมล = X × 100</p>
+        <p class="note">X ของทุกสารรวมกันได้ <b>1 เสมอ</b> หา X ตัวแรกได้แล้ว ตัวที่สองก็คือ 1 − X ตัวแรก ใช้เช็กคำตอบได้ด้วย</p>
+        <p class="mute" style="font-size:15px;margin:0">ระวัง: โจทย์มักให้มาเป็น<b>กรัม</b> ต้องแปลงเป็นโมลก่อนด้วย n = g ÷ Mw ห้ามเอากรัมมาหารกันตรง ๆ</p>
+      </div>
+      <div class="card rv">
+        <h3>เอทานอล 2 โมล + น้ำ 4 โมล</h3>
+        <div class="jar" id="jar"></div>
+        <div class="xbar"><span style="width:33.33%;background:#e0912a">2/6 = 0.33</span><span style="width:66.67%;background:var(--acc)">4/6 = 0.67</span></div>
+        <p class="mute" style="font-size:14.5px;margin:8px 0 0"><span style="color:#e0912a">●</span> เอทานอล (1 ลูก = 1 โมล) <span class="ac">●</span> น้ำ</p>
+      </div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท</h3>
+    <div class="rv" id="setX"></div>
+  </div>
+</section>
+
+<!-- 8 preparation -->
+<section class="sec alt" id="prep">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 8 · ใบงาน 2.2</p>
+      <h2>การเตรียมสารละลาย</h2>
+      <p class="lead">ทำได้ 2 วิธี: <b>1.</b> เตรียมจาก<b>สารบริสุทธิ์</b> (ชั่งผงมาละลาย) และ <b>2.</b> เตรียมจาก<b>สารละลายเข้มข้น</b> (เอามาเจือจาง เติมน้ำ) ก่อนอื่นรู้จักอุปกรณ์ก่อน</p>
+    </div>
+    <h3 class="rv">อุปกรณ์ที่ต้องรู้จัก</h3>
+    <div class="eq rv" id="eq"></div>
+
+    <h3 class="rv" style="margin-top:34px">วิธีที่ 1 · เตรียมจากสารบริสุทธิ์</h3>
+    <div class="steps rv">
+      <div class="stp"><svg viewBox="0 0 86 86"><rect class="ink" x="20" y="8" width="46" height="70" rx="6"/><rect x="26" y="14" width="34" height="16" rx="2" class="lqd"/><text x="43" y="26" text-anchor="middle" font-size="10" fill="currentColor">g = ?</text><g class="fill" opacity=".55"><circle cx="31" cy="42" r="4"/><circle cx="43" cy="42" r="4"/><circle cx="55" cy="42" r="4"/><circle cx="31" cy="55" r="4"/><circle cx="43" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="31" cy="68" r="4"/><circle cx="43" cy="68" r="4"/><circle cx="55" cy="68" r="4"/></g></svg><p><b>คำนวณ</b>มวลสารที่ต้องชั่ง จากความเข้มข้นและปริมาตรที่ต้องการ</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><rect class="ink" x="8" y="52" width="70" height="24" rx="5"/><rect x="16" y="58" width="30" height="11" rx="2" class="fill" opacity=".8"/><text x="31" y="67" text-anchor="middle" font-size="8" fill="#5fe0a0">2.93 g</text><rect class="ink" x="20" y="44" width="46" height="6" rx="2"/><path d="M30 44 Q43 26 56 44 Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/></svg><p><b>ชั่ง</b>สารตามที่คำนวณได้ ด้วยเครื่องชั่ง</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><rect x="18" y="38" width="46" height="38" rx="5" class="lqd"/><path class="ink" d="M14 14 H18 V72 Q18 78 24 78 H58 Q64 78 64 72 V14 H68"/><line class="ink" x1="58" y1="6" x2="40" y2="70"/><g class="fill" opacity=".6"><circle cx="28" cy="66" r="2.5"/><circle cx="36" cy="58" r="2.5"/><circle cx="50" cy="64" r="2.5"/><circle cx="30" cy="50" r="2.5"/></g></svg><p><b>ละลาย</b>สารที่ชั่งด้วยน้ำปริมาณน้อย ๆ ในบีกเกอร์ คนจนละลายหมด</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><defs><clipPath id="vf1"><path d="M37 6 H49 V40 A23 23 0 1 1 37 40 Z"/></clipPath></defs><g clip-path="url(#vf1)"><rect class="lqd fillup" x="10" y="22" width="66" height="64"/></g><path class="ink" d="M37 6 H49 V40 A23 23 0 1 1 37 40 Z"/><line x1="33" y1="22" x2="53" y2="22" stroke="var(--bad)" stroke-width="2.5"/></svg><p><b>เท</b>ลงขวดวัดปริมาตร แล้วเติมน้ำจนถึง<b>ขีดบอกปริมาตร</b> (เส้นแดง) ปิดจุกแล้วเขย่า</p></div>
+    </div>
+    <div class="card rv" style="margin-top:16px">
+      <p class="formula box"><span class="fr"><span>g</span><span>Mw</span></span> = <span class="fr"><span>C × V</span><span>1000</span></span> &nbsp;→&nbsp; g = <span class="fr"><span>C × V × Mw</span><span>1000</span></span></p>
+      <p style="margin:0">g = มวลของสาร (กรัม) · Mw = มวลโมเลกุล · C = ความเข้มข้น (mol/dm³) · V = ปริมาตร (cm³ หรือ mL)</p>
+    </div>
+
+    <h3 class="rv" style="margin-top:34px">วิธีที่ 2 · เตรียมจากสารละลายเข้มข้น (เจือจาง)</h3>
+    <div class="steps rv">
+      <div class="stp"><svg viewBox="0 0 86 86"><rect class="ink" x="20" y="8" width="46" height="70" rx="6"/><rect x="26" y="14" width="34" height="16" rx="2" class="lqd"/><text x="43" y="26" text-anchor="middle" font-size="9" fill="currentColor">V₁ = ?</text><g class="fill" opacity=".55"><circle cx="31" cy="42" r="4"/><circle cx="43" cy="42" r="4"/><circle cx="55" cy="42" r="4"/><circle cx="31" cy="55" r="4"/><circle cx="43" cy="55" r="4"/><circle cx="55" cy="55" r="4"/></g></svg><p><b>คำนวณ</b>ว่าต้องใช้สารละลายเข้มข้นกี่ cm³ (V₁)</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><path class="ink" d="M43 4 V22 M43 46 V80"/><ellipse class="ink" cx="43" cy="34" rx="7" ry="12"/><rect x="40" y="52" width="6" height="26" fill="rgba(var(--liq),.8)"/><line x1="37" y1="14" x2="49" y2="14" stroke="var(--bad)" stroke-width="2"/></svg><p><b>ตวง</b>สารละลายเข้มข้นตามที่คำนวณ ด้วยปิเปต</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><path class="ink" d="M10 18 L30 8 L40 28 L20 38 Z"/><path d="M38 30 Q44 40 46 52" stroke="rgba(var(--liq),.9)" stroke-width="3" fill="none"/><rect x="34" y="58" width="36" height="20" rx="3" class="lqd" opacity=".6"/><path class="ink" d="M30 46 H34 V74 Q34 78 38 78 H66 Q70 78 70 74 V46 H74"/></svg><p><b>เติมน้ำ</b>ลงไป ให้สารละลายเจือจางลง</p></div>
+      <div class="stp"><svg viewBox="0 0 86 86"><defs><clipPath id="vf2"><path d="M37 6 H49 V40 A23 23 0 1 1 37 40 Z"/></clipPath></defs><g clip-path="url(#vf2)"><rect class="lqd fillup" x="10" y="22" width="66" height="64" style="fill:rgba(var(--liq),.22)"/></g><path class="ink" d="M37 6 H49 V40 A23 23 0 1 1 37 40 Z"/><line x1="33" y1="22" x2="53" y2="22" stroke="var(--bad)" stroke-width="2.5"/></svg><p><b>ปรับปริมาตร</b>ในขวดวัดปริมาตรให้ถึงขีด ได้ความเข้มข้นตามต้องการ</p></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card rv">
+        <p class="formula box">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></p>
+        <p style="margin:0 0 4px">C<sub>1</sub> = ความเข้มข้นเริ่มต้น (ขวดเข้มข้น) · V<sub>1</sub> = ปริมาตรที่ดูดมาจากขวดเข้มข้น</p>
+        <p style="margin:0">C<sub>2</sub> = ความเข้มข้นที่ต้องการ · V<sub>2</sub> = ปริมาตร<b>สุดท้าย</b>ที่กำหนด</p>
+        <p class="note">ทำไมสูตรนี้ใช้ได้: เติมน้ำแล้ว<b>จำนวนโมลตัวละลายเท่าเดิม</b> (C × V คือจำนวนโมล) แค่กระจายอยู่ในน้ำมากขึ้น</p>
+        <p class="fix">โจทย์ถาม “<b>เติมน้ำกี่ cm³</b>” ≠ “<b>ปริมาตรสุดท้าย</b>” น้ำที่เติม = V<sub>2</sub> − V<sub>1</sub></p>
+        <p class="mute" style="font-size:15px;margin:0">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> ใช้หน่วย V เป็นอะไรก็ได้ แต่ทั้งสองข้างต้องเป็นหน่วยเดียวกัน ไม่ต้องหาร 1000</p>
+      </div>
+      <div class="card rv">
+        <h3>ลองเจือจางเอง</h3>
+        <label class="sl" for="dC1">C<sub>1</sub> = <b id="dC1v">3</b> mol/dm³</label><input type="range" id="dC1" min="1" max="5" step="0.5" value="3">
+        <label class="sl" for="dV1">V<sub>1</sub> = <b id="dV1v">100</b> cm³</label><input type="range" id="dV1" min="20" max="120" step="10" value="100">
+        <label class="sl" for="dV2">เติมน้ำจนได้ V<sub>2</sub> = <b id="dV2v">150</b> cm³</label><input type="range" id="dV2" min="20" max="250" step="10" value="150">
+        <div class="pair2"><div><svg class="bkr" id="dBk1" viewBox="0 0 160 190" role="img" aria-label="ก่อนเติมน้ำ"></svg><p>ก่อนเติมน้ำ</p></div><div><svg class="bkr" id="dBk2" viewBox="0 0 160 190" role="img" aria-label="หลังเติมน้ำ"></svg><p>หลังเติมน้ำ</p></div></div>
+        <div class="out" id="dOut" aria-live="polite"></div>
+      </div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท (2.2 เพิ่มเติม)</h3>
+    <div class="rv" id="setPrep"></div>
+  </div>
+</section>
+
+<!-- 9 boiling point -->
+<section class="sec" id="bp">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 9 · ใบงาน 2.3</p>
+      <h2>สารละลายเดือดยากกว่าน้ำเปล่า</h2>
+      <p class="lead">น้ำเปล่าเดือดที่ 100 °C แต่พอมีตัวละลาย (ที่ไม่ระเหย) อยู่ด้วย จุดเดือดจะ<b>สูงขึ้น</b> ส่วนจุดเยือกแข็งจะ<b>ต่ำลง</b> สมบัติแบบนี้เรียกว่า<b>สมบัติคอลลิเกทีฟ</b> ซึ่งขึ้นกับ “<b>จำนวน</b>อนุภาคตัวละลาย” อย่างเดียว ไม่สนว่าเป็นสารอะไร</p>
+    </div>
+    <div class="card rv">
+      <h3>ตารางในชีท: ต่างชนิด แต่ความเข้มข้นเท่ากัน → จุดเดือดเท่ากัน</h3>
+      <div class="same">
+        <div class="bx c"><b>กลูโคส</b><div class="sh"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>1 mol/kg · 100.51 °C</small></div>
+        <div class="bx"><b>ซูโครส</b><div class="sh"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>1 mol/kg · 100.51 °C</small></div>
+        <div class="bx t"><b>ยูเรีย</b><div class="sh"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>1 mol/kg · 100.51 °C</small></div>
+      </div>
+      <p class="mute" style="font-size:15px;margin:10px 0 0">รูปร่างอนุภาคต่างกัน แต่<b>จำนวนเท่ากัน</b> จุดเดือดจึงสูงขึ้นเท่ากันคือ 0.51 °C</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3>ลองเพิ่มความเข้มข้น</h3>
+        <div class="chips" id="kbChips"></div>
+        <label class="sl" for="bm">ความเข้มข้น m = <b id="bmv">1.0</b> mol/kg</label>
+        <input type="range" id="bm" min="0" max="2" step="0.1" value="1">
+        <div class="bpw">
+          <svg class="thermo" id="thermo" viewBox="0 0 90 260" role="img" aria-label="เทอร์โมมิเตอร์"></svg>
+          <svg class="bkr" id="bBk" viewBox="0 0 160 190" role="img" aria-label="สารละลายที่กำลังเดือด" style="max-width:150px"></svg>
+        </div>
+        <div class="out" id="bOut" aria-live="polite"></div>
+      </div>
+      <div class="card rv">
+        <h3>สูตรที่ใช้</h3>
+        <p class="formula box">ΔT<sub>b</sub> = K<sub>b</sub> × m</p>
+        <p style="margin:0 0 8px">ΔT<sub>b</sub> = จุดเดือดที่<b>เพิ่มขึ้น</b> (°C) · K<sub>b</sub> = ค่าคงที่ของตัวทำละลาย (น้ำ = 0.51 หรือ 0.512 °C/m ตามที่โจทย์ให้) · m = โมแลลิตี (mol/kg)</p>
+        <p class="formula" style="font-size:clamp(16px,4.4vw,21px)">ΔT<sub>b</sub> = T<sub>สารละลาย</sub> − T<sub>ตัวทำละลายบริสุทธิ์</sub></p>
+        <p class="formula" style="font-size:clamp(16px,4.4vw,21px)">m = <span class="fr"><span>g<sub>1</sub> × 1000</span><span>g<sub>2</sub> × Mw</span></span></p>
+        <p style="margin:0 0 8px;font-size:15px">g<sub>1</sub> = มวลตัวละลาย (g) · g<sub>2</sub> = มวลตัวทำละลาย (g) · Mw ของตัวละลาย<br>รวมเป็นสูตรเดียว: ΔT<sub>b</sub> = <span class="fr"><span>K<sub>b</sub> × g<sub>1</sub> × 1000</span><span>g<sub>2</sub> × Mw</span></span></p>
+        <p class="note">จุดเยือกแข็งกลับกัน: ΔT<sub>f</sub> = T<sub>ตัวทำละลายบริสุทธิ์</sub> − T<sub>สารละลาย</sub> = K<sub>f</sub> × m (สารละลายแข็งตัวที่อุณหภูมิ<b>ต่ำกว่า</b> 0 °C)</p>
+      </div>
+    </div>
+    <h3 class="rv">โจทย์จากชีท</h3>
+    <div class="rv" id="setBp"></div>
+  </div>
+</section>
+
+<!-- 10 quiz -->
+<section class="sec dark" id="quiz">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 10</p>
+      <h2 id="quizTitle">แบบฝึกหัด</h2>
+      <p class="lead">สุ่มลำดับทุกครั้ง ตอบแล้วจะเห็นเหตุผลทันที ผิดก็ไม่เป็นไร อ่านคำอธิบายแล้วไปข้อต่อไป</p>
+    </div>
+    <div class="quiz" id="quizCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 11 summary -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="rv">
+      <p class="num">บทที่ 11</p>
+      <h2>สรุปสูตรก่อนเข้าห้องสอบ</h2>
+    </div>
+    <div class="sum">
+      <div class="card rv"><h3>มวลอะตอม มวลโมเลกุล โมล</h3><ul class="fl">
+        <li><b>มวลอะตอม = มวล 1 อะตอม ÷ 1.66 × 10<sup>−24</sup> g</b><span>กลับด้าน: มวล 1 อะตอม = มวลอะตอม × 1.66 × 10<sup>−24</sup> g</span></li>
+        <li><b>มวลอะตอมเฉลี่ย = Σ(มวล × %) ÷ 100</b><span>% ที่ไม่ได้บอก = 100 − ที่เหลือ</span></li>
+        <li><b>Mw = บวกมวลอะตอมทุกตัว</b><span>เลขห้อยคูณธาตุหน้ามัน · เลขนอกวงเล็บคูณทั้งวงเล็บ</span></li>
+        <li><b>n = g/Mw = CV/1000 = V/22.4 = N/6.02×10<sup>23</sup></b><span>ทุกอย่างผ่านโมลก่อน</span></li>
+        <li><b>มวลร้อยละ = (จำนวนอะตอม × มวลอะตอม) ÷ Mw × 100</b><span>ทุก % รวมกันได้ 100</span></li>
+      </ul></div>
+      <div class="card rv"><h3>สารละลาย</h3><ul class="fl">
+        <li><b>% โดยมวล = g ตัวละลาย ÷ g สารละลาย × 100</b><span>สารละลาย = ตัวละลาย + ตัวทำละลาย</span></li>
+        <li><b>ppm = ÷ สารละลาย × 10<sup>6</sup> · ppb = × 10<sup>9</sup></b><span>1 mg = 10<sup>−3</sup> g · ppb = ppm × 1000</span></li>
+        <li><b>C (mol/dm³) = n ÷ V(dm³) · C = %×10×d ÷ Mw</b><span>V เป็น cm³ ใช้ n = CV/1000</span></li>
+        <li><b>m (mol/kg) = n ÷ kg ตัวทำละลาย</b><span>หารด้วย “ตัวทำละลาย” ไม่ใช่สารละลาย</span></li>
+        <li><b>X = n สารนั้น ÷ n รวม</b><span>X ทุกตัวรวมกัน = 1</span></li>
+        <li><b>C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></b><span>น้ำที่เติม = V<sub>2</sub> − V<sub>1</sub></span></li>
+        <li><b>ΔT<sub>b</sub> = K<sub>b</sub> × m</b><span>จุดเดือดใหม่ = 100 + ΔT<sub>b</sub></span></li>
+      </ul></div>
+    </div>
+    <div class="warn rv" style="margin-top:18px">
+      <div class="card"><p class="x">10 mg = 10<sup>−3</sup> g</p><p class="ok">10 mg = 10<sup>−2</sup> g</p><p style="margin:0;font-size:15px">1 mg = 10<sup>−3</sup> g ดังนั้น 10 mg = 10 × 10<sup>−3</sup> = 10<sup>−2</sup> g</p></div>
+      <div class="card"><p class="x">C = n × V</p><p class="ok">C = n ÷ V</p><p style="margin:0;font-size:15px">0.30 = C × 0.4 ต้องย้ายข้างเป็น C = 0.30 ÷ 0.4 = 0.75 ไม่ใช่คูณ</p></div>
+      <div class="card"><p class="x">ตอบ V<sub>2</sub> เมื่อถามน้ำที่เติม</p><p class="ok">น้ำที่เติม = V<sub>2</sub> − V<sub>1</sub></p><p style="margin:0;font-size:15px">อ่านคำถามท้ายโจทย์ให้ดีว่าถามปริมาตรสุดท้ายหรือน้ำที่เติม</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px">ทำไว้ทบทวนเคมีตามใบงาน 1.1–2.3 · ทุกส่วนใช้ได้แบบออฟไลน์เมื่อโหลดแล้ว</p>
+    <a href="index.html">← กลับไปเลือกวิชา</a>
+  </div>
+</footer>
+
+<button id="up" type="button" aria-label="กลับขึ้นด้านบน">↑</button>
+<script src="chem.js"></script>
+</body>
+</html>
