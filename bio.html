@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th" data-course="bio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวชีวะ: พันธุกรรม ยีน และโครโมโซม</title>
+<meta name="claude:search" content="คอร์สชีววิทยาแบบโต้ตอบ อธิบายเป็นภาษาไทยสำหรับคนเริ่มจากศูนย์ เรื่องการถ่ายทอดทางพันธุกรรมของเมนเดล ตารางผสมพันธุ์ หมู่เลือด ยีนบนโครโมโซมเพศ โครงสร้าง DNA การสร้างโปรตีน และการกลาย มีฝักถั่วให้แตะเปิด เครื่องผสมพันธุ์ ห้องทดลองกลายพันธุ์ ภาพเคลื่อนไหวเล่นทีละขั้น ข้อสอบท้ายทุกบทและข้อสอบจำลอง พื้นสีเขียวถั่วลันเตา ใช้บนมือถือได้">
+<meta name="theme-color" content="#3b7d0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="course.css">
+<style>
+:root{--bg:#fff;--ink:#1a2413;--mute:#586650;--panel:#eef6e4;--line:#d2e1c0;--card:#fff;--acc:#3b7d0e;--acct:#33700a;--sun:#ffc83d;--deep:#17360a;--ok:#0f7f53;--okbg:#def5e9;--badbg:#fde6e3;--bad:#c9342b;--hi:#fff0c2;--rebg:#e9e2fb;--plate:#f3f8ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f150b;--ink:#eef5e8;--mute:#a9b89d;--panel:#18210f;--line:#33422a;--card:#141b0e;--acct:#a5dc6b;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#2a2145;--plate:#e6efd9;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f150b;--ink:#eef5e8;--mute:#a9b89d;--panel:#18210f;--line:#33422a;--card:#141b0e;--acct:#a5dc6b;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#2a2145;--plate:#e6efd9;color-scheme:dark}
+/* pod in the hero */
+.podb{border:0;background:none;padding:0;width:100%;display:block;border-radius:28px}
+.podb svg{display:block;width:100%;height:auto;overflow:visible}
+.lid{transition:transform .8s cubic-bezier(.5,0,.2,1.2);transform-box:fill-box;transform-origin:0 50%}
+.open .lid{transform:translateY(-62px) rotate(-7deg)}
+.pea{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4) backwards}
+.tally{display:grid;gap:8px;margin-top:4px;font:500 16px/1.3 Mitr,sans-serif}
+.tally div{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.tally i{display:block;height:18px;border-radius:9px;transform-origin:0 50%;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
+.tally b{font-weight:500;text-align:right}
+/* allele and base tiles: same colour, same meaning, whole page */
+.al{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 7px;border-radius:11px;font:500 19px/1 Mitr,sans-serif;background:#fff;color:#1a2413;box-shadow:inset 0 0 0 1.5px #b9c8a8}
+.al.D{background:#7b3fc4;color:#fff;box-shadow:none}
+.al sup{font-size:.68em}
+.bt{display:inline-grid;place-items:center;width:34px;height:38px;border-radius:9px;font:500 19px/1 Mitr,sans-serif;color:#1a2413;border:0;padding:0;transition:transform .3s,background .3s}
+.bt.A{background:#ff9d8c}.bt.T{background:#ffc83d}.bt.G{background:#6fd99f}.bt.C{background:#8fd0ff}.bt.U{background:#c9b2ff}
+.bt.chg{outline:3px solid #c42525;outline-offset:1px;animation:pop .45s}
+.bt.gap{background:transparent;border:2px dashed var(--mute)}
+/* punnett */
+.pun{display:grid;gap:6px;margin:14px auto;max-width:430px}
+.pun>*{border-radius:12px;display:grid;place-items:center;text-align:center;font:500 18px/1.2 Mitr,sans-serif}
+.pun .hd{min-height:48px;background:var(--panel)}
+.pun .ce{min-height:86px;background:var(--plate);color:#1c1a24;align-content:center;gap:4px;padding:6px 2px;transition:opacity .35s,transform .35s;animation:pop .5s cubic-bezier(.2,.9,.3,1.3) backwards}
+.pun .ce svg{width:44px;height:44px}
+.pun.p4{max-width:560px;gap:4px}.pun.p4>*{font-size:clamp(12.5px,3.4vw,16px)}.pun.p4 .ce{min-height:70px}.pun.p4 .ce svg{width:30px;height:30px}
+.pun .ce.off{opacity:.2;transform:scale(.92)}
+.rat{display:flex;border-radius:12px;overflow:hidden;min-height:44px;margin:10px 0;gap:3px}
+.rat span,.rat button{border:0;display:grid;place-items:center;font:500 15px/1.2 Mitr,sans-serif;color:#1c1a24;padding:4px 6px;text-align:center;transition:flex-grow .7s cubic-bezier(.3,1,.4,1)}
+.kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+@media(max-width:480px){.kids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kid{background:var(--plate);color:#1c1a24;border-radius:16px;padding:10px 6px;text-align:center;font-size:15px;line-height:1.4;animation:pop .5s backwards}
+.kid svg{width:74px;height:74px;display:block;margin:0 auto 4px}
+.kid b{display:block;font:500 17px/1.4 Mitr,sans-serif}
+.strip{display:flex;gap:4px;align-items:center;margin:4px 0;width:max-content}
+.strip .cd{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--panel);transition:background .4s,opacity .4s}
+.strip .cd.cur{background:var(--sun)}
+.strip small{width:58px;font:500 14px/1.2 Mitr,sans-serif;color:var(--mute);flex:none}
+.aa{min-width:110px;height:40px;border-radius:20px;display:grid;place-items:center;font:500 16px/1 Mitr,sans-serif;background:#3b7d0e;color:#fff;animation:pop .45s backwards}
+.aa.stop{background:#c42525}.aa.new{background:#7b3fc4}.aa.none{background:transparent;color:var(--mute);border:2px dashed var(--line)}
+.seg{display:inline-grid;place-items:center;width:34px;height:52px;font:500 17px/1 Mitr,sans-serif;color:#1c1a24;border-radius:7px}
+.segs{display:flex;gap:2px;min-height:64px;align-items:center;flex-wrap:wrap}
+.kar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:var(--plate);border-radius:18px;padding:12px 8px;color:#1c1a24}
+.kar span{text-align:center;font:500 13px/1.3 Mitr,sans-serif;border-radius:10px;padding:4px 0;transition:background .4s}
+.kar span.hot{background:#ffc83d}
+.kar svg{display:block;height:46px;width:100%}
+.tbl64{border-collapse:separate;border-spacing:4px;font-size:15px;min-width:520px;width:100%}
+.tbl64 td{background:var(--panel);border-radius:10px;padding:8px;vertical-align:top;line-height:1.75}
+.tbl64 th{font:500 17px Mitr,sans-serif;color:var(--acct)}
+.hist{display:flex;align-items:flex-end;gap:6px;height:210px;padding-top:26px}
+.hist div{flex:1;display:grid;justify-items:center;align-content:end;height:100%;font:500 15px/1.3 Mitr,sans-serif}
+.hist i{display:block;width:100%;border-radius:8px 8px 0 0;height:var(--h);transform-origin:50% 100%;animation:growb .8s cubic-bezier(.2,1,.3,1) backwards;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@keyframes growb{from{transform:scaleY(0)}}
+@keyframes sflow{to{transform:translateX(420px)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← เลือกวิชา</a>
+      <h1>ชีวะ เริ่มจากถั่วฝักเดียว</h1>
+      <p class="lead">ทำไมพ่อแม่ถั่วสีเหลืองทั้งคู่ ถึงมีลูกสีเขียวโผล่มาได้ ลองแตะฝักถั่วไปเรื่อย ๆ แล้วดูตัวเลขข้างล่าง คุณกำลังทำการทดลองเดียวกับที่เมนเดลใช้ตอบคำถามนี้</p>
+      <a class="btn sun" href="#plan">ดูแผนติว 1 วัน</a>
+    </div>
+    <div>
+      <button type="button" class="podb" id="pod" aria-label="เปิดฝักถั่วฝักใหม่"></button>
+      <div class="tally" id="tally" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#plan">แผน 1 วัน</a><a href="#base">1 ปูพื้น</a><a href="#mendel">2 เมนเดล</a><a href="#words">3 ศัพท์ที่ต้องรู้</a><a href="#seg">4 กฎการแยก</a><a href="#ind">5 สองลักษณะ</a><a href="#testx">6 ผสมทดสอบ</a><a href="#ext">7 หมู่เลือดและดอกสีชมพู</a><a href="#poly">8 พอลิยีน</a><a href="#sexl">9 ยีนบนโครโมโซมเพศ</a><a href="#link">10 ยีนติดกันและเพศ</a><a href="#found">11 ตามหาสารพันธุกรรม</a><a href="#chro">12 โครโมโซม</a><a href="#helix">13 โครงสร้าง DNA</a><a href="#rep">14 จำลอง DNA</a><a href="#expr">15 สร้างโปรตีน</a><a href="#mut">16 กลายระดับยีน</a><a href="#cmut">17 กลายระดับโครโมโซม</a><a href="#mock">ข้อสอบจำลอง</a><a href="#sum">สรุปก่อนสอบ</a>
+</nav>
+
+<main>
+<section class="sec alt" id="plan"><div class="wrap">
+  <div class="rv"><h2>จบใน 1 วัน แบบไม่ต้องมีพื้นมาก่อน</h2>
+  <p class="lead">บทที่ 1–10 มาจากหน่วยที่ 4 (การถ่ายทอดทางพันธุกรรม) บทที่ 11–17 มาจากหน่วยที่ 5 (ยีนและโครโมโซม) ทุกบทเดินแบบเดียวกัน: เล่นภาพให้เห็นก่อน อ่านคำอธิบาย แล้วทำแบบทดสอบท้ายบท ได้ 75% ขึ้นไปจะมีเครื่องหมายถูกขึ้นบนสารบัญ</p></div>
+  <div class="rv"><div class="sky"><div class="sunb" id="sunb"></div><span id="planN"></span></div><ul class="plan" id="planL"></ul></div>
+</div></section>
+
+<section class="sec" id="base"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 1</p><h2>ปูพื้น: ซูมจากตัวคนลงไปถึงยีน</h2>
+  <p class="lead">คำว่า เซลล์ โครโมโซม DNA ยีน ฟังดูเป็นคนละเรื่อง ที่จริงมันซ้อนกันอยู่ อันหนึ่งอยู่ในอีกอันหนึ่ง กดซูมลงไปทีละชั้น</p></div>
+  <div class="two"><div class="rv" id="plZoom"></div>
+    <div class="rv">
+      <div class="re"><b>คิดเป็นห้องสมุด</b><ul><li><b>นิวเคลียส</b> = ห้องสมุด</li><li><b>โครโมโซม</b> = หนังสือหนึ่งเล่ม (คนมี 46 เล่ม)</li><li><b>ยีน</b> = สูตรอาหารหนึ่งสูตรในเล่มนั้น</li><li><b>เบส A T C G</b> = ตัวอักษรที่ใช้เขียนสูตร</li></ul></div>
+      <div class="ex"><b>จุดออกสอบ</b><p>ยีนคือ <b>ช่วงหนึ่ง</b> ของ DNA ที่กำหนดลักษณะ ไม่ใช่ DNA ทั้งเส้น</p></div>
+    </div></div>
+  <div class="card rv"><h3>โครโมโซมมาเป็นคู่ เพราะเรามีพ่อกับแม่</h3>
+    <p>เซลล์ร่างกายมีโครโมโซม <b>2 ชุด</b> ชุดหนึ่งจากพ่อ ชุดหนึ่งจากแม่ เรียกว่า <b>ดิพลอยด์ (2n)</b> แต่ไข่และอสุจิต้องมีแค่ <b>1 ชุด</b> เรียกว่า <b>แฮพลอยด์ (n)</b> เพื่อที่รวมกันแล้วจะได้ 2 ชุดพอดี ลองเลือกสิ่งมีชีวิต แล้วกดแบ่งเซลล์</p>
+    <div id="ploC"></div><div id="ploV"></div><div class="row"><button type="button" class="btn acc" id="ploB">แบ่งเป็นเซลล์สืบพันธุ์</button><span id="ploT" class="big" aria-live="polite"></span></div>
+    <p class="mute" style="margin-top:10px">การแบ่งเซลล์ที่ลดโครโมโซมลงครึ่งหนึ่งนี้ชื่อ <b>ไมโอซิส</b> จำชื่อไว้ เดี๋ยวจะใช้อีกหลายบท</p></div>
+  <div id="q-base"></div>
+</div></section>
+
+<section class="sec alt" id="mendel"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 2</p><h2>เมนเดลกับสวนถั่วลันเตา</h2>
+  <p class="lead">เกรเกอร์ เมนเดล เป็นบาทหลวงที่นับเมล็ดถั่วเป็นหมื่นเมล็ด แล้วพบว่าลักษณะต่าง ๆ ถูกส่งต่อเป็น “หน่วย” ที่นับได้ ไม่ได้ละลายปนกันเหมือนผสมสี</p></div>
+  <div class="two"><div class="rv" id="plCross"></div>
+    <div class="rv">
+      <div class="card"><h3>ทำไมต้องเป็นถั่วลันเตา</h3><ul><li>อายุสั้น ปลูกง่าย เห็นผลเร็ว</li><li>ให้เมล็ดครั้งละมาก ๆ นับเป็นสถิติได้</li><li>เป็น<b>ดอกสมบูรณ์เพศ</b> มีเกสรผู้และเมียในดอกเดียว ผสมตัวเองได้ และเราควบคุมการผสมข้ามได้</li><li>ลักษณะต่างกันชัด เช่น ม่วงกับขาว ไม่มีสีก้ำกึ่ง</li></ul></div>
+      <div class="ex"><b>ชื่อรุ่น</b><p><b>P</b> = รุ่นพ่อแม่, <b>F<sub>1</sub></b> = รุ่นลูก, <b>F<sub>2</sub></b> = รุ่นหลาน ซึ่งได้จาก F<sub>1</sub> ผสมกันเอง</p></div>
+    </div></div>
+  <div class="card rv"><h3>7 ลักษณะที่เมนเดลทดลอง</h3><p>แตะดูทีละลักษณะ สังเกตว่ารุ่น F<sub>2</sub> ออกมาใกล้ <b>3 : 1</b> ทุกครั้ง</p>
+    <div id="trC"></div><div id="trV"></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>สิ่งที่เมนเดลสรุปได้</h3><ul><li>มีหน่วยควบคุมลักษณะ เขาเรียกว่า <b>แฟกเตอร์ (factor)</b> ซึ่งปัจจุบันเราเรียกว่า <b>ยีน</b></li><li>แฟกเตอร์อยู่<b>เป็นคู่</b></li><li>ลักษณะที่โผล่ในรุ่น F<sub>1</sub> คือ <b>ลักษณะเด่น (dominant)</b></li><li>ลักษณะที่หายไปใน F<sub>1</sub> แล้วกลับมาใน F<sub>2</sub> คือ <b>ลักษณะด้อย (recessive)</b></li></ul></div>
+    <div class="fix rv"><b>อย่าเข้าใจผิด</b><p>“เด่น” ไม่ได้แปลว่าดีกว่าหรือพบบ่อยกว่า แปลแค่ว่า <b>เมื่ออยู่คู่กันแล้ว ตัวเด่นบังตัวด้อย</b> เหมือนใส่เสื้อคลุมทับเสื้อยืด คนอื่นเห็นเสื้อคลุม แต่เสื้อยืดยังอยู่ข้างใน และส่งต่อให้ลูกได้</p></div>
+  </div>
+  <div id="q-mendel"></div>
+</div></section>
+
+<section class="sec" id="words"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 3</p><h2>ศัพท์ 8 คำที่โจทย์ใช้ทุกข้อ</h2>
+  <p class="lead">อ่านโจทย์พันธุกรรมไม่ออกส่วนใหญ่ไม่ใช่เพราะคิดเลขไม่ได้ แต่เพราะไม่รู้ศัพท์ แตะคำแล้วดูว่ามันชี้ไปที่ไหน</p></div>
+  <div class="card rv"><div class="two"><div id="wdP"></div><div><div id="wdC"></div><div class="out" id="wdO" aria-live="polite"></div></div></div></div>
+  <div class="card rv"><h3>ลองเปลี่ยนแอลลีลเอง</h3><p>แตะที่ตัวอักษรเพื่อสลับ P กับ p (P = ดอกม่วง เป็นเด่น, p = ดอกขาว เป็นด้อย)</p>
+    <div class="two"><div id="gtP"></div><div class="out" id="gtO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>จีโนไทป์</th><th>ชื่อเรียก</th><th>พันธุ์</th><th>แสดงออก</th></tr></thead><tbody>
+    <tr><td>PP</td><td>Homozygous dominant</td><td>พันธุ์แท้</td><td>ม่วง (เด่น)</td></tr>
+    <tr><td>Pp</td><td>Heterozygous</td><td>พันธุ์ผสม หรือพันธุ์ทาง</td><td>ม่วง (เด่น)</td></tr>
+    <tr><td>pp</td><td>Homozygous recessive</td><td>พันธุ์แท้</td><td>ขาว (ด้อย)</td></tr></tbody></table></div>
+  <div class="ex rv"><b>เทคนิคจำ</b><p><b>จีโน</b>ไทป์ = <b>ยีน</b> (ตัวอักษรข้างใน) ส่วน <b>ฟีโน</b>ไทป์ = สิ่งที่ตา<b>เห็น</b> และ homo = เหมือน, hetero = ต่าง ถ้าเห็นลักษณะ<b>ด้อย</b> รู้จีโนไทป์ทันทีว่าเป็นตัวเล็กคู่ แต่ถ้าเห็นลักษณะ<b>เด่น</b> ยังมีได้สองแบบ เขียนย่อว่า P_</p></div>
+  <div id="q-words"></div>
+</div></section>
+
+<section class="sec alt" id="seg"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 4</p><h2>กฎการแยก: คู่ต้องแยกกันก่อนไปหาลูก</h2>
+  <p class="lead">Law of segregation บอกว่า ยีนที่อยู่เป็นคู่จะ<b>แยกออกจากกัน</b>ตอนสร้างเซลล์สืบพันธุ์ แต่ละเซลล์ได้ไปแค่ตัวเดียว แล้วกลับมาเป็นคู่ใหม่เมื่อปฏิสนธิ</p></div>
+  <div class="two"><div class="rv" id="plSeg"></div>
+    <div class="rv"><div class="re"><b>เหมือนโยนเหรียญสองอัน</b><p>พ่อ Pp คือเหรียญที่หน้าหนึ่งเป็น P อีกหน้าเป็น p แม่ก็เหมือนกัน โยนพร้อมกัน ออก p ทั้งคู่ 1 ใน 4 ครั้ง ดอกขาวจึงมี 1 ใน 4</p></div>
+    <div class="card"><h3>ทำโจทย์ใน 4 ขั้น</h3><ol><li>เขียนจีโนไทป์พ่อแม่</li><li>แยกคู่ออกเป็นเซลล์สืบพันธุ์</li><li>ใส่ตาราง แล้วจับคู่ทุกช่อง</li><li>นับ: จีโนไทป์ก่อน แล้วค่อยฟีโนไทป์</li></ol></div></div></div>
+  <div class="card rv"><h3>เครื่องผสมพันธุ์</h3><p>เลือกพ่อกับแม่ แล้วดูตารางสร้างตัวเอง ทำให้ครบทุกคู่ที่ต่างกัน แล้วคุณจะเดาคำตอบได้โดยไม่ต้องเขียนตาราง</p>
+    <div class="two"><div><p class="ul">พ่อ</p><div id="paC"></div><p class="ul">แม่</p><div id="paD"></div><div class="out" id="paO" aria-live="polite"></div></div><div id="paG"></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>คู่ผสม</th><th>จีโนไทป์ลูก</th><th>ฟีโนไทป์ลูก</th></tr></thead><tbody>
+    <tr><td>PP × pp</td><td>Pp ทั้งหมด</td><td>เด่นหมด</td></tr>
+    <tr><td>Pp × Pp</td><td>PP : Pp : pp = 1 : 2 : 1</td><td>เด่น : ด้อย = <b>3 : 1</b></td></tr>
+    <tr><td>Pp × pp</td><td>Pp : pp = 1 : 1</td><td>เด่น : ด้อย = <b>1 : 1</b></td></tr></tbody></table></div>
+  <div class="ex rv"><b>อ่านย้อนกลับให้เป็น</b><p>โจทย์ชอบให้ผลลูกมาแล้วถามพ่อแม่ เห็น <b>3 : 1</b> ตอบ Pp × Pp ได้เลย เห็น <b>1 : 1</b> ตอบ Pp × pp และถ้ามีลูกด้อยโผล่มาแม้แต่ต้นเดียว แปลว่า<b>พ่อแม่ต้องมี p ทั้งคู่</b></p></div>
+  <div id="q-seg"></div>
+</div></section>
+
+<section class="sec" id="ind"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 5</p><h2>สองลักษณะพร้อมกัน: 9 : 3 : 3 : 1</h2>
+  <p class="lead">กฎการรวมกลุ่มอย่างอิสระ (Law of independent assortment): ยีนคนละคู่แยกกันโดย<b>ไม่สนใจกัน</b> รูปร่างเมล็ดจะเป็นอะไร ไม่มีผลกับสีเมล็ด</p></div>
+  <div class="re rv"><b>เหมือนหยิบเสื้อกับกางเกง</b><p>มีเสื้อ 2 ตัว กางเกง 2 ตัว หยิบมั่วอย่างละตัวได้ 4 ชุด ต้น RrYy ก็เหมือนกัน หยิบ R หรือ r แล้วหยิบ Y หรือ y ได้เซลล์สืบพันธุ์ 4 แบบ คือ <b>RY, Ry, rY, ry</b></p></div>
+  <div class="card rv"><h3>ตาราง 16 ช่อง</h3><p>R = กลม, r = ย่น, Y = เหลือง, y = เขียว เลือกคู่ผสม แล้วแตะแถบสีเพื่อไฮไลต์ช่อง</p>
+    <div id="diC"></div><div id="diG"></div><div class="rat" id="diR"></div><p id="diO" aria-live="polite"></p></div>
+  <div class="card rv"><h3>ทางลัด: ไม่ต้องวาดตาราง ใช้การคูณ</h3>
+    <p>คิดทีละคู่ยีน แล้วเอามาคูณกัน นี่คือ<b>กฎการคูณ</b> ใช้เมื่อสองเหตุการณ์เกิด “พร้อมกัน” (และ) ลองเลือกสิ่งที่โจทย์อยากได้จาก RrYy × RrYy</p>
+    <div class="two"><div><p class="ul">รูปร่าง</p><div id="muA"></div><p class="ul">สี</p><div id="muB"></div></div><div class="out" id="muO" aria-live="polite"></div></div>
+    <p>ส่วน<b>กฎการบวก</b> ใช้เมื่อเป็น “หรือ” เช่น อยากได้ กลมเขียว หรือ ย่นเหลือง = 3/16 + 3/16 = 6/16 และเมื่อบวกโอกาสทุกแบบเข้าด้วยกันต้องได้ 1 เสมอ (9/16 + 3/16 + 3/16 + 1/16 = 1)</p></div>
+  <div class="ex rv"><b>สูตรที่ใช้บ่อย</b><ul><li>จำนวนแบบของเซลล์สืบพันธุ์ = <b>2<sup>n</sup></b> โดย n คือจำนวนคู่ที่เป็น heterozygous เช่น AaBbCC มี n = 2 ได้ 4 แบบ</li><li>คู่ Aa × Aa: โอกาส AA = 1/4, Aa = 2/4, aa = 1/4, แสดงเด่น (A_) = 3/4</li><li>AaBbCc × AaBbCc โอกาสได้ aabbcc = 1/4 × 1/4 × 1/4 = 1/64</li></ul></div>
+  <div id="q-ind"></div>
+</div></section>
+
+<section class="sec alt" id="testx"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 6</p><h2>ผสมทดสอบ: จับโกหกต้นที่ดูเด่น</h2>
+  <p class="lead">ต้นถั่วสูงอยู่ตรงหน้า มันเป็น TT หรือ Tt ดูด้วยตาไม่มีทางรู้ เมนเดลจึงเอาไปผสมกับ<b>ต้นเตี้ย tt</b> เพราะ tt ส่งได้แต่ t ไม่บังอะไร ลูกจึงเผยความลับของต้นที่สงสัย</p></div>
+  <div class="card rv"><h3>เกมนักสืบ</h3><div id="tgV"></div><div class="row"><button type="button" class="btn acc" data-g="TT">เป็น TT</button><button type="button" class="btn acc" data-g="Tt">เป็น Tt</button><button type="button" class="btn ghost" id="tgN">ต้นใหม่</button></div><p id="tgO" aria-live="polite" style="margin-top:12px;min-height:56px"></p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>Test cross (ผสมทดสอบ)</h3><p>ผสมกับต้น <b>homozygous recessive</b> ซึ่งเรียกว่า <b>tester</b></p><ul><li>ลูกเด่นหมด → ต้นที่สงสัยน่าจะเป็น TT</li><li>ลูกเด่น : ด้อย = 1 : 1 → เป็น Tt</li></ul><p style="margin-top:8px">ใช้เพื่อ<b>หาจีโนไทป์</b></p></div>
+    <div class="card rv"><h3>Backcross (ผสมกลับ)</h3><p>เอา<b>ลูกผสมกลับไปผสมกับรุ่นพ่อหรือแม่</b> ทำซ้ำหลายรุ่น</p><p>ใช้<b>ปรับปรุงพันธุ์</b> เช่น ข้าวพันธุ์อร่อยแต่ไม่ทนโรค ผสมกับพันธุ์ทนโรคแล้ว ผสมกลับไปหาพันธุ์อร่อยซ้ำ ๆ จนได้ข้าวอร่อยเหมือนเดิมที่มียีนทนโรคติดมาด้วย</p></div>
+  </div>
+  <div id="q-testx"></div>
+</div></section>
+
+<section class="sec" id="ext"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 7</p><h2>เมื่อเด่นไม่ได้บังด้อยเสมอไป</h2>
+  <p class="lead">ธรรมชาติมีมากกว่าแบบ “เด่นบังหมด” บทนี้มี 3 แบบที่ออกสอบคู่กันเสมอ</p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>1. เด่นไม่สมบูรณ์: สีผสมกัน</h3><p>ดอกลิ้นมังกร (snapdragon) แดงผสมขาว ได้<b>ชมพู</b> เลือกคู่ผสมดู</p><div id="snC"></div><div class="kids" id="snV"></div><p id="snO"></p></div>
+    <div class="card rv"><h3>2. เด่นร่วม: โชว์ทั้งคู่</h3><p>หมู่เลือด AB มีทั้งแอนติเจน A <b>และ</b> B บนเม็ดเลือดแดง ไม่ได้ผสมเป็นตัวใหม่ แตะดูแต่ละหมู่</p><div id="abC"></div><div id="abV"></div><div class="out" id="abO" aria-live="polite"></div></div>
+  </div>
+  <div class="re rv"><b>จำด้วยกระป๋องสี</b><p><b>เด่นไม่สมบูรณ์</b> = เทสีแดงกับสีขาวรวมกัน ได้ชมพู ส่วน<b>เด่นร่วม</b> = เสื้อลายจุด มีทั้งแดงและขาวเห็นชัดพร้อมกัน</p></div>
+  <div class="card rv"><h3>3. มัลติเปิลแอลลีล และเครื่องคิดหมู่เลือดลูก</h3>
+    <p>ยีนหมู่เลือด ABO มีแอลลีลให้เลือก <b>3 แบบ</b> ในประชากร คือ I<sup>A</sup>, I<sup>B</sup>, i แต่คนหนึ่งคนถือได้แค่ 2 ตัว I<sup>A</sup> กับ I<sup>B</sup> เด่นร่วมกัน และทั้งคู่เด่นข่ม i</p>
+    <div class="two"><div><p class="ul">พ่อ</p><div id="blA"></div><p class="ul">แม่</p><div id="blB"></div></div><div><div class="kids" id="blV"></div><div class="rat" id="blR"></div><p id="blO" aria-live="polite"></p></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>หมู่</th><th>จีโนไทป์</th><th>แอนติเจนบนเม็ดเลือดแดง</th></tr></thead><tbody><tr><td>A</td><td>I<sup>A</sup>I<sup>A</sup> หรือ I<sup>A</sup>i</td><td>A</td></tr><tr><td>B</td><td>I<sup>B</sup>I<sup>B</sup> หรือ I<sup>B</sup>i</td><td>B</td></tr><tr><td>AB</td><td>I<sup>A</sup>I<sup>B</sup></td><td>A และ B</td></tr><tr><td>O</td><td>ii</td><td>ไม่มี</td></tr></tbody></table></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>เด่นไม่สมบูรณ์: F<sub>2</sub> ได้ <b>1 : 2 : 1 ทั้งจีโนไทป์และฟีโนไทป์</b></li><li>พ่อหมู่ A แม่หมู่ B มีลูกได้<b>ครบทั้ง 4 หมู่</b> ถ้าเป็น I<sup>A</sup>i × I<sup>B</sup>i</li><li>คนหมู่ AB มีลูกหมู่ O <b>ไม่ได้</b> และคนหมู่ O มีลูกหมู่ AB ไม่ได้</li></ul></div>
+  <div id="q-ext"></div>
+</div></section>
+
+<section class="sec alt" id="poly"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 8</p><h2>พอลิยีน: ยิ่งมีมาก สียิ่งเข้ม</h2>
+  <p class="lead">ส่วนสูงของเพื่อนในห้องไม่ได้มีแค่ “สูง” กับ “เตี้ย” แต่ไล่ระดับกันไป เพราะมี<b>ยีนหลายคู่ช่วยกันคุมลักษณะเดียว</b> แต่ละตัวเติมผลทีละนิด</p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>เมล็ดข้าวสาลี</h3><p>คุมด้วยยีน 3 คู่ แตะสลับ R กับ r แต่ละ R เพิ่มสีแดงให้เข้มขึ้นหนึ่งขั้น</p><div id="wtV"></div><div class="out" id="wtO" aria-live="polite"></div></div>
+    <div class="card rv"><h3>ผสมพันธุ์ผสมกันเอง ได้โค้งรูประฆัง</h3><p>จำนวนคู่ยีนที่ช่วยกันคุม</p><div id="hiC"></div><div class="hist" id="hiV"></div><p id="hiO" style="margin-top:10px"></p></div>
+  </div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th></th><th>แปรผันต่อเนื่อง</th><th>แปรผันไม่ต่อเนื่อง</th></tr></thead><tbody><tr><td>หน้าตา</td><td>ไล่ระดับ วัดเป็นตัวเลขได้</td><td>แบ่งเป็นพวกชัดเจน</td></tr><tr><td>ยีน</td><td>หลายคู่ (พอลิยีน)</td><td>น้อยคู่ มักคู่เดียว</td></tr><tr><td>สิ่งแวดล้อม</td><td>มีผลมาก</td><td>มีผลน้อยหรือไม่มี</td></tr><tr><td>กราฟ</td><td>โค้งรูประฆัง</td><td>แท่งแยกกัน</td></tr></tbody></table></div>
+  <div class="card rv"><h3>เกมแยกประเภท</h3><div id="poS"></div></div>
+  <div class="fix rv"><b>สไลด์มีจุดพิมพ์สลับ</b><p>หน้า 30 ของหน่วยที่ 4 เขียนว่าพอลิยีนทำให้เกิดการแปรผัน “ไม่ต่อเนื่อง” ที่ถูกคือ <b>ต่อเนื่อง</b> ซึ่งหน้า 36 ของสไลด์ชุดเดียวกันเขียนไว้ถูกแล้ว</p></div>
+  <div id="q-poly"></div>
+</div></section>
+
+<section class="sec" id="sexl"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 9</p><h2>ทำไมตาบอดสีเจอในผู้ชายมากกว่า</h2>
+  <p class="lead">คนมีโครโมโซม 23 คู่ 22 คู่แรกคือ<b>ออโตโซม</b> คุมลักษณะทั่วไป คู่สุดท้ายคือ<b>โครโมโซมเพศ</b> หญิง XX ชาย XY แท่ง X ใหญ่และมียีนเยอะ แท่ง Y เล็กและมียีนน้อย</p></div>
+  <div class="two"><div class="rv" id="xyP"></div>
+    <div class="rv"><div class="re"><b>ยางอะไหล่</b><p>ผู้หญิงมี X สองแท่ง ถ้าแท่งหนึ่งพัง อีกแท่งช่วยได้ เหมือนมียางอะไหล่ ผู้ชายมี X แท่งเดียว ถ้าได้ X ที่พังมา ก็แสดงอาการทันที</p></div>
+    <div class="tbw"><table class="tb"><thead><tr><th>ยีนอยู่บน</th><th>ตัวอย่าง</th><th>เกิดกับ</th></tr></thead><tbody><tr><td>ออโตโซม</td><td>ธาลัสซีเมีย ผิวเผือก ลักยิ้ม</td><td>ชายหญิงเท่ากัน</td></tr><tr><td>X</td><td>ตาบอดสี ฮีโมฟีเลีย (เลือดไหลไม่หยุด)</td><td>ได้ทั้งคู่ ชายพบมากกว่า</td></tr><tr><td>Y</td><td>ขนที่ใบหู</td><td>ชายเท่านั้น</td></tr></tbody></table></div></div></div>
+  <div class="card rv"><h3>เครื่องคิดลูก แบบยีนบน X</h3><div id="sxM"></div>
+    <div class="two"><div><p class="ul">แม่</p><div id="sxA"></div><p class="ul">พ่อ</p><div id="sxB"></div></div><div><div class="kids" id="sxV"></div><div class="out" id="sxO" aria-live="polite"></div></div></div></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>ลูกชายได้ X จาก<b>แม่</b>เสมอ (พ่อให้ Y) ลูกชายตาบอดสี ต้องไปดูที่แม่</li><li>แม่ตาบอดสี (X<sup>c</sup>X<sup>c</sup>) → <b>ลูกชายทุกคน</b>ตาบอดสี</li><li>ลูกสาวจะตาบอดสีได้ พ่อต้องตาบอดสี และแม่ต้องให้ X<sup>c</sup> มาด้วย</li><li>หญิง X<sup>C</sup>X<sup>c</sup> มองเห็นปกติ แต่เป็น<b>พาหะ</b></li><li>แมลงหวี่ตาแดงเป็นเด่น: แม่แดงแท้ × พ่อขาว → F<sub>1</sub> แดงหมด แต่สลับเป็น แม่ขาว × พ่อแดง → ลูกตัวเมียแดง ตัวผู้ขาว <b>ผสมสลับเพศแล้วผลต่างกัน = ยีนอยู่บน X</b></li></ul></div>
+  <div id="q-sexl"></div>
+</div></section>
+
+<section class="sec alt" id="link"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 10</p><h2>ยีนที่นั่งรถคันเดียวกัน กับยีนที่ขึ้นกับเพศ</h2>
+  <p class="lead">กฎ “แยกกันอย่างอิสระ” มีข้อยกเว้น ถ้ายีนสองตัวอยู่<b>ใกล้กันบนโครโมโซมแท่งเดียวกัน</b> มันมักถูกส่งไปด้วยกัน เรียกว่า <b>ลิงค์เกจ (linkage)</b></p></div>
+  <div class="two"><div class="rv" id="plCO"></div>
+    <div class="rv"><div class="re"><b>เพื่อนที่นั่งรถคันเดียวกัน</b><p>นั่งรถคันเดียวกันก็ถึงพร้อมกัน เว้นแต่รถสองคันจอดแลกผู้โดยสารกลางทาง ซึ่งก็คือ <b>ครอสซิงโอเวอร์ (crossing over)</b> ยิ่งนั่งห่างกัน ยิ่งมีโอกาสถูกแลกแยกกัน</p></div>
+    <div class="ex"><b>จุดออกสอบ</b><p>ผสมทดสอบ AaBb × aabb ถ้าอิสระต้องได้ 1 : 1 : 1 : 1 แต่ถ้าได้<b>แบบพ่อแม่เยอะ แบบใหม่น้อย</b> เช่น สีตัวกับปีกของแมลงหวี่ แปลว่าเป็นลิงค์เกจ ส่วนพวกน้อย ๆ คือ <b>recombinant</b> จากครอสซิงโอเวอร์</p></div></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ศีรษะล้าน: ขึ้นกับอิทธิพลของเพศ</h3><p>ยีนอยู่บนออโตโซม มีได้ทั้งสองเพศ แต่ฮอร์โมนทำให้ <b>Bb แสดงผลไม่เหมือนกัน</b> (sex-influenced)</p><div id="baC"></div><div id="baV"></div></div>
+    <div class="card rv"><h3>หางไก่: จำกัดเฉพาะเพศ</h3><p>มียีนทั้งสองเพศ แต่<b>แสดงได้เพศเดียว</b> (sex-limited) เช่น น้ำนม หนวดเครา เสียงทุ้ม และหางยาวในไก่ตัวผู้</p><div id="heC"></div><div id="heV"></div></div>
+  </div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>คำที่ชอบหลอก</th><th>ยีนอยู่ที่</th><th>ใครแสดงได้</th></tr></thead><tbody><tr><td>เกี่ยวเนื่องกับเพศ (sex-linked)</td><td>X หรือ Y</td><td>ขึ้นกับว่าได้แท่งไหน</td></tr><tr><td>ขึ้นกับอิทธิพลเพศ (sex-influenced)</td><td>ออโตโซม</td><td>ทั้งสองเพศ แต่พันธุ์ผสมต่างกัน</td></tr><tr><td>จำกัดเพศ (sex-limited)</td><td>ออโตโซม</td><td>เพศเดียว</td></tr></tbody></table></div>
+  <div id="q-link"></div>
+</div></section>
+
+<section class="sec" id="found"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 11 · เริ่มหน่วยที่ 5</p><h2>คดีตามหาสารพันธุกรรม</h2>
+  <p class="lead">รู้แล้วว่ายีนมีจริง แต่ยีนทำจากอะไร โปรตีนหรือ DNA นักวิทยาศาสตร์ใช้เวลากว่า 70 ปีกว่าจะปิดคดี มาทำการทดลองเดียวกับพวกเขา</p></div>
+  <div class="card rv"><div id="tiC"></div><div class="two"><div id="tiP"></div><div id="tiO" aria-live="polite"></div></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ห้องทดลองของกริฟฟิท</h3><p>แบคทีเรียปอดบวมมี 2 แบบ <b>S</b> ผิวเรียบ มีแคปซูลหุ้ม ทำให้ตาย และ <b>R</b> ผิวขรุขระ ไม่มีแคปซูล ไม่อันตราย เลือกฉีดให้หนู</p><div id="grC"></div><div id="grP"></div><p id="grO" aria-live="polite" style="margin-top:10px;min-height:84px"></p></div>
+    <div class="card rv"><h3>ห้องทดลองของแอเวอรีและคณะ</h3><p>เอาสารสกัดจาก S ที่ตายแล้ว มาทำลายสารทีละชนิดด้วยเอนไซม์ แล้วผสมกับ R ถ้ายังเกิด S ได้ แปลว่าสารที่ทำลายไป<b>ไม่ใช่</b>ตัวการ</p><div id="avC"></div><div id="avP"></div><p id="avO" aria-live="polite" style="margin-top:10px;min-height:84px"></p></div>
+  </div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>กริฟฟิทพบว่า<b>มีสารบางอย่าง</b>ถ่ายทอดจาก S ไป R ได้ แต่ยัง<b>ไม่รู้ว่าเป็นอะไร</b></li><li>แอเวอรี แมคลอยด์ และแมคคาร์ที เป็นผู้สรุปว่าสารนั้นคือ <b>DNA</b></li><li>หลอดที่ใส่ <b>DNase</b> คือหลอดเดียวที่ไม่พบ S</li></ul></div>
+  <div id="q-found"></div>
+</div></section>
+
+<section class="sec alt" id="chro"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 12</p><h2>โครโมโซม: เก็บ DNA ยาว 2 เมตรในเซลล์จิ๋ว</h2>
+  <p class="lead">DNA ในเซลล์คนหนึ่งเซลล์ ถ้ายืดออกยาวราว 2 เมตร ต้องพันและขดหลายชั้นเพื่อให้ลงในนิวเคลียสได้</p></div>
+  <div class="two"><div class="rv" id="plPack"></div>
+    <div class="rv"><div class="re"><b>เหมือนพันสายหูฟัง</b><p>พันสายรอบแกนก่อน แล้วเอาแกนมาเรียงกัน แล้วค่อยขดเป็นก้อน ไม่พันกันยุ่ง และคลี่ออกมาใช้เฉพาะช่วงที่ต้องการได้</p></div>
+    <div class="ex"><b>จุดออกสอบ</b><ul><li>โครโมโซมประกอบด้วย DNA : โปรตีน ประมาณ <b>1 : 2</b></li><li>DNA มีประจุ<b>ลบ</b> (จากฟอสเฟต) ฮิสโตนมีประจุ<b>บวก</b> จึงเกาะกันแน่น</li><li><b>นิวคลีโอโซม</b> = DNA พันรอบฮิสโตน H2A, H2B, H3, H4 อย่างละ 2 โมเลกุล มี H1 ยึดด้านนอก</li><li><b>จีโนม</b> = สารพันธุกรรมทั้งหมดในโครโมโซม 1 ชุด</li></ul></div></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ส่วนประกอบของแท่งโครโมโซม</h3><div id="cpC"></div><div id="cpP"></div><p id="cpO" aria-live="polite" style="margin-top:10px"></p></div>
+    <div class="card rv"><h3>4 รูปร่าง ดูที่ตำแหน่งเซนโทรเมียร์</h3><div id="ctC"></div><div id="ctP"></div><p id="ctO" aria-live="polite" style="margin-top:10px"></p></div>
+  </div>
+  <div class="card rv"><h3>โครมาทิน กับ โครโมโซม ต่างกันแค่สภาพ</h3><p>ตอนเซลล์ไม่แบ่งตัว DNA กับโปรตีนคลายเป็นเส้นใยบาง ๆ เรียกว่า <b>โครมาทิน</b> พอจะแบ่งเซลล์ มันขดแน่นจนเห็นเป็นแท่ง เรียกว่า <b>โครโมโซม</b> ซึ่งมี 2 โครมาทิดติดกันที่<b>เซนโทรเมียร์</b> ไหมพรมเส้นเดิม ต่างกันที่คลายอยู่หรือม้วนเป็นก้อน</p></div>
+  <div id="q-chro"></div>
+</div></section>
+
+<section class="sec" id="helix"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 13</p><h2>โครงสร้าง DNA: บันไดวนที่มีกฎจับคู่</h2>
+  <p class="lead">บันไดมีราวสองข้าง และขั้นบันไดตรงกลาง ราวคือน้ำตาลกับฟอสเฟต ขั้นบันไดคือเบสที่จับคู่กัน แล้วบิดเป็นเกลียวเวียนขวา</p></div>
+  <div class="two"><div class="rv"><div class="fig"><svg class="scene" id="hx" viewBox="0 0 360 300" role="img" aria-label="แบบจำลองเกลียวคู่ DNA หมุน"></svg></div></div>
+    <div class="rv"><div class="tbw"><table class="tb"><tbody><tr><td>กว้าง</td><td>20 Å (2 nm)</td></tr><tr><td>ครบ 1 รอบ</td><td>34 Å = 10 คู่เบส</td></tr><tr><td>คู่เบสห่างกัน</td><td>3.4 Å</td></tr><tr><td>ทิศทาง</td><td>สองสาย<b>สวนทางกัน</b> 5′→3′ คู่กับ 3′→5′</td></tr><tr><td>เกลียว</td><td>เวียนขวา</td></tr></tbody></table></div>
+    <p>5′ และ 3′ (อ่านว่า ห้าไพรม์ สามไพรม์) คือชื่อปลายสาย ปลาย 5′ มีหมู่ฟอสเฟต ปลาย 3′ มีหมู่ –OH คิดเหมือนหัวกับหางของสาย</p></div></div>
+  <div class="card rv"><h3>นิวคลีโอไทด์ 1 ตัว มี 3 ชิ้น</h3><div class="two"><div id="nuP"></div><div><div id="nuC"></div><div class="out" id="nuO" aria-live="polite"></div></div></div></div>
+  <div class="card rv"><h3>เกมจับคู่เบส</h3><p>สายบนให้มาแล้ว แตะเบสเพื่อสร้างสายล่าง สายล่างต้องสวนทางกัน</p><div class="scroll"><div id="bpV"></div></div><div class="row" id="bpB" style="margin-top:12px"></div><p id="bpO" aria-live="polite" style="margin-top:12px;min-height:54px"></p></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li><b>พิวรีน (วง 2 วง)</b> = A, G ส่วน<b>ไพริมิดีน (วงเดียว)</b> = C, T, U</li><li>A กับ T จับด้วยพันธะไฮโดรเจน <b>2</b> พันธะ, G กับ C จับด้วย <b>3</b> พันธะ</li><li>จำนวน A = T และ G = C เสมอในสายคู่ ถ้ามี A 20% แปลว่า T 20% เหลือ 60% แบ่งครึ่ง G 30% C 30%</li><li>G–C เยอะ สายแยกยากกว่า เพราะพันธะเยอะกว่า</li></ul></div>
+    <div class="card rv"><h3>DNA กับ RNA</h3><table class="tb"><thead><tr><th></th><th>DNA</th><th>RNA</th></tr></thead><tbody><tr><td>น้ำตาล</td><td>ดีออกซีไรโบส</td><td>ไรโบส</td></tr><tr><td>เบส</td><td>A <b>T</b> C G</td><td>A <b>U</b> C G</td></tr><tr><td>สาย</td><td>คู่</td><td>เดี่ยว</td></tr><tr><td>ฟอสเฟต</td><td colspan="2">เหมือนกัน</td></tr></tbody></table><p>“ดีออกซี” แปลว่าขาดออกซิเจน คือตรงคาร์บอนตัวที่ 2 ไม่มีหมู่ –OH</p></div>
+  </div>
+  <div id="q-helix"></div>
+</div></section>
+
+<section class="sec alt" id="rep"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 14</p><h2>จำลอง DNA: รูดซิปแล้วสร้างอีกข้าง</h2>
+  <p class="lead">สารพันธุกรรมต้องทำได้ 3 อย่าง <b>จำลองตัวเองได้</b> <b>ควบคุมการสร้างโปรตีนได้</b> และ<b>เปลี่ยนแปลงได้เล็กน้อย</b> บทนี้คือข้อแรก</p></div>
+  <div class="two"><div class="rv" id="plRep"></div>
+    <div class="rv"><div class="re"><b>ทำไมสายหนึ่งต้องสร้างเป็นท่อน ๆ</b><p>DNA polymerase ต่อสายได้ทิศเดียวคือเติมที่ปลาย 3′ เหมือนคนทาสีที่เดินหน้าได้อย่างเดียว สายหนึ่งเดินตามซิปไปได้ยาว ๆ อีกสายหันหลังให้ซิป จึงต้องวิ่งกลับมาเริ่มใหม่ทุกครั้งที่ซิปเปิดเพิ่ม</p></div>
+    <div class="ex"><b>จุดออกสอบ</b><ul><li><b>Leading strand</b> สร้างต่อเนื่อง</li><li><b>Lagging strand</b> สร้างเป็นท่อน เรียกว่า <b>Okazaki fragment</b></li><li>สายใหม่ยาวจาก <b>5′ → 3′</b> เสมอทั้งสองสาย</li></ul></div></div></div>
+  <div class="card rv"><h3>แบบกึ่งอนุรักษ์: ทุกโมเลกุลใหม่มีสายเก่า 1 สาย</h3><p>เลือกจำนวนรอบที่จำลอง สีเข้มคือสายเดิมจากตอนเริ่ม</p><div id="scC"></div><div id="scV"></div><p id="scO" aria-live="polite" style="margin-top:10px"></p></div>
+  <div class="card rv"><h3>ตัวอย่างในสไลด์</h3><p>DNA ต้นแบบ 3′ ATCGAATTCG 5′ สร้างสายใหม่ได้อะไร</p><div class="scroll" id="repE"></div><p style="margin-top:10px">จับคู่ทีละตัว A↔T, C↔G แล้ว<b>สลับหัวท้าย</b>เป็น 5′ ... 3′ อย่าลืมเขียน 5′ กับ 3′ กำกับ โจทย์ชอบหักคะแนนตรงนี้</p></div>
+  <div id="q-rep"></div>
+</div></section>
+
+<section class="sec" id="expr"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 15</p><h2>จาก DNA สู่โปรตีน</h2>
+  <p class="lead">DNA เก็บสูตรอยู่ในนิวเคลียสออกมาไม่ได้ เซลล์จึงลอกสูตรเป็น mRNA (<b>ถอดรหัส</b>) แล้วส่งไปให้ไรโบโซมทำตาม (<b>แปลรหัส</b>)</p></div>
+  <div class="re rv"><b>ครัวของร้านอาหาร</b><p>DNA = ตำราเล่มใหญ่ห้ามเอาออกจากห้อง, mRNA = กระดาษที่ลอกมา 1 สูตร, ไรโบโซม = พ่อครัว, tRNA = คนส่งวัตถุดิบ, กรดอะมิโน = วัตถุดิบ, โปรตีน = จานที่เสร็จแล้ว</p></div>
+  <div class="two"><div class="rv" id="plTx"></div>
+    <div class="rv"><div class="card"><h3>ถอดรหัส (transcription)</h3><p>คู่เบสเหมือนเดิมยกเว้น <b>A บน DNA จับกับ U</b> บน RNA เพราะ RNA ไม่มี T</p><div class="scroll" id="txE"></div></div>
+    <div class="fix"><b>สไลด์พิมพ์ผิด</b><p>หน้าการถอดรหัสเขียนว่า A จับกับ T ตอนสร้าง RNA ต้องเป็น <b>A จับกับ U</b> ตามตัวอย่างในสไลด์เอง</p></div></div></div>
+  <div class="card rv"><h3>แปลรหัส (translation): ขับไรโบโซมเอง</h3><p>อ่าน mRNA ทีละ 3 เบส เรียกว่า <b>โคดอน</b> เริ่มที่ AUG หยุดที่ UAA, UAG หรือ UGA ตัวอย่างนี้มาจากสไลด์</p><div id="tlV"></div><p id="tlO" aria-live="polite" style="min-height:84px;margin-top:10px"></p><div class="row"><button type="button" class="btn acc" id="tlN">เลื่อน 1 โคดอน</button><button type="button" class="btn ghost" id="tlR">เริ่มใหม่</button></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>เปิดตารางโคดอนแบบแตะ</h3><p>เลือกเบสตัวที่ 1, 2, 3 ตามลำดับ</p><p class="ul">ตัวที่ 1</p><div id="co1"></div><p class="ul">ตัวที่ 2</p><div id="co2"></div><p class="ul">ตัวที่ 3</p><div id="co3"></div><div class="out" id="coO" aria-live="polite"></div></div>
+    <div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>โคดอนอยู่บน <b>mRNA</b> แอนติโคดอนอยู่บน <b>tRNA</b></li><li><b>AUG</b> = เริ่ม และเป็นเมไทโอนีน (Met)</li><li>รหัสหยุด 3 ตัว <b>ไม่มีกรดอะมิโน</b> จึงไม่นับ เช่น mRNA จาก AUG ถึงรหัสหยุดยาว 18 เบส = 6 โคดอน = <b>5</b> กรดอะมิโน</li><li>กรดอะมิโนต่อกันด้วย<b>พันธะเพปไทด์</b> จากปลาย N ไปปลาย C</li><li>ไรโบโซมเลื่อนจาก 5′ ไป 3′ ทีละโคดอน</li><li>tRNA เข้าทางช่อง A เชื่อมที่ช่อง P ออกทางช่อง E</li></ul></div>
+  </div>
+  <details class="rv"><summary>ตารางโคดอนเต็ม 64 ช่อง</summary><div class="scroll" id="co64"></div></details>
+  <div id="q-expr"></div>
+</div></section>
+
+<section class="sec alt" id="mut"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 16</p><h2>การกลายระดับยีน: พิมพ์ผิดตัวเดียว เรื่องเปลี่ยน</h2>
+  <p class="lead">มิวเทชันคือสูตรที่ถูกแก้ บางครั้งไม่มีผล บางครั้งพังทั้งจาน เลือกแบบที่มีชื่อในสไลด์ หรือ<b>แตะเบสตัวไหนก็ได้</b>เพื่อเปลี่ยนมันเอง</p></div>
+  <div class="card rv"><div id="muC"></div><div class="scroll" id="mlV" style="padding:4px 4px 8px"></div><div class="out" id="mlO" aria-live="polite"></div></div>
+  <div class="re rv"><b>ลองกับประโยคภาษาไทย</b><p>อ่านทีละ 3 ตัวอักษร: <b>กาก มาก ยาก</b> เปลี่ยนตัวเดียวเป็น กาก <b>ร</b>าก ยาก เพี้ยนแค่คำเดียว (แทนที่) แต่ถ้า<b>ตัด</b>ตัวแรกทิ้ง จะกลายเป็น ากม ากย าก พังทุกคำหลังจากนั้น นี่คือ<b>เลื่อนกรอบ (frameshift)</b></p></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>ชื่อ</th><th>เกิดอะไร</th><th>โปรตีน</th></tr></thead><tbody><tr><td>Silent (เงียบ)</td><td>แทนที่เบส แต่ได้กรดอะมิโนตัวเดิม</td><td>เหมือนเดิม</td></tr><tr><td>Missense (เปลี่ยนรหัส)</td><td>แทนที่เบส แล้วได้กรดอะมิโนตัวใหม่</td><td>เปลี่ยน 1 ตัว</td></tr><tr><td>Nonsense (เป็นรหัสหยุด)</td><td>แทนที่เบส แล้วกลายเป็นรหัสหยุด</td><td>สั้นลง</td></tr><tr><td>Frameshift (เลื่อนกรอบ)</td><td>เพิ่มหรือขาดเบส ที่ไม่ใช่จำนวนเท่าของ 3</td><td>เปลี่ยนตั้งแต่จุดนั้นไป สั้นหรือยาวขึ้นก็ได้</td></tr></tbody></table></div>
+  <div class="card rv"><h3>ตัวอย่างจริง: เม็ดเลือดแดงรูปเคียว</h3><p>เบสเปลี่ยนตัวเดียว ฮีโมโกลบินเพี้ยน เม็ดเลือดแดงจึงงอเป็นเคียว ลำเลียงออกซิเจนได้ไม่ดีและไปอุดหลอดเลือด</p><div id="siC"></div><div id="siV"></div><div class="out" id="siO" aria-live="polite"></div><p class="mute">ศัพท์อังกฤษที่ถูกคือ <b>sickle</b> cell anemia (sickle = เคียว) สไลด์พิมพ์เป็น single</p></div>
+  <div id="q-mut"></div>
+</div></section>
+
+<section class="sec" id="cmut"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 17</p><h2>การกลายระดับโครโมโซม</h2>
+  <p class="lead">คราวนี้ไม่ใช่ผิดแค่ตัวอักษร แต่หน้าหายทั้งหน้า หรือได้หนังสือเกินมาทั้งเล่ม แบ่งเป็นผิดที่<b>รูปร่าง</b> กับผิดที่<b>จำนวน</b></p></div>
+  <div class="card rv"><h3>รูปร่างเปลี่ยน 4 แบบ</h3><div id="stC"></div><div id="stV"></div><p id="stO" aria-live="polite" style="margin-top:10px"></p></div>
+  <div class="two"><div class="rv" id="plND"></div>
+    <div class="rv"><div class="ex"><b>จุดออกสอบ</b><ul><li><b>นอนดิสจังชัน</b> = โครโมโซมไม่ยอมแยกจากกันตอนแบ่งแบบไมโอซิส</li><li>พลาดที่ไมโอซิส <b>I</b> (คู่เหมือนไม่แยก) → ผิดปกติ<b>ทั้ง 4</b> เซลล์: n+1, n+1, n−1, n−1</li><li>พลาดที่ไมโอซิส <b>II</b> (โครมาทิดไม่แยก) → ผิดปกติ <b>2 ใน 4</b>: n+1, n−1, n, n</li></ul></div></div></div>
+  <div class="card rv"><h3>อ่านคาริโอไทป์</h3><p>คาริโอไทป์คือภาพโครโมโซมทุกแท่งเรียงเป็นคู่ เลือกกลุ่มอาการ แล้วดูช่องที่ถูกไฮไลต์</p><div id="kaC"></div><div class="two"><div class="kar" id="kaV"></div><div class="out" id="kaO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="card rv"><h3>เกินมาทั้งชุด ก็ได้แตงโมไร้เมล็ด</h3><div class="two"><div id="wmP"></div><div><p>คนมีโครโมโซมเกิน 1 แท่งก็ผิดปกติแล้ว แต่พืชหลายชนิดเกิน<b>ทั้งชุด</b>ได้ เรียกว่า <b>พอลิพลอยดี (polyploidy)</b> เช่น 3n</p><p>แตงโมไร้เมล็ดเป็น <b>3n</b> ซึ่งมาจาก 4n × 2n โครโมโซม 3 ชุดจับคู่กันไม่ลงตัว จึงสร้างเซลล์สืบพันธุ์ปกติไม่ได้ และไม่มีเมล็ด พืชพอลิพลอยด์มักผลใหญ่ขึ้นด้วย</p><p class="mute">หน้าสุดท้ายของสไลด์มีแค่รูปแตงโม ฝรั่ง องุ่นไร้เมล็ด คำอธิบายส่วนนี้ผมเติมให้</p></div></div></div>
+  <div id="q-cmut"></div>
+</div></section>
+
+<section class="sec alt" id="mock"><div class="wrap">
+  <div class="rv"><h2>ข้อสอบจำลอง</h2><p class="lead">สุ่มมาครั้งละ 20 ข้อจากคลังโจทย์คนละชุดกับท้ายบท จับเวลา 25 นาที ถ้าได้ 16 ขึ้นไปถือว่าพร้อม</p></div>
+  <div id="q-mock"></div>
+</div></section>
+
+<section class="sec" id="sum"><div class="wrap">
+  <div class="rv"><h2>สรุปก่อนเข้าห้องสอบ</h2><p class="lead">อ่านส่วนนี้ซ้ำตอนเช้าวันสอบ ใช้เวลาไม่เกิน 15 นาที</p></div>
+  <h3 class="rv">เห็นตัวเลขนี้ คิดถึงอะไร</h3>
+  <div class="tbw rv"><table class="tb"><tbody id="sumR"></tbody></table></div>
+  <h3 class="rv">เห็นคำนี้ ตอบอะไร</h3>
+  <div class="tbw rv"><table class="tb"><tbody id="sumK"></tbody></table></div>
+  <div class="grid2">
+    <div class="card rv"><h3>เส้นทางเดียวจำได้ทั้งหน่วยที่ 5</h3><p class="big">DNA → mRNA → โปรตีน → ลักษณะ</p><ul><li>DNA → DNA: จำลอง (replication)</li><li>DNA → mRNA: ถอดรหัส (transcription) ที่นิวเคลียส</li><li>mRNA → โปรตีน: แปลรหัส (translation) ที่ไรโบโซม</li><li>DNA เปลี่ยน → อาจเปลี่ยนไปทั้งสาย: การกลาย</li></ul></div>
+    <div class="card rv"><h3>พลาดบ่อย</h3><ul><li>ลืมเปลี่ยน T เป็น U ใน RNA</li><li>ลืมสลับ 5′ กับ 3′ เมื่อเขียนสายคู่สม</li><li>นับรหัสหยุดเป็นกรดอะมิโน</li><li>สลับ “เด่นไม่สมบูรณ์” กับ “เด่นร่วม”</li><li>คิดว่าลูกชายได้ X จากพ่อ</li><li>ตอบ 3 : 1 ทั้งที่โจทย์ถาม<b>จีโนไทป์</b> (1 : 2 : 1)</li></ul></div>
+  </div>
+  <div class="fix rv"><b>จุดในสไลด์ที่ผมแก้ให้แล้ว</b><ul id="errs"></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>เนื้อหาจากสไลด์หน่วยที่ 4 การถ่ายทอดทางพันธุกรรม และหน่วยที่ 5 ยีนและโครโมโซม</p><a href="index.html">← กลับไปเลือกวิชา</a></div></footer>
+<button type="button" id="up" aria-label="กลับขึ้นบน">↑</button>
+<script src="course.js"></script>
+<script src="bio.js"></script>
+<script src="bio-quiz.js"></script>
+</body>
+</html>

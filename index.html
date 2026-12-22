@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติวก่อนสอบ</title>
-<meta name="claude:search" content="หน้าแรกของเว็บติวก่อนสอบภาษาไทย ให้เลือกวิชาที่จะทบทวน มีสามวิชา คือคณิตศาสตร์เรื่องแฟกทอเรียล การเรียงสับเปลี่ยน การจัดหมู่ และความน่าจะเป็น เคมีเรื่องมวลอะตอม โมล และสารละลาย กับภาษาอังกฤษเรื่อง can, could, be able to และ Future หน้าตาเป็นแผงสีแดงที่มีลูกเต๋า แผงสีเขียวน้ำทะเลที่มีขวดทดลองมีฟองลอย และแผงสีน้ำเงินที่มีบล็อกคำสลับที่กัน ออกแบบให้ใช้บนมือถือ">
+<meta name="claude:search" content="หน้าแรกของเว็บติวก่อนสอบภาษาไทย ให้เลือกวิชาที่จะทบทวน มีห้าวิชา คือคณิตศาสตร์เรื่องแฟกทอเรียล การเรียงสับเปลี่ยน การจัดหมู่ และความน่าจะเป็น เคมีเรื่องมวลอะตอม โมล และสารละลาย ภาษาอังกฤษเรื่อง can, could และ Future ชีววิทยาเรื่องพันธุศาสตร์และเทคโนโลยี DNA กับธรณีเรื่องแร่ หิน ปิโตรเลียม ถ่านหิน เป็นแผงสีวิชาละแผง ใช้บนมือถือได้">
 <meta name="theme-color" content="#1c1a24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,13 +20,13 @@ header{padding:26px 20px 18px;max-width:1240px;width:100%;margin:0 auto}
 header h1{font-size:clamp(32px,8vw,48px)}
 header p{margin:6px 0 0;color:#cfc9dc;font-size:17px}
 .subs{display:grid;gap:0}
-@media(min-width:1000px){.subs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.subs{grid-template-columns:repeat(6,minmax(0,1fr))}.sub{grid-column:span 2}.sub.b,.sub.g{grid-column:span 3}}
 .sub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:30px 20px;color:#fff;text-decoration:none;overflow:hidden;min-height:34svh;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards;transition:filter .25s}
-.sub:nth-child(2){animation-delay:.12s}.sub:nth-child(3){animation-delay:.24s}
-@media(min-width:1000px){.sub{padding:40px 32px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:230px auto;align-content:start;justify-items:start}.sub .art,.sub .dice,.sub .wds{order:-1;height:220px;align-content:center;align-self:start}}
+.sub:nth-child(2){animation-delay:.12s}.sub:nth-child(n+3){animation-delay:.24s}
+@media(min-width:1000px){.sub{padding:40px 32px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:230px auto;align-content:start;justify-items:start}.sub .art,.sub .dice,.sub .wds{order:-1;height:220px;align-content:center;align-self:start}.sub.b,.sub.g{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center}.sub.b .art,.sub.g .art{order:0;align-self:center;margin-right:16px}}
 .sub:active{filter:brightness(.92)}
 .sub:focus-visible{outline:4px solid #ffc83d;outline-offset:-6px}
-.m{background:#e03b3b}.c{background:#0b7a8a}.e{background:#2447c6}
+.m{background:#e03b3b}.c{background:#0b7a8a}.e{background:#2447c6}.b{background:#3b7d0e}.g{background:#9a4a12}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 .tag{display:inline-block;background:rgba(0,0,0,.2);padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:12px}
 .sub h2{font-size:clamp(30px,7.5vw,46px)}
@@ -55,6 +55,12 @@ header p{margin:6px 0 0;color:#cfc9dc;font-size:17px}
 .wds b:nth-child(2){top:78px;background:#ffc83d;box-shadow:0 5px 0 #c99a1d;animation:wb 4.5s cubic-bezier(.5,0,.2,1) infinite}
 @keyframes wa{0%,30%,100%{transform:none}38%{transform:translate(-32%,35px)}46%,84%{transform:translateY(70px)}92%{transform:translate(-32%,35px)}}
 @keyframes wb{0%,30%,100%{transform:none}38%{transform:translate(32%,-35px)}46%,84%{transform:translateY(-70px)}92%{transform:translate(32%,-35px)}}
+/* DNA ladder turning */
+.rg{transform-origin:100px 0;animation:tw 4.8s linear infinite}
+@keyframes tw{0%,100%{transform:scaleX(1)}12.5%,87.5%{transform:scaleX(.707)}25%,75%{transform:scaleX(0)}37.5%,62.5%{transform:scaleX(-.707)}50%{transform:scaleX(-1)}}
+/* rock layers opening and closing */
+.sl{animation:sl 5s cubic-bezier(.5,0,.2,1) infinite alternate}
+@keyframes sl{0%,25%{transform:none}75%,100%{transform:translateY(var(--d))}}
 footer{padding:18px 20px 24px;color:#a59fb5;font-size:14px;max-width:1240px;width:100%;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -104,6 +110,26 @@ footer{padding:18px 20px 24px;color:#a59fb5;font-size:14px;max-width:1240px;widt
       <span class="meta">13 บท · ข้อสอบจำลอง 31 ข้อ</span>
     </div>
     <div class="wds" aria-hidden="true"><b>you</b><b>can</b></div>
+  </a>
+  <a class="sub b" href="bio.html">
+    <div>
+      <span class="tag">ชีววิทยา</span>
+      <h2>พันธุศาสตร์และ DNA</h2>
+      <ul class="tp"><li>เมนเดล</li><li>พันธุกรรมนอกกฎ</li><li>โครโมโซม</li><li>DNA</li><li>การสร้างโปรตีน</li><li>มิวเทชัน</li><li>เทคโนโลยี DNA</li></ul>
+      <span class="go">เริ่มติว →</span>
+      <span class="meta">17 บท · ข้อสอบ 103 ข้อ</span>
+    </div>
+    <svg class="art" viewBox="0 0 200 240" aria-hidden="true"><g class="rg" style="animation-delay:-4.80s"><path d="M44 20 H100" stroke="#ffc83d" stroke-width="7"/><path d="M100 20 H156" stroke="#8fd0ff" stroke-width="7"/><circle cx="44" cy="20" r="10" fill="#fff"/><circle cx="156" cy="20" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-4.50s"><path d="M44 42 H100" stroke="#ff9d8c" stroke-width="7"/><path d="M100 42 H156" stroke="#c9f29b" stroke-width="7"/><circle cx="44" cy="42" r="10" fill="#fff"/><circle cx="156" cy="42" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-4.20s"><path d="M44 64 H100" stroke="#ffc83d" stroke-width="7"/><path d="M100 64 H156" stroke="#8fd0ff" stroke-width="7"/><circle cx="44" cy="64" r="10" fill="#fff"/><circle cx="156" cy="64" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-3.90s"><path d="M44 86 H100" stroke="#ff9d8c" stroke-width="7"/><path d="M100 86 H156" stroke="#c9f29b" stroke-width="7"/><circle cx="44" cy="86" r="10" fill="#fff"/><circle cx="156" cy="86" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-3.60s"><path d="M44 108 H100" stroke="#ffc83d" stroke-width="7"/><path d="M100 108 H156" stroke="#8fd0ff" stroke-width="7"/><circle cx="44" cy="108" r="10" fill="#fff"/><circle cx="156" cy="108" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-3.30s"><path d="M44 130 H100" stroke="#ff9d8c" stroke-width="7"/><path d="M100 130 H156" stroke="#c9f29b" stroke-width="7"/><circle cx="44" cy="130" r="10" fill="#fff"/><circle cx="156" cy="130" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-3.00s"><path d="M44 152 H100" stroke="#ffc83d" stroke-width="7"/><path d="M100 152 H156" stroke="#8fd0ff" stroke-width="7"/><circle cx="44" cy="152" r="10" fill="#fff"/><circle cx="156" cy="152" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-2.70s"><path d="M44 174 H100" stroke="#ff9d8c" stroke-width="7"/><path d="M100 174 H156" stroke="#c9f29b" stroke-width="7"/><circle cx="44" cy="174" r="10" fill="#fff"/><circle cx="156" cy="174" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-2.40s"><path d="M44 196 H100" stroke="#ffc83d" stroke-width="7"/><path d="M100 196 H156" stroke="#8fd0ff" stroke-width="7"/><circle cx="44" cy="196" r="10" fill="#fff"/><circle cx="156" cy="196" r="10" fill="#fff"/></g><g class="rg" style="animation-delay:-2.10s"><path d="M44 218 H100" stroke="#ff9d8c" stroke-width="7"/><path d="M100 218 H156" stroke="#c9f29b" stroke-width="7"/><circle cx="44" cy="218" r="10" fill="#fff"/><circle cx="156" cy="218" r="10" fill="#fff"/></g></svg>
+  </a>
+  <a class="sub g" href="earth.html">
+    <div>
+      <span class="tag">วิทยาศาสตร์โลก</span>
+      <h2>แร่ หิน และเชื้อเพลิง</h2>
+      <ul class="tp"><li>สมบัติของแร่</li><li>โมห์ส</li><li>หิน 3 ประเภท</li><li>วัฏจักรหิน</li><li>ปิโตรเลียม</li><li>ถ่านหิน</li></ul>
+      <span class="go">เริ่มติว →</span>
+      <span class="meta">14 บท · ข้อสอบ 87 ข้อ</span>
+    </div>
+    <svg class="art" viewBox="0 -10 200 250" aria-hidden="true"><g class="sl" style="--d:12px"><path d="M20 150 L100 190 V222 L20 182Z" fill="#c9a99a"/><path d="M180 150 L100 190 V222 L180 182Z" fill="#a98a7c"/><path d="M100 110 L180 150 L100 190 L20 150Z" fill="#e6d3c9"/></g><g class="sl" style="--d:4px"><path d="M20 118 L100 158 V190 L20 150Z" fill="#2f2e37"/><path d="M180 118 L100 158 V190 L180 150Z" fill="#1c1b20"/><path d="M100 78 L180 118 L100 158 L20 118Z" fill="#4a4954"/></g><g class="sl" style="--d:-4px"><path d="M20 86 L100 126 V158 L20 118Z" fill="#bd934e"/><path d="M180 86 L100 126 V158 L180 118Z" fill="#96713a"/><path d="M100 46 L180 86 L100 126 L20 86Z" fill="#dcb573"/></g><g class="sl" style="--d:-12px"><path d="M20 54 L100 94 V126 L20 86Z" fill="#8a5a30"/><path d="M180 54 L100 94 V126 L180 86Z" fill="#6d4522"/><path d="M100 14 L180 54 L100 94 L20 54Z" fill="#8fc46a"/></g></svg>
   </a>
 </main>
 <footer>ทำไว้ทบทวนก่อนสอบ · เปิดบนมือถือได้ทุกหน้า</footer>

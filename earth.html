@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th" data-course="earth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวโลกและธรณี: แร่ หิน ปิโตรเลียม ถ่านหิน</title>
+<meta name="claude:search" content="คอร์สทรัพยากรธรณีแบบโต้ตอบ อธิบายเป็นภาษาไทยสำหรับคนเริ่มจากศูนย์ เรื่องแร่ หิน วัฏจักรหิน ปิโตรเลียม และถ่านหิน มีภาพตัดขวางใต้ดินให้แตะเจาะทีละชั้น ผลึกสามมิติที่หมุนได้ เครื่องทดสอบความแข็ง เปลวไฟเปลี่ยนสี หอกลั่นน้ำมัน เกมวัฏจักรหิน ข้อสอบท้ายทุกบทและข้อสอบจำลอง พื้นสีสนิมเหล็ก ใช้บนมือถือได้">
+<meta name="theme-color" content="#9a4a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="course.css">
+<style>
+:root{--bg:#fff;--ink:#241a12;--mute:#6a5c50;--panel:#f1eeea;--line:#dcd4cb;--card:#fff;--acc:#9a4a12;--acct:#8c4210;--sun:#ffc83d;--deep:#3a1d0b;--ok:#0f7f53;--okbg:#def5e9;--badbg:#fde6e3;--bad:#c9342b;--hi:#fff0c2;--rebg:#dceef2;--plate:#f5f3ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15110d;--ink:#f5eee7;--mute:#b9aa9c;--panel:#221b15;--line:#40352b;--card:#1c1611;--acct:#f0a868;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#17323a;--plate:#ebe7e0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15110d;--ink:#f5eee7;--mute:#b9aa9c;--panel:#221b15;--line:#40352b;--card:#1c1611;--acct:#f0a868;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#17323a;--plate:#ebe7e0;color-scheme:dark}
+.dig{border-radius:28px;overflow:hidden;background:#bfe3f2}
+.dig svg{display:block;width:100%;height:auto}
+.ly{cursor:pointer;transition:opacity .4s}
+.ly:focus{outline:none}.ly:focus-visible>path:first-child{stroke:#ffc83d;stroke-width:5}
+.picked .ly:not(.on){opacity:.45}
+#bit{transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform-origin:0 0}
+.digo{min-height:96px;margin-top:14px}
+.digo b{font:500 20px/1.4 Mitr,sans-serif;display:block}
+.digo a{font-weight:600;text-underline-offset:4px;display:inline-flex;min-height:36px;align-items:center}
+.mohs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin:14px 0 6px}
+.mohs i{display:grid;place-items:end center;border-radius:8px 8px 0 0;font:500 15px/1.6 Mitr,sans-serif;font-style:normal;color:#1c1a24;background:#e2cdb4;height:var(--h);transition:background .4s,transform .4s;transform-origin:50% 100%}
+.mohs i.a{background:#ffc83d}.mohs i.b{background:#8fd0ff}
+.cake{display:flex;flex-direction:column-reverse;height:270px;padding:12px;border-radius:18px;background:var(--plate);color:#1c1a24;justify-content:flex-start;perspective:600px}
+.cake div{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:500 15px/1 Mitr,sans-serif;animation:pour .6s cubic-bezier(.3,1.2,.4,1) backwards;transition:border-radius .8s,transform .8s}
+.cake div:first-child{border-radius:0 0 12px 12px}
+.cake.bent div{border-radius:50%/60% 60% 0 0;transform:scaleY(1.05)}
+@keyframes pour{from{transform:translateY(-120px) scaleX(.3);opacity:0}}
+.oc{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--plate);color:#1c1a24;border-radius:18px;padding:14px}
+.oc p{margin:0 0 6px;text-align:center;font:500 16px/1.3 Mitr,sans-serif}
+.oc button{display:grid;place-items:center;width:100%;height:52px;border:0;color:#1c1a24;transition:opacity .4s,box-shadow .4s;padding:0}
+.oc button svg{height:38px;width:64px}
+.oc.sel button{opacity:.4}.oc.sel button.on{opacity:1;box-shadow:inset 0 0 0 4px #c42525}
+.rk{text-align:center;font-size:15px;line-height:1.45;color:#1c1a24;background:var(--plate);border-radius:16px;padding:10px}
+.rk svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.rk b{display:block;font:500 17px/1.4 Mitr,sans-serif}
+.rks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:12px 0}
+.gem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gem button{border:0;background:var(--plate);color:#1c1a24;border-radius:14px;min-height:92px;padding:8px 4px;font:500 15px/1.3 Mitr,sans-serif;transition:transform .2s,box-shadow .3s}
+.gem button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #9a4a12;transform:translateY(-3px)}
+.gem svg{display:block;width:44px;height:40px;margin:0 auto 4px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.draw{stroke-dasharray:100;stroke-dashoffset:0;animation:draw 1.3s ease .2s backwards}
+@keyframes rub{from{transform:translateX(-170px)}}.rub{animation:rub 1.3s ease .2s backwards}
+@keyframes sheen{from{transform:translateX(-60px)}60%,to{transform:translateX(280px)}}.sheen{animation:sheen 3.4s ease-in-out infinite}
+@keyframes twk{50%{transform:scale(.3);opacity:.3}}.twk{animation:twk 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pcs{from{transform:none}}.pc{transform:translate(var(--x),var(--y));animation:pcs .9s cubic-bezier(.4,0,.1,1) .35s backwards}
+@keyframes glow{from{opacity:.45}to{opacity:1}}.glow{animation:glow 1s ease-in-out infinite alternate}
+@keyframes hit{0%,55%{transform:translateY(-14px) rotate(-14deg)}75%{transform:translateY(46px)}100%{transform:translateY(-14px) rotate(-14deg)}}.hit{animation:hit 1.8s ease-in infinite;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes sqh{0%,70%,100%{transform:none}80%{transform:scale(1.35,.55)}}.squash{animation:sqh 1.8s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pull{from{transform:translateX(-46px)}}.pull{animation:pull 1.4s cubic-bezier(.6,0,.9,.4) infinite alternate}
+@keyframes push{from{transform:none}to{transform:translate(12px,8px)}}.push{animation:push 2.4s ease-in-out infinite alternate}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(4.2);opacity:0}}.ping{animation:ping 2.4s linear infinite backwards;transform-box:fill-box;transform-origin:50% 0}
+@keyframes drl{from{transform:translateY(-34px)}to{transform:translateY(0)}}.drl{animation:drl 2.4s ease-in-out infinite alternate}
+@keyframes blinkk{from{opacity:1}to{opacity:.3}}.blinkk{animation:blinkk .9s ease-in-out infinite alternate}
+@keyframes growx{from{width:0}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← เลือกวิชา</a>
+      <h1>ใต้เท้าเรามีอะไร</h1>
+      <p class="lead">แร่ หิน น้ำมัน และถ่านหิน อยู่ในพื้นดินผืนเดียวกัน แค่คนละชั้น แตะชั้นที่สงสัย หัวเจาะจะลงไปถึงตรงนั้น แล้วบอกว่าเรียนเรื่องนี้ในบทไหน</p>
+      <a class="btn sun" href="#plan">ดูแผนติว 1 วัน</a>
+    </div>
+    <div><div class="dig" id="dig"></div><div class="digo" id="digO" aria-live="polite"></div></div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#plan">แผน 1 วัน</a><a href="#min">1 แร่คืออะไร</a><a href="#bond">2 พันธะในแร่</a><a href="#look">3 สี ผง ความวาว</a><a href="#xtal">4 ผลึกและรอยแตก</a><a href="#hard">5 ความแข็งและอื่น ๆ</a><a href="#chem">6 ทดสอบทางเคมี</a><a href="#group">7 จัดกลุ่มแร่</a><a href="#ign">8 หินอัคนี</a><a href="#sed">9 หินตะกอน</a><a href="#met">10 หินแปร</a><a href="#cyc">11 วัฏจักรหิน</a><a href="#oil">12 ปิโตรเลียม</a><a href="#dist">13 หอกลั่น</a><a href="#coal">14 ถ่านหิน</a><a href="#mock">ข้อสอบจำลอง</a><a href="#sum">สรุปก่อนสอบ</a>
+</nav>
+
+<main>
+<section class="sec alt" id="plan"><div class="wrap">
+  <div class="rv"><h2>จบใน 1 วัน เริ่มจากไม่รู้จักหินสักก้อน</h2>
+  <p class="lead">เนื้อหาทั้งหมดมาจากหน่วยที่ 5 ทรัพยากรธรณี วิชาโลก ดาราศาสตร์และอวกาศ ม.4 เทอม 2 ทั้งสามไฟล์ คือ แร่ (บทที่ 1–7) หิน (บทที่ 8–11) และเชื้อเพลิง (บทที่ 12–14)</p></div>
+  <div class="rv"><div class="sky"><div class="sunb" id="sunb"></div><span id="planN"></span></div><ul class="plan" id="planL"></ul></div>
+</div></section>
+
+<section class="sec" id="min"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 1</p><h2>ทรัพยากรธรณี และแร่คืออะไร</h2>
+  <p class="lead"><b>ทรัพยากรธรณี</b> คือทรัพยากรที่เกิดจากกระบวนการทางธรณีวิทยา ใช้แล้ว<b>หมดไป</b> สร้างทดแทนไม่ทัน (non-renewable) มี 4 เรื่องหลักคือ แร่ หิน ปิโตรเลียม ถ่านหิน</p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>เช็กลิสต์ 5 ข้อของคำว่า “แร่”</h3><ol><li>เกิดเอง<b>ตามธรรมชาติ</b></li><li>เป็น<b>ของแข็ง</b></li><li>เป็นธาตุหรือสารประกอบ<b>อนินทรีย์</b> (ไม่ใช่เนื้อเยื่อหรือสารจากสิ่งมีชีวิต)</li><li>มี<b>โครงสร้างผลึก</b> อะตอมเรียงเป็นระเบียบ</li><li>มี<b>สมบัติทางเคมีและกายภาพแน่นอน</b></li></ol><p style="margin-top:8px">ต้องผ่าน<b>ครบทุกข้อ</b> ขาดข้อเดียวก็ไม่ใช่แร่</p></div>
+    <div class="card rv"><h3>เอาไปใช้ทำอะไร</h3><table class="tb"><tbody><tr><td>อุตสาหกรรม</td><td>เหล็ก ทองแดง ปูนซีเมนต์ แก้ว</td></tr><tr><td>เชื้อเพลิง</td><td>น้ำมัน แก๊ส ถ่านหิน</td></tr><tr><td>การเกษตร</td><td>ปุ๋ยโพแทช ฟอสเฟต ปูนขาว</td></tr><tr><td>ท่องเที่ยว</td><td>ถ้ำหินปูน ภูเขา หน้าผา</td></tr></tbody></table></div>
+  </div>
+  <div class="card rv"><h3>เกม: ใช่แร่ไหม</h3><div id="miS"></div></div>
+  <div class="re rv"><b>แร่กับหิน ต่างกันอย่างไร</b><p>แร่เหมือน<b>วัตถุดิบ</b> เช่น แป้ง น้ำตาล ไข่ ส่วนหินเหมือน<b>ขนม</b>ที่ทำจากวัตถุดิบอย่างเดียวหรือหลายอย่างรวมกัน หินแกรนิตหนึ่งก้อนมีทั้งแร่ควอตซ์ เฟลด์สปาร์ และไมกา</p></div>
+  <div id="q-min"></div>
+</div></section>
+
+<section class="sec alt" id="bond"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 2</p><h2>ทุบแร่ดู แล้วจะรู้ว่าอะตอมจับกันแบบไหน</h2>
+  <p class="lead">สมบัติที่เห็นจากข้างนอก มาจาก<b>พันธะเคมี</b>ข้างใน เลือกชนิดพันธะ แล้วกดค้อน</p></div>
+  <div class="card rv"><div id="boC"></div><div class="two"><div id="boP"></div><div><div class="out" id="boO" aria-live="polite"></div><button type="button" class="btn acc" id="boB">ทุบด้วยค้อน</button></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>พันธะ</th><th>เกิดอย่างไร</th><th>สมบัติ</th></tr></thead><tbody>
+    <tr><td>ไอออนิก<br><span class="mute" style="font-weight:400">หมู่เฮไลด์: เฮไลต์ ซิลไวต์ ฟลูออไรต์</span></td><td>โลหะให้อิเล็กตรอนกลายเป็นบวก อโลหะรับกลายเป็นลบ แล้วดูดกัน</td><td>แข็งแต่เปราะ นำไฟฟ้าและความร้อนไม่ดี</td></tr>
+    <tr><td>โคเวเลนต์<br><span class="mute" style="font-weight:400">เพชร สฟาเลอไรต์</span></td><td>อโลหะใช้อิเล็กตรอนร่วมกัน</td><td>แข็งมาก จุดหลอมเหลวสูง ไม่นำไฟฟ้า</td></tr>
+    <tr><td><span style="white-space:nowrap">แวนเดอร์วาลส์</span><br><span class="mute" style="font-weight:400">แกรไฟต์ ไมกา</span></td><td>แรงอ่อน ๆ ระหว่างชั้น</td><td>ลอกเป็นแผ่นง่าย</td></tr>
+    <tr><td>โลหะ<br><span class="mute" style="font-weight:400">ทองคำ เงิน ทองแดง</span></td><td>เวเลนซ์อิเล็กตรอนเคลื่อนที่ทั่วทั้งก้อน</td><td>เหนียว ตีเป็นแผ่นได้ นำไฟฟ้าและความร้อนดี</td></tr></tbody></table></div>
+  <div class="grid2"><div class="re rv"><b>ไส้ดินสอ</b><p>ไส้ดินสอทำจากแกรไฟต์ เขียนแล้วติดกระดาษเพราะแผ่นคาร์บอนหลุดออกมาทีละชั้น ทั้งที่เป็นคาร์บอนล้วนเหมือนเพชร ต่างกันแค่การเรียงตัว</p></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>แข็งแต่เปราะ → ไอออนิก</li><li>ทอง เงิน นำไฟฟ้า → โลหะ</li><li>เพชร → โคเวเลนต์</li><li>หมู่เฮไลด์ → ไอออนิก</li></ul></div></div>
+  <div id="q-bond"></div>
+</div></section>
+
+<section class="sec" id="look"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 3</p><h2>ดูด้วยตา: สี ผงละเอียด ความวาว ความโปร่ง</h2>
+  <p class="lead">สมบัติทางกายภาพมี 17 ข้อ เริ่มจาก 4 ข้อแรกที่ใช้แค่ตากับแผ่นกระเบื้อง</p></div>
+  <div class="card rv"><h3>สีหลอกตาได้ แต่สีผงไม่ค่อยหลอก</h3><p>ควอตซ์มีทั้งสีชมพู ม่วง ดำ และใส ดูสีอย่างเดียวจึงจำแนกได้แค่คร่าว ๆ นักธรณีวิทยาเอาแร่ไป<b>ขีดบนแผ่นกระเบื้องที่ไม่เคลือบ</b> แล้วดูสีผง (streak)</p>
+    <div id="skC"></div><div class="two"><div id="skP"></div><div class="out" id="skO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ความวาว (luster)</h3><p>แสงสะท้อนจากผิวแร่ดูเหมือนอะไร</p><div id="luC"></div><div id="luP"></div><div class="out" id="luO" aria-live="polite"></div></div>
+    <div class="card rv"><h3>ความโปร่ง (transparency)</h3><p>วางแร่ทับตัวอักษร แล้วยังอ่านได้ไหม</p><div id="trC"></div><div id="trP"></div><div class="out" id="trO" aria-live="polite"></div></div>
+  </div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li><b>ฮีมาไทต์</b> ก้อนดำหรือน้ำตาลเข้ม แต่ผง<b>น้ำตาลอมแดง</b></li><li><b>ไพไรต์</b> ก้อนสีทอง แต่ผง<b>เทาอมเขียว</b> จึงรู้ว่าไม่ใช่ทอง</li><li>สีผง<b>น่าเชื่อถือกว่า</b>สีของก้อนแร่</li></ul></div>
+  <div id="q-look"></div>
+</div></section>
+
+<section class="sec alt" id="xtal"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 4</p><h2>ผลึก 6 ระบบ และวิธีที่แร่แตก</h2>
+  <p class="lead">อะตอมในแร่เรียงเป็นระเบียบ จึงโตเป็นรูปทรงที่คาดเดาได้ ดูแค่ 2 อย่าง: <b>แกนยาวเท่ากันไหม</b> และ <b>แกนตั้งฉากกันไหม</b></p></div>
+  <div class="card rv"><div id="xtC"></div><div class="two"><div><div class="fig"><svg class="scene" id="xtS" viewBox="0 0 360 290" role="img" aria-label="ผลึกสามมิติหมุนได้" style="touch-action:pan-y;cursor:grab"></svg></div><p class="mute" style="margin:6px 0 0">ลากซ้ายขวาเพื่อหมุนเอง</p></div><div class="out" id="xtO" aria-live="polite"></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>ระบบ</th><th>ความยาวแกน และมุม</th><th>ตัวอย่าง</th></tr></thead><tbody id="xtT"></tbody></table></div>
+  <div class="grid2">
+    <div class="card rv"><h3>แนวแตกเรียบ (cleavage)</h3><p>แตกตามระนาบอะตอม ได้หน้า<b>เรียบ</b> นับจำนวนแนว แล้วดูว่าตั้งฉากไหม</p><div id="clC"></div><div id="clP"></div><p id="clO" aria-live="polite" style="margin-top:10px"></p></div>
+    <div class="card rv"><h3>รอยแตก (fracture) และลักษณะผลึก</h3><div id="fxC"></div><div id="fxP"></div><p id="fxO" aria-live="polite" style="margin-top:10px"></p></div>
+  </div>
+  <div class="ex rv"><b>จำแบบไล่จาก “เท่าหมด” ไป “เบี้ยวหมด”</b><p>สามแกน<b>เท่า</b> → สองแกน<b>เท่า</b> → สามแกน<b>ราบ</b> → สามแกน<b>ต่าง</b> (ยังตั้งฉาก) → <b>หนึ่ง</b>แกนเอียง → <b>สาม</b>แกนเอียง และจำไว้ว่า<b>รอยแตกไม่เกี่ยวกับโครงสร้างภายใน</b> แต่แนวแตกเรียบเกี่ยว</p></div>
+  <div id="q-xtal"></div>
+</div></section>
+
+<section class="sec" id="hard"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 5</p><h2>ความแข็งของโมห์ส และสมบัติที่เหลือ</h2>
+  <p class="lead">ความแข็งวัดง่ายมาก: <b>เอามาขูดกัน ใครเป็นรอย คนนั้นอ่อนกว่า</b> โมห์สเลือกแร่มาตรฐาน 10 ชนิดเรียงเป็นบันได</p></div>
+  <div class="card rv"><h3>เครื่องขูดแร่</h3><div class="two"><div><p class="ul">ตัวขูด</p><div id="moA"></div><p class="ul">ถูกขูด</p><div id="moB"></div></div><div><div class="mohs" id="moV"></div><div id="moP"></div><p id="moO" class="big" aria-live="polite"></p></div></div></div>
+  <div class="grid2"><div class="ex rv"><b>ท่องเป็นจังหวะ 4-3-3</b><p class="big">ทัลก์ ยิป แคล ฟลู / อะพา ออร์ ควอตซ์ / โท คอ เพชร</p><p>1 ทัลก์ 2 ยิปซัม 3 แคลไซต์ 4 ฟลูออไรต์ 5 อะพาไทต์ 6 ออร์โทเคลส 7 ควอตซ์ 8 โทแพซ 9 คอรันดัม 10 เพชร</p></div>
+  <div class="re rv"><b>เครื่องมือใกล้ตัว</b><p>เล็บแข็งราว 2.5 เหรียญทองแดงราว 3 กระจกและมีดราว 5.5 ถ้าขูดกระจกเข้า แปลว่าแข็งกว่า 5.5 เลขโมห์สบอกแค่<b>ลำดับ</b> เพชร (10) ไม่ได้แข็งกว่าทัลก์ (1) แค่สิบเท่า</p></div></div>
+  <div class="card rv"><h3>สมบัติข้อที่เหลือ แตะดูทีละข้อ</h3><div id="prC"></div><div class="two"><div id="prP"></div><div class="out" id="prO" aria-live="polite" style="margin:0"></div></div></div>
+  <details class="rv"><summary>รายการครบ 17 ข้อ</summary><div class="tbw"><table class="tb"><tbody id="prT"></tbody></table></div></details>
+  <div id="q-hard"></div>
+</div></section>
+
+<section class="sec alt" id="chem"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 6</p><h2>ทดสอบทางเคมี: หยดกรด ละลาย เผาไฟ</h2>
+  <p class="lead">ถ้าดูด้วยตาแล้วยังไม่ชัวร์ ให้แร่ทำปฏิกิริยา แล้วมันจะบอกเองว่ามีธาตุอะไร</p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>1. หยดกรดลงบนแร่</h3><div id="acC"></div><div id="acP"></div><p id="acO" aria-live="polite" style="margin-top:10px;min-height:56px"></p></div>
+    <div class="card rv"><h3>2. ละลายผงแร่ในกรด</h3><p>กรดเกลือ กรดดินประสิว หรือกรดกำมะถัน</p><div id="diC"></div><div id="diP"></div><p id="diO" aria-live="polite" style="margin-top:10px"></p></div>
+  </div>
+  <div class="card rv"><h3>3. เผาดูสีเปลวไฟ</h3><p>โรยผงแร่บนห่วงลวดแพลทินัม แล้วเผา สีของเปลวไฟบอกธาตุ</p><div id="flC"></div><div class="two"><div id="flP"></div><div class="out" id="flO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="grid2"><div class="re rv"><b>พลุใช้หลักการเดียวกัน</b><p>พลุสีแดงใส่สตรอนเชียม สีเขียวใส่แบเรียม สีฟ้าใส่ทองแดง และเปลวไฟเหลืองวาบตอนน้ำแกงล้นหม้อก็มาจากโซเดียมในเกลือ</p></div>
+  <div class="ex rv"><b>จำ 5 สีหลักก่อน</b><p><b>แดง</b> Li Sr, <b>ส้ม</b> Ca, <b>เหลือง</b> Na, <b>เขียวอมเหลือง</b> Ba, <b>ม่วง</b> K และ<b>ฟองแก๊ส = คาร์บอเนต</b> (แก๊ส CO<sub>2</sub>) ส่วน<b>กลิ่นไข่เน่า = ซัลไฟด์</b></p></div></div>
+  <div id="q-chem"></div>
+</div></section>
+
+<section class="sec" id="group"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 7</p><h2>จัดกลุ่มแร่: ดูที่ธาตุ และดูที่การใช้งาน</h2>
+  <p class="lead">จัดได้สองแบบ แบบแรกดูองค์ประกอบได้ 12 หมู่ แบบที่สองดูว่าเอาไปทำอะไร ได้ 2 ชนิดใหญ่</p></div>
+  <details class="rv" open><summary>12 หมู่แร่ แบ่งตามธาตุที่เป็นองค์ประกอบ</summary><div class="tbw"><table class="tb"><tbody id="grT"></tbody></table></div></details>
+  <div class="grid2">
+    <div class="card rv"><h3>แร่ประกอบหิน</h3><p>เป็นส่วนประกอบสำคัญของหิน แทรกอยู่ในเนื้อหิน แยกมาใช้ยาก ส่วนใหญ่เป็นหมู่<b>ซิลิเกต</b> (Si + O)</p><p><b>ควอตซ์ เฟลด์สปาร์ โอลิวีน ไมกา แอมฟิโบล ไพรอกซีน และแคลไซต์</b></p><p class="mute">แคลไซต์เป็นหมู่คาร์บอเนต ไม่ใช่ซิลิเกต เป็นตัวเดียวที่ต่างจากเพื่อน</p></div>
+    <div class="card rv"><h3>แร่เศรษฐกิจ</h3><p>มีมูลค่า และมีมากพอที่จะขุดมาใช้ แบ่งเป็น 5 ประเภท</p><ul><li><b>โลหะ</b> ต้อง<b>ถลุง</b>ก่อนใช้</li><li><b>อโลหะ</b> ใช้ได้เลย ไม่ต้องถลุง</li><li><b>เชื้อเพลิง</b> เผาให้พลังงาน</li><li><b>กัมมันตรังสี</b> ใช้ทางการแพทย์และพลังงาน เช่น Co-60 รักษามะเร็ง</li><li><b>รัตนชาติ</b> สวย ทนทาน หายาก</li></ul></div>
+  </div>
+  <div class="card rv"><h3>เกมแยกแร่เศรษฐกิจ</h3><div id="ecS"></div></div>
+  <div class="card rv"><h3>นพรัตน์ในคำกลอน</h3><div class="two"><div class="gem" id="gmB"></div><div class="out" id="gmO" aria-live="polite" style="margin:0"></div></div></div>
+  <div id="q-group"></div>
+</div></section>
+
+<section class="sec alt" id="ign"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 8 · เริ่มเรื่องหิน</p><h2>หินอัคนี: เย็นเร็วหรือช้า ดูที่ผลึก</h2>
+  <p class="lead">หินแบ่งตาม<b>การเกิด</b>เป็น 3 ประเภท: อัคนี ตะกอน แปร หินอัคนีเกิดจาก<b>หินหนืดเย็นตัว</b> อยู่ใต้ดินเรียกว่า<b>แมกมา</b> พุ่งขึ้นมาบนผิวโลกเรียกว่า<b>ลาวา</b></p></div>
+  <div class="two"><div class="rv" id="plIg"></div>
+    <div class="rv"><div class="re"><b>เหมือนทำน้ำแข็งกับน้ำตาลกรวด</b><p>น้ำตาลกรวดก้อนใหญ่ต้องรอนานหลายวัน ผลึกมีเวลาโต ถ้ารีบทำให้แห้ง ได้แต่น้ำตาลเม็ดเล็ก หินก็เหมือนกัน <b>เย็นช้า ผลึกใหญ่ เย็นเร็ว ผลึกเล็ก</b></p></div>
+    <div class="ex"><b>แทรกซอน 2 แบบ</b><ul><li><b>ร่วมแนว</b> แทรก<b>ขนาน</b>กับชั้นหินเดิม</li><li><b>ไม่ร่วมแนว</b> แทรก<b>ตัด</b>ชั้นหินเดิม</li></ul></div></div></div>
+  <div class="card rv"><h3>ปรับความเร็วในการเย็นตัว</h3><div class="two"><div id="coP"></div><div><input type="range" id="coR" min="0" max="3" step="0.02" value="0.2" aria-label="ความเร็วในการเย็นตัว"><div style="display:flex;justify-content:space-between" class="mute"><span>ช้ามาก (ใต้ดินลึก)</span><span>เร็วมาก (พ่นในอากาศ)</span></div><div class="out" id="coO" aria-live="polite"></div></div></div></div>
+  <h3 class="rv">หินอัคนีที่ต้องรู้จัก</h3><div class="rks rv" id="igR"></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th></th><th>ระดับลึก (บาดาล)</th><th>พุ (ภูเขาไฟ)</th></tr></thead><tbody><tr><td>เย็นที่ไหน</td><td>ใต้เปลือกโลก</td><td>บนผิวโลก</td></tr><tr><td>เย็นแบบไหน</td><td>ช้า</td><td>เร็ว</td></tr><tr><td>ผลึก</td><td>ใหญ่ เห็นด้วยตา</td><td>เล็ก หรือไม่มีเลย</td></tr><tr><td>สีอ่อน</td><td>แกรนิต</td><td>ไรโอไลต์</td></tr><tr><td>สีเข้ม</td><td>แกบโบร</td><td>บะซอลต์</td></tr></tbody></table></div>
+  <div class="grid2"><div class="card rv"><h3>แร่ในหินอัคนีมี 3 พวก</h3><ul><li><b>ปฐมภูมิหลัก</b> เกิดตอนหินหนืดตกผลึก และมีมาก เป็นส่วนประกอบหลัก</li><li><b>ปฐมภูมิรอง</b> เกิดตอนเดียวกัน แต่มีน้อยมาก เป็นผลึกเล็ก ๆ</li><li><b>ทุติยภูมิ</b> เกิด<b>ทีหลัง</b> จากการสลายตัวของแร่ที่เกิดก่อน</li></ul></div>
+  <div class="ex rv"><b>วิธีจำจากสไลด์</b><ul><li><b>แกร</b>นิต = <b>ก่อสร้าง</b> แข็งแรงทนทาน</li><li>บะ<b>ซอลต์</b> = <b>ซ่อม</b>ถนน สีดำเข้ม</li><li><b>ออบ</b>ซิเดียน = <b>อา</b>วุธ ผิวเรียบเหมือนแก้ว</li><li><b>พัม</b>มิซ = <b>พ่น</b>ลาวา มีรูพรุน ใช้ถูตัว</li></ul></div></div>
+  <div id="q-ign"></div>
+</div></section>
+
+<section class="sec" id="sed"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 9</p><h2>หินตะกอน: ขนมชั้นของโลก</h2>
+  <p class="lead">หินเก่าผุพังเป็นเศษ ถูกน้ำพัดไปกองทับกันเป็นชั้น นานเข้าก็แน่นจนเป็นหิน จึงเรียกอีกชื่อว่า<b>หินชั้น</b> และเป็นหินที่เจอ<b>ฟอสซิล</b></p></div>
+  <div class="two"><div class="rv" id="plSe"></div>
+    <div class="rv"><div class="card"><h3>ตะกอนสะสมได้ 3 ทาง</h3><ul><li><b>กายภาพ</b> กรวด ทราย ดิน ถูกพัดมาทับถม เช่น <b>หินทราย</b></li><li><b>เคมี</b> สารในน้ำตกตะกอน เช่น <b>หินปูน</b></li><li><b>ชีวภาพ</b> ซากพืชซากสัตว์ทับถม เช่น <b>ถ่านหิน</b></li></ul></div></div></div>
+  <div class="card rv"><h3>กฎของสตีโน: เทขนมชั้นเอง</h3><p>กดเทชั้นใหม่ทีละชั้น แล้วลองบีบชั้นหินดู</p><div class="two"><div class="cake" id="ckV"></div><div><div class="row"><button type="button" class="btn acc" id="ckA">เทชั้นใหม่</button><button type="button" class="btn ghost" id="ckB">บีบให้โค้ง</button><button type="button" class="btn ghost" id="ckR">ล้าง</button></div><div class="out" id="ckO" aria-live="polite"></div></div></div></div>
+  <div class="card rv"><h3>เทียบอายุด้วยฟอสซิล</h3><p>หน้าผาสองแห่งห่างกันหลายร้อยกิโลเมตร แตะชั้นไหนก็ได้ เพื่อหาชั้นที่อายุเท่ากันอีกฝั่ง</p><div class="oc" id="ocV"></div><p id="ocO" aria-live="polite" style="margin-top:10px;min-height:56px"></p></div>
+  <div class="ex rv"><b>กฎ 3 ข้อ</b><ul><li><b>การวางตัวแนวราบ</b> ตะกอนเริ่มต้นวางตัวราบเสมอ ถ้าชั้นหินเอียง แปลว่ามีแรงมารบกวนทีหลัง</li><li><b>การวางตัวซ้อนทับ</b> ชั้น<b>ล่างแก่กว่า</b>ชั้นบน <b>ถ้าไม่ถูกพลิกกลับ</b></li><li><b>ความต่อเนื่องของบรรพชีวิน</b> (วิลเลียม สมิธ) ชั้นที่มีฟอสซิลชนิดเดียวกัน อายุช่วงเดียวกัน</li></ul></div>
+  <h3 class="rv">หินตะกอนที่ต้องรู้จัก</h3><div class="rks rv" id="seR"></div>
+  <div id="q-sed"></div>
+</div></section>
+
+<section class="sec alt" id="met"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 10</p><h2>หินแปร: หินที่ผ่านเตาและเครื่องอัด</h2>
+  <p class="lead">หินชนิดไหนก็ได้ ทั้งอัคนี ตะกอน หรือหินแปรเอง เมื่อเจอ<b>ความร้อนและความดันสูง</b>จะเปลี่ยนเนื้อและแร่ โดย<b>ยังไม่หลอมละลาย</b> ถ้าหลอมเมื่อไรจะกลายเป็นแมกมา</p></div>
+  <div class="card rv"><h3>เครื่องแปรหิน</h3><div id="maC"></div><div class="two"><div id="maP"></div><div><label for="maR" class="ul">ความร้อนและความดัน</label><input type="range" id="maR" min="0" max="100" value="0"><div class="out" id="maO" aria-live="polite"></div></div></div></div>
+  <div class="two"><div class="rv" id="plFo"></div>
+    <div class="rv"><div class="re"><b>เหมือนกดเส้นสปาเกตตี</b><p>โรยเส้นสปาเกตตีมั่ว ๆ บนโต๊ะแล้วเอาไม้กดลง เส้นจะล้มลงนอนขนานกันหมด แร่แผ่นอย่างไมกาก็เช่นกัน</p></div>
+    <div class="tbw"><table class="tb"><tbody><tr><td>มีริ้วขนาน</td><td>ชนวน ชีสต์ ไนส์</td></tr><tr><td>ไม่มีริ้วขนาน</td><td>ควอร์ตไซต์ หินอ่อน ฮอร์นเฟลส์</td></tr></tbody></table></div></div></div>
+  <div class="card rv"><h3>แปรสภาพได้ 4 ทาง</h3><div id="mtC"></div><div class="two"><div id="mtP"></div><div class="out" id="mtO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="ex rv"><b>คู่ที่ต้องจำ ออกแน่</b><ul><li>หินดินดาน → <b>ชนวน</b></li><li>หินปูน → <b>หินอ่อน</b></li><li>หินแกรนิต → <b>ไนส์</b></li><li>หินทราย → <b>ควอร์ตไซต์</b></li></ul></div>
+  <div id="q-met"></div>
+</div></section>
+
+<section class="sec" id="cyc"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 11</p><h2>วัฏจักรหิน: ลองเป็นหินหนึ่งก้อน</h2>
+  <p class="lead">หินเปลี่ยนไปเป็นหินชนิดอื่นได้ตลอด ไม่มีจุดเริ่มและไม่มีจุดจบ เลือกเองว่าจะให้เกิดอะไรกับคุณ แล้วเดินให้ครบทั้ง 5 สถานี</p></div>
+  <div class="card rv"><div class="two"><div id="cyP"></div><div><div class="out" id="cyO" aria-live="polite"></div><div class="act" id="cyA"></div><p id="cyN" class="mute" style="margin-top:12px"></p></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>จะได้</th><th>ต้องผ่าน</th></tr></thead><tbody><tr><td>หินอัคนี</td><td>หินหนืดเย็นตัว (การปะทุหรือตกผลึกใต้ดิน)</td></tr><tr><td>ตะกอน</td><td>การผุพังและการกร่อน</td></tr><tr><td>หินตะกอน</td><td>การอัดแน่นและเชื่อมประสาน</td></tr><tr><td>หินแปร</td><td>ความร้อนและความดัน</td></tr><tr><td>หินหนืด</td><td>การหลอมละลาย</td></tr></tbody></table></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><p>สไลด์หน้าสุดท้ายเป็นแผนผังว่างให้เติม วิธีเติมคือดูว่าลูกศร<b>ชี้ไปที่ไหน</b> แล้วใช้ตารางข้างบน เช่น ทุกลูกศรที่ชี้ไปหินแปร คือ “ความร้อนและความดัน” เสมอ ไม่ว่าจะมาจากหินอะไร</p></div>
+  <div id="q-cyc"></div>
+</div></section>
+
+<section class="sec alt" id="oil"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 12</p><h2>ปิโตรเลียม: ซากทะเลเมื่อหลายล้านปีก่อน</h2>
+  <p class="lead">ปิโตรเลียมคือสารประกอบ<b>ไฮโดรคาร์บอน</b> (C กับ H) จากซากสิ่งมีชีวิตที่ถูกทับถมและแปรสภาพเป็นเวลาหลายล้านปี มีจำกัด ใช้แล้วหมด</p></div>
+  <div class="two"><div class="rv" id="plOi"></div>
+    <div class="rv"><div class="re"><b>ฟองน้ำกับฝาครอบ</b><p>น้ำมันไม่ได้อยู่เป็นบ่อใต้ดิน แต่ซึมอยู่ใน<b>รูพรุนของหินทราย</b>เหมือนน้ำในฟองน้ำ ส่วน<b>หินดินดาน</b>เนื้อแน่นเป็นฝาครอบไม่ให้หนี</p></div>
+    <div class="card"><h3>ปิโตรเลียมมี 4 ชนิด</h3><ul><li><b>แก๊สธรรมชาติ</b> (natural gas)</li><li><b>น้ำมันดิบ</b> (crude oil)</li><li><b>ทรายน้ำมัน</b> (oil sands)</li><li><b>หินน้ำมัน</b> (oil shale)</li></ul></div></div></div>
+  <div class="card rv"><h3>สำรวจ 3 ขั้น จากถูกไปแพง</h3><div id="suC"></div><div class="two"><div id="suP"></div><div class="out" id="suO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="grid2"><div class="card rv"><h3>แหล่งในประเทศไทย</h3><ul><li><b>ในอ่าวไทย</b> เอราวัณ ไพลิน บงกช อาทิตย์ ทานตะวัน-เบญจมาศ จัสมิน-บานเย็น บัวหลวง สงขลา</li><li><b>บนบก</b> สิริกิติ์ (S1) จ.กำแพงเพชร</li></ul></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>หินกักเก็บ = <b>หินทราย</b> (พรุน) หินปิดกั้น = <b>หินดินดาน</b></li><li>เรียงในแหล่งกักเก็บจากบนลงล่าง: <b>แก๊ส น้ำมัน น้ำ</b> ตามความหนาแน่น</li><li>ลำดับสำรวจ: <b>ธรณีวิทยา → ธรณีฟิสิกส์ → เจาะ</b></li></ul></div></div>
+  <div id="q-oil"></div>
+</div></section>
+
+<section class="sec" id="dist"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 13</p><h2>หอกลั่น: แยกน้ำมันด้วยจุดเดือด</h2>
+  <p class="lead">น้ำมันดิบเป็นของผสมที่จุดเดือด<b>ใกล้กัน</b> กลั่นครั้งเดียวแยกไม่ออก จึงใช้<b>การกลั่นลำดับส่วน</b> คือกลั่นซ้ำหลายครั้งในหอเดียว</p></div>
+  <div class="card rv"><div id="toC"></div><div class="two"><div id="toP"></div><div class="out" id="toO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="grid2"><div class="re rv"><b>ใครตัวเบา ใครขึ้นบน</b><p>โมเลกุลที่มีคาร์บอน<b>น้อย</b>เหมือนคนตัวเบา เดือดง่าย ลอยขึ้นไปถึงชั้น<b>บน</b>ที่เย็นกว่า แล้วค่อยควบแน่น ส่วนคาร์บอน<b>มาก</b>หนัก เดือดยาก ค้างอยู่<b>ล่าง</b></p></div>
+  <div class="ex rv"><b>กลอนจำจากสไลด์</b><p class="big">ถ้า<u>มี</u>รถ<u>เบนซ์</u>นั่ง <u>ก็</u>จะ<u>ดี</u> <u>หล่อ</u> และ<u>บี</u>จะพา<u>เต๋า</u>และ<u>ต๋อย</u>ไปเที่ยว</p><p>มีเทน (แก๊ส) → เบนซิน → น้ำมันก๊าด → ดีเซล → หล่อลื่น → จาระบี → น้ำมันเตา → ยางมะตอย (บนลงล่าง)</p></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>ผลิตภัณฑ์</th><th>จำนวน C</th><th>ใช้ทำ</th></tr></thead><tbody id="toT"></tbody></table></div>
+  <p class="mute rv">อุณหภูมิในภาพเป็นค่าประมาณตามแผนภาพในสไลด์ ใช้ดูลำดับ ไม่ต้องจำเป๊ะ</p>
+  <div id="q-dist"></div>
+</div></section>
+
+<section class="sec alt" id="coal"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 14</p><h2>ถ่านหิน: ป่าพรุที่ถูกอัดแน่น</h2>
+  <p class="lead">ถ่านหินเป็นหินตะกอนที่ติดไฟได้ สีน้ำตาลถึงดำ เกิดจาก<b>ซากพืช</b>ในแหล่งน้ำนิ่งที่<b>ขาดออกซิเจน</b> จึงไม่เน่าเปื่อยหมด แล้วถูกฝังใต้ความร้อนและความดันหลายล้านปี</p></div>
+  <div class="two"><div class="rv" id="plCo"></div>
+    <div class="rv"><div class="card"><h3>จัดลำดับ 5 ขั้น</h3><p>เลื่อนเพื่อเพิ่มความร้อนและความดัน</p><input type="range" id="crR" min="0" max="4" step="1" value="0" aria-label="ลำดับชั้นถ่านหิน"><div id="crP"></div><div class="out" id="crO" aria-live="polite"></div></div></div></div>
+  <div class="grid2">
+    <div class="card rv"><h3>เอาไปใช้</h3><ul><li><b>ผลิตไฟฟ้า</b> เผาต้มน้ำเป็นไอ ไปหมุนกังหัน</li><li><b>อุตสาหกรรม</b> ถลุงโลหะ ทำปูนซีเมนต์ ถ่านกัมมันต์ เส้นใยคาร์บอน แปรเป็นน้ำมัน</li></ul></div>
+    <div class="card rv"><h3>ผลกระทบ</h3><div id="imC"></div><div id="imP"></div><p id="imO" aria-live="polite" style="margin-top:10px"></p></div>
+  </div>
+  <div class="grid2"><div class="re rv"><b>ถ่านย่างหมูกระทะ</b><p>ฟืนเปียกควันเยอะไฟอ่อน ส่วนถ่านดี ๆ ไฟแรงควันน้อย ถ่านหินก็เหมือนกัน พีตเหมือนฟืนเปียก แอนทราไซต์เหมือนถ่านคุณภาพสูง</p></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>เรียงคุณภาพต่ำไปสูง: <b>พีต → ลิกไนต์ → ซับบิทูมินัส → บิทูมินัส → แอนทราไซต์</b></li><li>ยิ่งสูง คาร์บอนยิ่ง<b>มาก</b> ความชื้นยิ่ง<b>น้อย</b> ให้ความร้อนยิ่ง<b>มาก</b></li><li>ลิกไนต์พบมากในไทย เช่น แม่เมาะ จ.ลำปาง</li><li>SO<sub>2</sub> → ฝนกรด, CO<sub>2</sub> → เรือนกระจก</li></ul></div></div>
+  <div id="q-coal"></div>
+</div></section>
+
+<section class="sec" id="mock"><div class="wrap">
+  <div class="rv"><h2>ข้อสอบจำลอง</h2><p class="lead">สุ่มครั้งละ 20 ข้อ เป็นโจทย์คนละชุดกับท้ายบท จับเวลา 20 นาที ถ้าได้ 16 ขึ้นไปถือว่าพร้อม</p></div>
+  <div id="q-mock"></div>
+</div></section>
+
+<section class="sec alt" id="sum"><div class="wrap">
+  <div class="rv"><h2>สรุปก่อนเข้าห้องสอบ</h2><p class="lead">อ่านซ้ำตอนเช้าวันสอบ ใช้เวลาไม่เกิน 15 นาที</p></div>
+  <h3 class="rv">เห็นคำนี้ ตอบอะไร</h3><div class="tbw rv"><table class="tb"><tbody id="sumK"></tbody></table></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ลำดับที่ต้องเรียงได้</h3><ul><li><b>โมห์ส:</b> ทัลก์ ยิปซัม แคลไซต์ ฟลูออไรต์ อะพาไทต์ ออร์โทเคลส ควอตซ์ โทแพซ คอรันดัม เพชร</li><li><b>ถ่านหิน:</b> พีต ลิกไนต์ ซับบิทูมินัส บิทูมินัส แอนทราไซต์</li><li><b>หอกลั่นบนลงล่าง:</b> แก๊ส แนฟทา เบนซิน ก๊าด ดีเซล หล่อลื่น เตา ยางมะตอย</li><li><b>สำรวจ:</b> ธรณีวิทยา ธรณีฟิสิกส์ เจาะ</li></ul></div>
+    <div class="card rv"><h3>พลาดบ่อย</h3><ul><li>สลับ<b>แนวแตกเรียบ</b> (ตามโครงสร้าง) กับ<b>รอยแตก</b> (ไม่ตาม)</li><li>คิดว่าเย็นเร็วได้ผลึกใหญ่ ที่จริงกลับกัน</li><li>คิดว่าหินแปรต้องหลอมก่อน ถ้าหลอมจะเป็นแมกมา</li><li>ลืมเงื่อนไข “ถ้าไม่พลิกกลับ” ของกฎซ้อนทับ</li><li>คิดว่าหินทรายปิดกั้นน้ำมัน ที่จริงมันกักเก็บ</li><li>คิดว่าคาร์บอนมากลอยขึ้นบนหอกลั่น</li></ul></div>
+  </div>
+  <div class="fix rv"><b>จุดในสไลด์ที่ผมแก้หรือเสริมให้</b><ul id="errs"></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>เนื้อหาจากสไลด์ แร่ หิน และทรัพยากรปิโตรเลียมกับถ่านหิน วิชาโลก ดาราศาสตร์และอวกาศ ม.4</p><a href="index.html">← กลับไปเลือกวิชา</a></div></footer>
+<button type="button" id="up" aria-label="กลับขึ้นบน">↑</button>
+<script src="course.js"></script>
+<script src="earth.js"></script>
+<script src="earth-quiz.js"></script>
+</body>
+</html>
