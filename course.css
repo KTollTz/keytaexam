@@ -1,4 +1,4 @@
-/* shared by bio.html and earth.html; each page sets its own colours */
+/* shared by explog.html, bio.html and earth.html; each page sets its own colours */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

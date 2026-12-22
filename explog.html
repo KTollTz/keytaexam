@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="th" data-course="explog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวเลขยกกำลัง ราก และลอการิทึม</title>
+<meta name="claude:search" content="คอร์สคณิตแบบโต้ตอบเรื่องเลขยกกำลัง กรณฑ์ ฟังก์ชันเอกซ์โพเนนเชียล และลอการิทึม อธิบายเป็นภาษาไทยจากศูนย์ มีเกมพับกระดาษถึงดวงจันทร์ ไม้บรรทัดลอการิทึมที่เลื่อนได้ กราฟปรับฐานได้ เฉลยโจทย์ในสมุดทีละบรรทัดกว่าร้อยข้อ แบบทดสอบท้ายทุกบท และข้อสอบจำลอง พื้นสีม่วงลูกพลัม ใช้บนมือถือได้">
+<meta name="theme-color" content="#74308c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="course.css">
+<style>
+:root{--bg:#fff;--ink:#22142a;--mute:#675a6e;--panel:#f3eff5;--line:#dcd2e1;--card:#fff;--acc:#74308c;--acct:#74308c;--sun:#ffc83d;--deep:#2b0f36;--ok:#0f7f53;--okbg:#def5e9;--badbg:#fde6e3;--bad:#c9342b;--hi:#fff0c2;--rebg:#dceef2;--plate:#f6f3f8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140e17;--ink:#f4edf7;--mute:#b7a8bf;--panel:#211826;--line:#40324a;--card:#1b131f;--acct:#dda6f2;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#17323a;--plate:#ece6ef;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#140e17;--ink:#f4edf7;--mute:#b7a8bf;--panel:#211826;--line:#40324a;--card:#1b131f;--acct:#dda6f2;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3a1918;--bad:#ff7a6e;--hi:#3b3013;--rebg:#17323a;--plate:#ece6ef;color-scheme:dark}
+
+/* formulas: built by M() in explog.js */
+.m{font-family:"STIX Two Text","IBM Plex Sans Thai",Cambria,Georgia,serif;font-size:1.13em;line-height:1.5;font-weight:400;font-variant-numeric:lining-nums}
+.m i{font-style:italic;padding-right:.03em}
+.m sup,.m sub{font-size:.7em;line-height:0;white-space:nowrap}
+.m sup{vertical-align:.55em}.m sub{vertical-align:-.3em}
+.m sup sup,.m sup sub{font-size:.8em}
+.m sup.up{vertical-align:1.25em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 .1em;white-space:nowrap}
+.fr>span{padding:.05em .22em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.fr .fr{font-size:.86em}
+.m sup .fr{line-height:1.1}
+.rt{position:relative;display:inline-block;padding-left:.58em;white-space:nowrap;line-height:1.25;margin:0 .04em}
+.rt>svg{position:absolute;left:0;top:0;width:.6em;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;overflow:visible}
+.rt>span{display:inline-block;border-top:1.5px solid currentColor;padding:.06em .12em 0 .1em}
+.ri{font-size:.6em;vertical-align:.95em;margin-right:-.55em;line-height:0;position:relative;z-index:1}
+.bp{display:inline-block;transform:scale(1.05,2);vertical-align:middle;line-height:1;margin:0 .06em}
+.nb{white-space:nowrap}
+.c1,.c2,.c3{display:inline-block;border-radius:.3em;padding:0 .14em;color:#1c1a24;line-height:1.35}
+.c1{background:#ffd45c}.c2{background:#a9dcff}.c3{background:#ffc0cf}
+.m sup .c1,.m sup .c2,.m sup .c3{line-height:1.25}
+h2 .m,h3 .m{font-weight:600}
+.law{font-size:19px;margin:0}
+
+/* worked solutions, one line at a time */
+.wk .chips{margin:4px 0 12px;gap:6px}
+.wk .chip{min-width:44px;padding:4px 10px;justify-content:center}
+.wk .chip.seen:not([aria-pressed=true]){background:var(--okbg);border-color:transparent}
+.wq{background:var(--deep);color:#fff;border-radius:16px;padding:16px;font-size:21px;line-height:1.9;overflow-x:auto}
+.wk ol.wl{list-style:none;margin:0;padding:0 0 4px}.wb [hidden]{display:none}
+.wl li{display:grid;gap:0 18px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:center}
+@media(min-width:760px){.wl li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.wl li>div:first-child{font-size:20px;overflow-x:auto;padding:3px 0;scrollbar-width:none}
+.wl li>div:last-child{color:var(--mute);font-size:15.5px;line-height:1.55}
+.wl li.in{animation:stepIn .45s}
+.wl li.ans{background:var(--okbg);border-radius:14px;border:0;margin-top:8px;padding:12px 14px}
+.wl li.ans>div:last-child{color:var(--ink)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wk .fix{margin:12px 0 0}
+
+/* hero: paper folding */
+.fold{border-radius:28px;overflow:hidden;background:#bfe6f7}
+.fold svg{display:block;width:100%;height:auto}
+.fold text{font-family:Mitr,sans-serif;font-weight:500}
+#cam{transition:transform 1s cubic-bezier(.4,0,.15,1)}
+#stk{transition:transform 1s cubic-bezier(.4,0,.15,1);transform-origin:0 100%;transform-box:fill-box}
+#cap{transition:transform 1s cubic-bezier(.4,0,.15,1)}
+.foldo{margin-top:14px;min-height:112px}
+.foldo b{font:500 22px/1.4 Mitr,sans-serif;display:block}
+.hero input[type=range]{accent-color:#ffc83d}
+.hero .btn.ghost{border-color:rgba(255,255,255,.5)}
+
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:150px;background:var(--plate);border-radius:18px;padding:16px;color:#1c1a24}
+.gp{display:flex;gap:5px;padding:8px;border-radius:14px;border:2.5px solid transparent}
+.gp.out1{border-color:#0f7f53;background:#d5f3e4}
+.gp.inn{border-color:#b9a7c2;border-style:dashed}
+.tl{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#fff;box-shadow:0 0 0 2px #22142a;font:600 21px/1 "STIX Two Text",serif;animation:pop .4s backwards}
+.out1 .tl{background:#ffd45c}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.pad button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:500 21px/1 Mitr,sans-serif;transition:transform .15s,background .25s}
+.pad button:active{transform:scale(.94)}
+.pad button[aria-pressed=true]{background:#ffd45c;color:#1c1a24;border-color:#ffd45c}
+.lab{display:block;font:500 15.5px/1.4 Mitr,sans-serif;margin-top:12px}
+.lab output{color:var(--acct)}
+.mv{transition:transform .8s cubic-bezier(.4,0,.15,1),opacity .4s,fill .4s}
+.pwt td{white-space:nowrap}
+.scene .mt{font-family:"STIX Two Text",serif;font-weight:600}
+@keyframes hop{0%{transform:none}50%{transform:translateY(-34px)}}
+.drw{stroke-dasharray:100;animation:drw 1.3s ease}@keyframes drw{from{stroke-dashoffset:100}}
+.hop{animation:hop .5s ease-in-out}
+@keyframes dash{to{stroke-dashoffset:-24}}.flow{stroke-dasharray:7 5;animation:dash 1s linear infinite}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← เลือกวิชา</a>
+      <h1>พับกระดาษ 42&nbsp;ครั้ง ถึงดวงจันทร์</h1>
+      <p class="lead">พับหนึ่งครั้ง ความหนาคูณ 2 ถามว่า “พับแล้วหนาเท่าไร” คือ<b>เลขยกกำลัง</b> ถามกลับว่า “ต้องพับกี่ครั้งถึงจะหนาขนาดนั้น” คือ<b>ลอการิทึม</b> ทั้งหน้านี้ตอบแค่สองคำถามนี้</p>
+      <a class="btn sun" href="#plan">ดูแผนติว 1 วัน</a>
+    </div>
+    <div>
+      <div class="fold" id="fold"></div>
+      <div class="foldo" id="foldO" aria-live="polite"></div>
+      <input type="range" id="foldR" min="0" max="42" value="0" aria-label="จำนวนครั้งที่พับ">
+      <div class="row"><button type="button" class="btn sun" id="foldB">พับอีก 1 ครั้ง</button><button type="button" class="btn ghost" id="foldM">พับไปถึงดวงจันทร์</button></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#plan">แผน 1 วัน</a><a href="#law">1 กฎยกกำลัง</a><a href="#root">2 ราก</a><a href="#radd">3 บวกคูณราก</a><a href="#rat">4 ส่วนไม่ติดราก</a><a href="#rexp">5 กำลังเศษส่วน</a><a href="#nest">6 รากซ้อนราก</a><a href="#req">7 สมการติดราก</a><a href="#efn">8 ฟังก์ชันเอกซ์โพฯ</a><a href="#eeq">9 สมการเอกซ์โพฯ</a><a href="#quad">10 รูปกำลังสอง</a><a href="#ineq">11 อสมการ</a><a href="#logd">12 log คืออะไร</a><a href="#logp">13 สมบัติ log</a><a href="#clog">14 log ฐานสิบ</a><a href="#ln">15 เปลี่ยนฐานและ ln</a><a href="#leq">16 สมการ log</a><a href="#mock">ข้อสอบจำลอง</a><a href="#sum">สรุปก่อนสอบ</a>
+</nav>
+
+<main>
+<section class="sec alt" id="plan"><div class="wrap">
+  <div class="rv"><h2>จบใน 1 วัน เริ่มจากแค่คูณเลขเป็น</h2>
+  <p class="lead">เนื้อหามาจากสมุดคณิตทั้ง 33 หน้า เรียงใหม่จากง่ายไปยาก โจทย์ทุกข้อในสมุดอยู่ในกล่อง “โจทย์ในสมุด” ของแต่ละบท ผมคิดใหม่ทุกข้อ ข้อที่สมุดตอบผิดมีป้ายบอกว่าพลาดตรงไหน</p></div>
+  <div class="rv"><div class="sky"><div class="sunb" id="sunb"></div><span id="planN"></span></div><ul class="plan" id="planL"></ul></div>
+  <div class="re rv" style="margin-top:18px"><b>วิธีใช้ให้ได้ผล</b><p>ดูภาพในบทก่อน แล้วเปิดโจทย์ในสมุด <b>ลองคิดบรรทัดถัดไปในกระดาษก่อนกดดูเฉลย</b> คณิตเข้าใจด้วยมือ อ่านเฉลยอย่างเดียวจะรู้สึกว่าเข้าใจ แต่ทำเองไม่ได้</p></div>
+</div></section>
+
+<section class="sec" id="law"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 1</p><h2>เลขยกกำลัง คือการนับว่าคูณกี่ตัว</h2>
+  <p class="lead">$2^3$ อ่านว่า สองยกกำลังสาม แปลว่า $2×2×2 = 8$ ตัวล่างชื่อ<b>ฐาน</b> ตัวบนชื่อ<b>เลขชี้กำลัง</b> กฎทุกข้อในบทนี้มาจากการนับแผ่น ไม่ต้องท่อง</p></div>
+  <div class="card rv"><h3>นับแผ่นเลข 2 แล้วกฎจะโผล่มาเอง</h3><div id="lawP"></div></div>
+  <div class="two">
+    <div class="card rv" style="margin:0"><h3>ทำไม $2^0 = 1$ และกำลังติดลบไม่ใช่จำนวนลบ</h3><label class="lab" for="ladR">เลื่อนเลขชี้กำลังของ 2: <output id="ladN"></output></label><input type="range" id="ladR" min="-4" max="4" value="3"><div id="ladP"></div><div class="out" id="ladO" aria-live="polite"></div></div>
+    <div><div class="tbw rv"><table class="tb"><thead><tr><th>เจออะไร</th><th>ทำอะไร</th></tr></thead><tbody>
+      <tr><td>คูณ ฐานเดียวกัน</td><td>บวกกำลัง $a^m·a^n = a^{m+n}$</td></tr>
+      <tr><td>หาร ฐานเดียวกัน</td><td>ลบกำลัง $#{a^m}{a^n} = a^{m-n}$</td></tr>
+      <tr><td>กำลังซ้อนกำลัง</td><td>คูณกำลัง $(a^m)^n = a^{mn}$</td></tr>
+      <tr><td>วงเล็บคูณ</td><td>แจกทุกตัว $(ab)^n = a^{n}b^n$</td></tr>
+      <tr><td>วงเล็บหาร</td><td>แจกบนล่าง $(#{a}{b})^n = #{a^n}{b^n}$</td></tr>
+      <tr><td>กำลัง 0</td><td>ได้ 1 เสมอ $a^0 = 1$ (เมื่อ $a ≠ 0$)</td></tr>
+      <tr><td>กำลังลบ</td><td>พลิกบนล่าง $a^{-n} = #{1}{a^n}$</td></tr></tbody></table></div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="ex rv" style="margin:0"><b>ลำดับที่ปลอดภัยเวลาเจอโจทย์รก</b><ol><li>วงเล็บไหนยกกำลัง 0 เปลี่ยนเป็น 1 ทันที</li><li>รวมข้างในวงเล็บให้เหลือฐานละตัว</li><li>แจกกำลังนอกวงเล็บ<b>ให้ทุกตัว รวมตัวเลขด้วย</b></li><li>ย้ายกำลังลบข้ามเส้นเศษส่วน กำลังจะเป็นบวก</li></ol></div>
+    <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>$2^3·2^4 = 2^7$ ไม่ใช่ $4^7$ ฐานไม่ต้องคูณกัน</li><li>$2^{-3} = #{1}{8}$ ไม่ใช่ $-8$</li><li>$(-3)^2 = 9$ แต่ $-3^2 = -9$ เพราะกำลังเกาะแค่เลข 3</li><li>$2^3 + 2^4$ บวกกำลัง<b>ไม่ได้</b> กฎนี้ใช้ตอนคูณ</li></ul></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-law"></div></div>
+  <div id="q-law"></div>
+</div></section>
+
+<section class="sec alt" id="root"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 2</p><h2>ราก คือการถามย้อนว่าตัวไหนคูณกันแล้วได้เท่านี้</h2>
+  <p class="lead">$√{25} = 5$ เพราะ $5×5 = 25$ ส่วน $√[3]{8} = 2$ เพราะ $2×2×2 = 8$ เลขเล็กหน้ารากบอกว่าต้องคูณกันกี่ตัว ถ้าไม่เขียนไว้แปลว่า 2</p></div>
+  <div class="two">
+    <div class="card rv" style="margin:0"><h3>รากที่ 2 คือความยาวด้านของห้องสี่เหลี่ยม</h3><label class="lab" for="sqR">พื้นที่ห้อง: <output id="sqN"></output></label><input type="range" id="sqR" min="1" max="36" value="16"><div id="sqP"></div></div>
+    <div class="card rv" style="margin:0"><h3>ยกกำลังแล้วถอดราก กลับที่เดิมหรือเปล่า</h3><table class="tb"><tbody><tr><td>รากคี่ (3, 5, 7)</td><td>กลับที่เดิมเสมอ ติดลบได้<br>$√[3]{(-3)^3} = -3$</td></tr><tr><td>รากคู่ (2, 4, 6)</td><td>ได้ค่าไม่ติดลบเสมอ<br>$√{(-4)^2} = 4$</td></tr><tr><td>รากคู่ของเลขลบ</td><td>ไม่มีในจำนวนจริง<br>เช่น $√{-9}$</td></tr></tbody></table><p style="margin-top:10px">เหตุผลคือ เลขลบคูณกันคู่ตัวได้บวก คูณกันคี่ตัวได้ลบ จึงมีแต่รากคี่ที่ตอบลบได้</p></div>
+  </div>
+  <div class="card rv" style="margin-top:18px"><h3>บ้านราก: จับคู่ครบถึงได้ออก</h3><div id="rootP"></div></div>
+  <div class="card rv"><h3>ลองแยกเองทุกแบบ</h3><p class="ul">รากที่</p><div id="rtN"></div><p class="ul">ของจำนวน</p><div id="rtX"></div><div class="tiles" id="rtT"></div><div class="out" id="rtO" aria-live="polite"></div></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>รากของเศษส่วน แยกถอดบนกับล่าง $√{#{16}{25}} = #{4}{5}$</li><li>จำกำลังสองถึง 15 และกำลังสามถึง 6 (1, 8, 27, 64, 125, 216) จะมองออกทันที</li><li>แยกตัวประกอบได้ไม่ครบกลุ่ม ให้เหลืออยู่ในราก</li></ul></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-root"></div></div>
+  <div id="q-root"></div>
+</div></section>
+
+<section class="sec" id="radd"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 3</p><h2>บวก ลบ คูณราก</h2>
+  <p class="lead">มอง $√2$ เป็นไม้ท่อนหนึ่ง $3√2 + 5√2$ ก็คือ 3 ท่อนกับ 5 ท่อน รวม 8 ท่อน ส่วน $√2 + √3$ เป็นไม้คนละขนาด รวมจำนวนท่อนกันไม่ได้</p></div>
+  <div class="card rv"><h3>$√{18} + √{50} - 2√{32}$ ต่อไม้ให้ดู</h3><div id="segP"></div></div>
+  <div class="card rv"><h3>ทำไม $(√3 + 5)^2$ ไม่ใช่ 28</h3><div id="areaP"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>สูตรที่ใช้ซ้ำทั้งบทนี้และบทหน้า</b><ul><li>$√a·√b = √{ab}$ (รากอันดับเดียวกัน)</li><li>$(a+b)^2 = a^2 + 2ab + b^2$</li><li>$(a-b)(a+b) = a^2 - b^2$ รากหายหมด</li><li>คูณวงเล็บ แจกให้ครบทุกคู่ 2 พจน์ × 3 พจน์ ต้องได้ 6 พจน์</li></ul></div>
+    <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>$√9 + √{16} = 3+4 = 7$ แต่ $√{9+16} = 5$ ห้ามรวมบวกเข้าไปในราก</li><li>$(3√2)^2 = 9×2 = 18$ เลข 3 ข้างหน้าต้องยกกำลังด้วย</li><li>$√[3]{4}$ กับ $√[3]{2}$ เป็นคนละพจน์ รวมกันไม่ได้</li></ul></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-radd"></div></div>
+  <div id="q-radd"></div>
+</div></section>
+
+<section class="sec alt" id="rat"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 4</p><h2>ทำส่วนไม่ให้ติดราก</h2>
+  <p class="lead">แบ่งขนมให้ $√3$ คนนึกภาพไม่ออก แบ่งให้ 3 คนนึกออก เราจึงคูณทั้งบนและล่างด้วยตัวเดียวกัน ค่าเท่าเดิมเพราะเหมือน<b>คูณด้วย 1</b> แต่รากข้างล่างหายไป</p></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ส่วนมีรากตัวเดียว</h3><p>คูณด้วยรากตัวนั้นเอง</p><p class="law">$#{√7}{√3} = #{√7}{√3}·#{%1{√3}}{%1{√3}} = #{√{21}}{3}$</p></div>
+    <div class="card rv"><h3>ส่วนมีสองพจน์</h3><p>คูณด้วย<b>คู่สังยุค</b> คือตัวเดิมแต่เปลี่ยนเครื่องหมายตรงกลาง</p><p class="law">$#{1}{√3 + √2}·#{%1{√3 - √2}}{%1{√3 - √2}} = #{√3 - √2}{3 - 2}$</p></div>
+  </div>
+  <div class="card rv"><h3>ทำไมคู่สังยุคทำให้รากหาย: ตัดกระดาษดู</h3><div id="conP"></div></div>
+  <div class="card rv"><h3>เกม: ต้องคูณด้วยอะไร</h3><div id="ratS"></div></div>
+  <div class="ex rv"><b>เคล็ดลับประหยัดเวลา</b><p>ก่อนคูณอะไร ดูก่อนว่าหารในรากได้เลยไหม $#{√{98}}{2√7} = #{√{14}}{2}$ เพราะ $98÷7 = 14$ แต่เลข 2 ที่อยู่<b>นอกราก</b>ต้องยังอยู่ข้างล่าง</p></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-rat"></div></div>
+  <div id="q-rat"></div>
+</div></section>
+
+<section class="sec" id="rexp"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 5</p><h2>เลขชี้กำลังเป็นเศษส่วน</h2>
+  <p class="lead">รากก็คือเลขยกกำลังแบบหนึ่ง $a^{1/2}·a^{1/2} = a^1$ ตัวที่คูณตัวเองแล้วได้ $a$ ก็คือ $√a$ ดังนั้น $a^{1/2} = √a$</p></div>
+  <div class="card rv" style="text-align:center"><p class="big" style="margin-bottom:4px">$a^{%1{m}/%2{n}} = (√[%2{n}]{a})^{%1{m}}$</p><p><span class="c2">ตัวล่างคือราก</span> <span class="c1">ตัวบนคือกำลัง</span> จำว่า “รากอยู่ใต้ดิน” รากต้นไม้อยู่ข้างล่าง รากในเศษส่วนก็อยู่ข้างล่าง</p></div>
+  <div class="card rv"><h3>$8^{2/3}$ เป็นภาพ</h3><div id="cubeP"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>ถอดรากก่อน แล้วค่อยยกกำลัง</b><p>$256^{7/4}$ ถ้ายกกำลัง 7 ก่อน เลขจะยาว 17 หลัก แต่ถอดรากที่ 4 ก่อนได้ 4 แล้ว $4^7 = 16,384$ จบในบรรทัดเดียว</p></div>
+    <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>$27^{-5/3}$ เครื่องหมายลบแค่<b>พลิก</b> ไม่ได้ทำให้คำตอบติดลบ</li><li>$(-125)^{2/3} = (-5)^2 = 25$ กำลังคู่ทำให้เป็นบวก</li><li>คำตอบที่เป็นเลขบวกเศษส่วน อย่าทิ้งเศษส่วน</li></ul></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด: หาค่า</h3><div id="w-rexp"></div></div>
+  <div class="card rv"><h3>โจทย์ในสมุด: ติดตัวแปร</h3><p class="mute">$x$ และ $y$ เป็นจำนวนบวก ตอบให้เลขชี้กำลังเป็นบวก</p><div id="w-rexv"></div></div>
+  <div id="q-rexp"></div>
+</div></section>
+
+<section class="sec alt" id="nest"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 6</p><h2>รากซ้อนราก เกมหาเลขสองตัว</h2>
+  <p class="lead">$√{5 + 2√6}$ ดูน่ากลัว แต่ถามแค่ว่า “เลขอะไรสองตัว <b>บวกกันได้ 5 คูณกันได้ 6</b>” คำตอบคือ 3 กับ 2 จึงได้ $√3 + √2$</p></div>
+  <div class="card rv"><h3>มาจากไหน</h3><div id="nestP"></div></div>
+  <div class="card rv"><h3>เกม: หาเลขสองตัว</h3><div id="nsC"></div><p class="big" id="nsQ"></p><div class="pad" id="nsP"></div><div class="out" id="nsO" aria-live="polite"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>สูตร</b><p>$√{(a+b) + 2√{ab}} = √a + √b$<br>$√{(a+b) - 2√{ab}} = √a - √b$ โดย $a &gt; b$ (เอาตัวมากขึ้นก่อน)</p></div>
+    <div class="fix rv" style="margin:0"><b>ต้องมีเลข 2 หน้ารากในก่อนเสมอ</b><p>ถ้าเจอ $√{10 + √{84}}$ ให้ดึง 2 ออกมาก่อน $√{84} = √{4×21} = 2√{21}$ แล้วค่อยหาเลขที่บวกได้ 10 คูณได้ 21</p></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-nest"></div></div>
+  <div id="q-nest"></div>
+</div></section>
+
+<section class="sec" id="req"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 7</p><h2>สมการติดราก และคำตอบปลอม</h2>
+  <p class="lead">อยากให้รากหายก็ยกกำลังสอง แต่การยกกำลังสองทำให้ $3$ กับ $-3$ กลายเป็น 9 เหมือนกัน จึงมี<b>คำตอบปลอม</b>แฝงเข้ามาได้ ต้องแทนค่าตรวจทุกครั้ง</p></div>
+  <div class="card rv"><h3>เลื่อน $x$ หาจุดที่สองข้างเท่ากันจริง</h3><div id="rqC"></div><div class="two"><div id="rqP"></div><div><label class="lab" for="rqR">ค่า $x$: <output id="rqN"></output></label><input type="range" id="rqR"><div class="out" id="rqO" aria-live="polite"></div></div></div></div>
+  <div class="ex rv"><b>สูตร 4 ขั้น ใช้ได้ทุกข้อ</b><ol><li>ย้ายให้<b>รากอยู่ข้างเดียวโดด ๆ</b></li><li>ยกกำลังสอง<b>ทั้งข้าง</b> อย่าลืมพจน์กลาง $(2x-3)^2 = 4x^2 - 12x + 9$</li><li>แก้สมการตามปกติ</li><li><b>แทนกลับในโจทย์เดิม</b> ตัวไหนไม่จริงตัดทิ้ง</li></ol></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-req"></div></div>
+  <div id="q-req"></div>
+</div></section>
+
+<section class="sec alt" id="efn"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 8</p><h2>ฟังก์ชัน<span class="nb">เอกซ์โพเนนเชียล</span> เครื่องที่ $x$ อยู่ข้างบน</h2>
+  <p class="lead">$f(x) = a^x$ โดยฐาน $a$ เป็นบวกและไม่เท่ากับ 1 ใส่ $x$ เข้าไปเป็นเลขชี้กำลัง ค่าจะโตหรือหดแบบทวีคูณ เหมือนจำนวนแชร์คลิป ดอกเบี้ยทบต้น หรือยาที่ลดลงในเลือด</p></div>
+  <div class="card rv"><h3>เปลี่ยนฐาน แล้วดูกราฟพลิก</h3><div class="two"><div id="efP"></div><div><label class="lab" for="efR">ฐาน $a$ = <output id="efN"></output></label><input type="range" id="efR" min="2" max="40" value="20"><div class="out" id="efO" aria-live="polite"></div></div></div></div>
+  <div class="card rv"><h3>ฟังก์ชันประกอบ: ต่อเครื่องสองเครื่อง</h3><div id="cmpP"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>จำจากกราฟ</b><ul><li>ผ่านจุด $(0, 1)$ เสมอ เพราะ $a^0 = 1$</li><li>อยู่เหนือแกน $x$ เสมอ ค่าเป็นบวกเท่านั้น</li><li>$a &gt; 1$ เป็นฟังก์ชันเพิ่ม ส่วน $0 &lt; a &lt; 1$ เป็นฟังก์ชันลด</li><li>$3^{-x}$ คือ $(#{1}{3})^x$ จึงเป็นฟังก์ชันลด</li></ul></div>
+    <div class="fix rv" style="margin:0"><b>$(f∘g)(x)$ ทำตัวขวาก่อน</b><p>$(f∘g)(2) = f(g(2))$ เข้าเครื่อง $g$ ก่อน แล้วเอาผลไปเข้าเครื่อง $f$ สลับลำดับคำตอบมักไม่เท่ากัน</p></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><p class="mute">$f(x) = 2^x$ และ $g(x) = 3^{-x}$ ใช้ทุกข้อ</p><div id="w-efn"></div></div>
+  <div id="q-efn"></div>
+</div></section>
+
+<section class="sec" id="eeq"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 9</p><h2>สมการ<span class="nb">เอกซ์โพเนนเชียล</span> ทำฐานให้เท่ากันก่อน</h2>
+  <p class="lead">ถ้า $a^m = a^n$ แล้ว $m = n$ เหมือนตึกสองหลังที่ทุกชั้นสูงเท่ากัน ถ้าตึกสูงเท่ากัน จำนวนชั้นก็ต้องเท่ากัน งานทั้งหมดของบทนี้คือทำให้ “ชั้น” เท่ากันก่อน</p></div>
+  <div class="card rv"><h3>$5^x = 625$ บนตาชั่ง</h3><div id="balP"></div></div>
+  <div class="tbw rv"><table class="tb pwt"><thead><tr><th>ฐาน</th><th>เลขที่ต้องมองออก</th></tr></thead><tbody>
+    <tr><td>2</td><td style="white-space:normal">4, 8, 16, 32, 64, 128, 256, 512, 1024 (กำลัง 2 ถึง 10)</td></tr>
+    <tr><td>3</td><td style="white-space:normal">9, 27, 81, 243, 729 (กำลัง 2 ถึง 6)</td></tr>
+    <tr><td>5</td><td style="white-space:normal">25, 125, 625, 3125 (กำลัง 2 ถึง 5)</td></tr>
+    <tr><td>7</td><td style="white-space:normal">49, 343, 2401 (กำลัง 2 ถึง 4)</td></tr></tbody></table></div>
+  <div class="card rv"><h3>เกม: เลขนี้บ้านเดิมฐานอะไร</h3><div id="eqS"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>ฐานเป็นเศษส่วน</b><p>เศษส่วนกลับหัวกัน เป็นฐานเดียวกันได้ด้วยกำลังลบ $#{4}{5} = (#{5}{4})^{-1}$ และ $#{1}{16} = 2^{-4}$</p></div>
+    <div class="ex rv" style="margin:0"><b>ฐานคนละพวก แต่กำลังเท่ากัน</b><p>$3^{4x-12} = 16^{x-3}$ จัดได้เป็น $81^{x-3} = 16^{x-3}$ ฐานไม่เท่าแต่กำลังเหมือนกัน เท่ากันได้ทางเดียวคือกำลังเป็น 0</p></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-eeq"></div></div>
+  <div id="q-eeq"></div>
+</div></section>
+
+<section class="sec alt" id="quad"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 10</p><h2>สมการกำลังสองที่ปลอมตัวมา</h2>
+  <p class="lead">$2^{2x} - 6·2^x + 8 = 0$ จริง ๆ คือ $a^2 - 6a + 8 = 0$ ที่ใส่หน้ากาก $a = 2^x$ ถอดหน้ากาก แยกตัวประกอบ แล้วใส่หน้ากากกลับ</p></div>
+  <div class="card rv"><h3>จากพาราโบลา กลับไปหา $x$</h3><div id="qdC"></div><div id="qdP"></div><div class="out" id="qdO" aria-live="polite"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>สัญญาณที่บอกว่าใช้วิธีนี้</b><p>เห็น $a^{2x}$ กับ $a^x$ อยู่ในสมการเดียวกัน เพราะ $a^{2x} = (a^x)^2$</p></div>
+    <div class="fix rv" style="margin:0"><b>อย่าหยุดที่ $a$</b><p>ได้ $a = 2, 4$ ยังไม่ใช่คำตอบ ต้องแก้ต่อ $2^x = 2$ และ $2^x = 4$ และถ้าได้ $a$ ติดลบหรือ 0 ให้ตัดทิ้ง เพราะ $2^x$ เป็นบวกเสมอ</p></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-quad"></div></div>
+  <div id="q-quad"></div>
+</div></section>
+
+<section class="sec" id="ineq"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 11</p><h2>อสมการ ฐานน้อยกว่า 1 ต้องกลับเครื่องหมาย</h2>
+  <p class="lead">ทำฐานให้เท่ากันเหมือนเดิม แล้วถามคำถามเดียวคือ <b>ฐานมากกว่า 1 หรือน้อยกว่า 1</b></p></div>
+  <div class="card rv"><h3>ใครอยู่ขวากว่า ใครสูงกว่า</h3><div id="iqC"></div><div class="two"><div id="iqP"></div><div><label class="lab" for="iqR">เลื่อนจุดคู่: <output id="iqN"></output></label><input type="range" id="iqR" min="-20" max="10" value="-6"><div class="out" id="iqO" aria-live="polite"></div></div></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>ฐาน</th><th>$a^m &gt; a^n$ แปลว่า</th><th>นึกภาพ</th></tr></thead><tbody>
+    <tr><td>$a &gt; 1$</td><td>$m &gt; n$ เครื่องหมายเดิม</td><td>บันไดขึ้น ยิ่งขวายิ่งสูง</td></tr>
+    <tr><td>$0 &lt; a &lt; 1$</td><td>$m &lt; n$ <b>กลับเครื่องหมาย</b></td><td>สไลเดอร์ ยิ่งขวายิ่งต่ำ</td></tr></tbody></table></div>
+  <div class="fix rv"><b>กลับเครื่องหมายได้สองจังหวะ</b><p>จังหวะแรกตอนตัดฐานที่น้อยกว่า 1 จังหวะที่สองตอน<b>คูณหรือหารด้วยจำนวนลบ</b> เช่น $-12x &gt; 5 - 15x$ ถ้าย้าย $-15x$ มาบวกแทนการหารด้วยลบ จะไม่ต้องกลับ พลาดยากกว่า</p></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-ineq"></div></div>
+  <div id="q-ineq"></div>
+</div></section>
+
+<section class="sec alt" id="logd"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 12</p><h2>ลอการิทึม <span class="nb">แปลว่า</span> “ยกกำลังเท่าไร”</h2>
+  <p class="lead">$log_2 8$ อ่านว่า ล็อกแปดฐานสอง ให้แปลในหัวทันทีว่า <b>“2 ยกกำลังเท่าไรถึงได้ 8”</b> คำตอบคือ 3 ค่าของ log ก็คือเลขชี้กำลังนั่นเอง</p></div>
+  <div class="card rv"><h3>สลับที่กันอย่างไร</h3><div id="cvP"></div></div>
+  <div class="card rv"><h3>กราฟ log คือกราฟยกกำลังส่องกระจก</h3><div class="two"><div id="miP"></div><div><label class="lab" for="miR">เลื่อนจุด: <output id="miN"></output></label><input type="range" id="miR" min="-20" max="30" value="20"><div class="out" id="miO" aria-live="polite"></div></div></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>เงื่อนไข ออกสอบบ่อย</b><p>$log_a M$ มีความหมายเมื่อ</p><ul><li>ฐาน $a &gt; 0$ และ $a ≠ 1$</li><li>ข้างใน $M &gt; 0$ เสมอ $log 0$ และ $log(-5)$ ไม่มี</li></ul><p style="margin-top:6px">แต่<b>ค่าของ log ติดลบได้</b> $log_2 #{1}{8} = -3$</p></div>
+    <div class="re rv" style="margin:0"><b>log ในชีวิตจริง</b><p>พับกระดาษหนา 0.1 มม. ให้สูงเท่าคน ต้องพับ 14 ครั้ง ตัวเลข 14 นี้คือ log ฐาน 2 เวลาอะไรโตทีละเท่า ๆ ตัว log บอก<b>จำนวนรอบ</b></p></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด: แปลงเป็นรูป log</h3><div id="w-logd"></div></div>
+  <div id="q-logd"></div>
+</div></section>
+
+<section class="sec" id="logp"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 13</p><h2>สมบัติลอการิทึม เปลี่ยนคูณเป็นบวก</h2>
+  <p class="lead">log คือเลขชี้กำลัง และเลขชี้กำลัง<b>บวกกันตอนคูณ</b> จึงได้ $log MN = log M + log N$ ก่อนมีเครื่องคิดเลข วิศวกรใช้ไม้บรรทัดแบบข้างล่างนี้คูณเลขกันจริง ๆ</p></div>
+  <div class="card rv"><h3>ไม้บรรทัดคำนวณ: เลื่อนไม้แล้วคูณเลข</h3><p class="ul">ตัวแรก (เลื่อนไม้บน)</p><div id="srA"></div><p class="ul">ตัวที่สอง (อ่านบนไม้บน)</p><div id="srB"></div><div id="srP" class="scroll"></div><div class="out" id="srO" aria-live="polite"></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>สมบัติ</th><th>พูดเป็นภาษาคน</th></tr></thead><tbody>
+    <tr><td>$log_a MN = log_a M + log_a N$</td><td>คูณข้างใน แยกเป็นบวก</td></tr>
+    <tr><td>$log_a #{M}{N} = log_a M - log_a N$</td><td>หารข้างใน แยกเป็นลบ</td></tr>
+    <tr><td>$log_a M^p = p log_a M$</td><td>กำลังข้างบน กระโดดลงมาข้างหน้า</td></tr>
+    <tr><td>$log_{a^q} M = #{1}{q} log_a M$</td><td>กำลังของฐาน กระโดดลงมาเป็นตัวหาร</td></tr>
+    <tr><td>$log_a a = 1$<br>$log_a 1 = 0$</td><td>ฐานเจอตัวเองได้ 1 เจอเลขหนึ่งได้ 0</td></tr>
+    <tr><td>$a^{log_a M} = M$</td><td>ฐานเดียวกันเจอ log หักล้างกันพอดี</td></tr></tbody></table></div>
+  <div class="card rv" style="text-align:center"><h3>ท่าเดียวที่ทำโจทย์หาค่าได้เกือบทุกข้อ</h3><p class="big">$log_{b^{%2{q}}} b^{%1{p}} = #{%1{p}}{%2{q}}$</p><p>แปลงทั้งฐานและตัวข้างในเป็นเลขฐานเดียวกัน <span class="c1">กำลังตัวใน</span> อยู่บน <span class="c2">กำลังของฐาน</span> อยู่ล่าง</p></div>
+  <div class="fix rv"><b>กับดัก</b><ul><li>$log(M+N)$ แยกไม่ได้ ไม่เท่ากับ $log M + log N$</li><li>$log_a M^2$ ดึง 2 ลงได้ แต่ $(log_a M)^2$ ดึงลงไม่ได้</li><li>$#{log M}{log N}$ ไม่เท่ากับ $log #{M}{N}$</li></ul></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><p class="mute">ในภาพถ่ายมีตั้งแต่ข้อ 10 ถึง 20 จึงใช้เลขข้อตามสมุด</p><div id="w-logp"></div></div>
+  <div id="q-logp"></div>
+</div></section>
+
+<section class="sec alt" id="clog"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 14</p><h2>log ฐานสิบ และแอนติลอการิทึม</h2>
+  <p class="lead">เขียน $log N$ เฉย ๆ แปลว่าฐาน 10 ให้คิดว่า log นับ<b>จำนวนหลัก</b> $log 100 = 2$ และ $log 1000 = 3$ ดังนั้น $log 419$ ต้องอยู่ระหว่าง 2 กับ 3</p></div>
+  <div class="card rv"><h3>เลื่อนจุดทศนิยม แล้วอ่าน log ได้เลย</h3><div id="sciC"></div><div id="sciP"></div><div class="out" id="sciO" aria-live="polite"></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>สองส่วนของ log</b><ul><li><b>แคแรกเทอริสติก</b> คือจำนวนเต็ม บอกว่าจุดเลื่อนกี่ตำแหน่ง ($10^n$)</li><li><b>แมนทิสซา</b> คือทศนิยมที่เปิดจากตาราง อยู่ระหว่าง 0 ถึง 1 เสมอ บอกว่าเลขหน้าตาเป็นอย่างไร</li><li>เลขหน้าตาเหมือนกัน (4.19, 419, 0.0419) แมนทิสซาเท่ากัน</li></ul></div>
+    <div class="ex rv" style="margin:0"><b>แอนติลอการิทึม คือถอยกลับ</b><p>รู้ $log N$ จะหา $N$ ให้แยกเป็น <b>จำนวนเต็ม + แมนทิสซาที่เป็นบวก</b> จำนวนเต็มกลายเป็น $10^n$ แมนทิสซากลายเป็นหน้าตาของเลข</p></div>
+  </div>
+  <div class="card rv"><h3>log ติดลบ ต้องยืมก่อน</h3><div id="antP"></div></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>ของจริงที่ใช้ log ฐานสิบ</th><th>เพิ่ม 1 หน่วย แปลว่า</th></tr></thead><tbody><tr><td>ค่า pH ของน้ำ</td><td>ความเป็นกรดต่างกัน 10 เท่า มะนาว pH 2 เป็นกรดกว่ากาแฟ pH 5 อยู่ 1,000 เท่า</td></tr><tr><td>ขนาดแผ่นดินไหว</td><td>พื้นสั่นแรงขึ้น 10 เท่า</td></tr><tr><td>เดซิเบล (ทุก 10 dB)</td><td>ความเข้มเสียงเพิ่ม 10 เท่า</td></tr></tbody></table></div>
+  <div class="card rv"><h3>โจทย์ในสมุด: ใช้ค่าที่กำหนด</h3><p class="mute">$log 3 ≈ 0.4771$ และ $log 5 ≈ 0.6990$ (ข้อ 1–8) ส่วนข้อ 9–12 ใช้ $log 4.19 ≈ 0.6222$ และ $log 9.37 ≈ 0.9717$</p><div id="w-clog"></div></div>
+  <div class="card rv"><h3>โจทย์ในสมุด: แอนติลอการิทึม</h3><p class="mute">ใช้ $log 5.55 ≈ 0.7473$ ตามที่เขียนในสมุด (ค่าจริงคือ 0.7443 แต่วิธีคิดเหมือนกัน)</p><div id="w-anti"></div></div>
+  <div id="q-clog"></div>
+</div></section>
+
+<section class="sec" id="ln"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 15</p><h2>เปลี่ยนฐาน และลอการิทึมธรรมชาติ</h2>
+  <p class="lead">ตารางมีแค่ฐาน 10 แต่โจทย์ถามฐาน 3 ทำอย่างไร ให้วัดทั้งคู่ด้วยไม้บรรทัดฐาน 10 แล้วหารกัน <span class="nb">$log_b a = #{log a}{log b}$</span></p></div>
+  <div class="card rv"><h3>$log_b a$ คือ “$log a$ ยาวเป็นกี่เท่าของ $log b$”</h3><div id="cbC"></div><div id="cbP"></div><div class="out" id="cbO" aria-live="polite"></div></div>
+  <div class="card rv"><h3>เลข $e$ มาจากไหน: ฝาก 1 บาท ดอกเบี้ย 100% ต่อปี</h3><div class="two"><div id="eP"></div><div><p class="ul">แบ่งจ่ายดอกเบี้ยปีละกี่ครั้ง</p><div id="eC"></div><div class="out" id="eO" aria-live="polite"></div></div></div></div>
+  <div class="grid2">
+    <div class="ex rv" style="margin:0"><b>ln คือ log ฐาน $e$</b><p>$ln x = log_e x = #{log x}{log e}$ โดย $log e ≈ 0.4343$ จำทางลัดได้ว่า <b>เอา log ฐานสิบหารด้วย 0.4343</b></p></div>
+    <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>ตัวฐานอยู่<b>ข้างล่าง</b> $log_3 32 = #{log 32}{log 3}$ อย่าสลับ</li><li>$ln 0.275$ ต้องติดลบ เพราะ 0.275 น้อยกว่า 1 ถ้าคิดได้บวกแปลว่าพลาด</li></ul></div>
+  </div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><p class="mute">$log e ≈ 0.4343$, $log 7.3 ≈ 0.8633$, $log 2.75 ≈ 0.4393$ และ $log 2 ≈ 0.3010$</p><div id="w-ln"></div></div>
+  <div id="q-ln"></div>
+</div></section>
+
+<section class="sec alt" id="leq"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 16</p><h2>สมการลอการิทึม แปลงร่างกลับแล้วตรวจ</h2>
+  <p class="lead">$log_a M = c$ เปลี่ยนเป็น $M = a^c$ ได้ทันที จากนั้นเป็นสมการธรรมดา ปิดท้ายด้วยการตรวจว่า<b>ข้างใน log เป็นบวก</b></p></div>
+  <div class="card rv"><h3>$log(x^2-3) = 0$ มีคำตอบสองที่ และมีเขตห้ามเข้า</h3><div class="two"><div id="lqP"></div><div><label class="lab" for="lqR">ค่า $x$: <output id="lqN"></output></label><input type="range" id="lqR" min="-40" max="40" value="30"><div class="out" id="lqO" aria-live="polite"></div></div></div></div>
+  <div class="ex rv"><b>เลือกท่าให้ถูก</b><ul><li>มี log ข้างเดียว: แปลงเป็นรูปยกกำลัง</li><li>มี log ทั้งสองข้าง ฐานเดียวกัน: ตัด log ได้ ข้างในเท่ากัน</li><li>$x$ อยู่บนกำลัง แต่ทำฐานเท่ากันไม่ได้ เช่น $4^x = 40$: ใส่ log ทั้งสองข้าง แล้วดึง $x$ ลงมา</li></ul></div>
+  <div class="card rv"><h3>โจทย์ในสมุด</h3><div id="w-leq"></div></div>
+  <div id="q-leq"></div>
+</div></section>
+
+<section class="sec" id="mock"><div class="wrap">
+  <div class="rv"><h2>ข้อสอบจำลอง</h2><p class="lead">สุ่มครั้งละ 20 ข้อ เป็นโจทย์คนละชุดกับท้ายบท เตรียมกระดาษทด จับเวลา 40 นาที ถ้าได้ 16 ขึ้นไปถือว่าพร้อม</p></div>
+  <div id="q-mock"></div>
+</div></section>
+
+<section class="sec alt" id="sum"><div class="wrap">
+  <div class="rv"><h2>สรุปก่อนเข้าห้องสอบ</h2><p class="lead">อ่านซ้ำตอนเช้าวันสอบ ใช้เวลาไม่เกิน 15 นาที</p></div>
+  <h3 class="rv">เห็นแบบนี้ ทำแบบนี้</h3><div class="tbw rv"><table class="tb"><tbody id="sumK"></tbody></table></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ตรวจตัวเอง 30 วินาทีก่อนส่ง</h3><ul><li>สมการติดราก: แทนค่ากลับแล้วหรือยัง</li><li>สมการ log: ข้างใน log เป็นบวกไหม</li><li>อสมการ: ฐานน้อยกว่า 1 กลับเครื่องหมายหรือยัง</li><li>เศษส่วน: เลขหน้าราก ยังอยู่ข้างล่างไหม</li><li>log ของเลขน้อยกว่า 1 ต้องติดลบ</li></ul></div>
+    <div class="card rv"><h3>เลขที่ควรจำ</h3><ul><li>$log 2 ≈ 0.3010$, $log 3 ≈ 0.4771$</li><li>$log 5 ≈ 0.6990$ (มาจาก $1 - log 2$)</li><li>$e ≈ 2.718$, $log e ≈ 0.4343$</li><li>$2^{10} = 1024$, $3^6 = 729$, $5^5 = 3125$, $7^3 = 343$</li><li>$√2 ≈ 1.414$, $√3 ≈ 1.732$</li></ul></div>
+  </div>
+  <div class="fix rv"><b>จุดที่พลาดในสมุด แก้ก่อนเอาไปอ่านสอบ</b><p>บางข้อมีเครื่องหมายถูกอยู่ แต่คำตอบสุดท้ายยังผิด</p><ul id="errs"></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>เนื้อหาและโจทย์จากสมุดคณิตเรื่องเลขยกกำลัง กรณฑ์ ฟังก์ชันเอกซ์โพเนนเชียล และฟังก์ชันลอการิทึม</p><a href="index.html">← กลับไปเลือกวิชา</a></div></footer>
+<button type="button" id="up" aria-label="กลับขึ้นบน">↑</button>
+<script src="course.js"></script>
+<script src="explog.js"></script>
+<script src="explog-work.js"></script>
+<script src="explog-quiz.js"></script>
+</body>
+</html>
