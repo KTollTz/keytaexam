@@ -134,21 +134,6 @@ const FORMS=[['p','บอกเล่า'],['n','ปฏิเสธ'],['q','ค�
   },2600);
 }
 
-/* ---------- plan ---------- */
-{
-  const PLAN=[['09:00–10:00','บทที่ 1–2','ปูพื้นบล็อกคำ และกฎ 3 ข้อของ Modal'],['10:15–11:30','บทที่ 3–4','can / could / be able to และเครื่องแปลงประโยค'],['13:00–14:30','บทที่ 5–8','Future ทั้งสองแบบ และเกมคำบอกเวลา'],['14:45–16:00','ศัพท์หน้า 36, 40, 46','ท่องจากหนังสือ แล้วเสริมด้วยบทที่ 9'],['16:15–17:15','เรื่องอ่านหน้า 47','ฝึกวิธีในบทที่ 10 แล้วอ่านหน้า 47 สองรอบ'],['19:00–20:30','บทที่ 11–13','ข้อเขียน ข้อสอบจำลอง แล้วทวนข้อที่ผิด']];
-  let done=[];try{done=JSON.parse(localStorage.getItem('eng-plan')||'[]')}catch(e){}
-  if(!Array.isArray(done)) done=[];
-  $('#planL').innerHTML=PLAN.map(([t,h,d],i)=>`<li><label><input type="checkbox" id="pl${i}" ${done.includes(i)?'checked':''}><span class="tm">${t}</span><span><b>${h}</b><small>${d}</small></span></label></li>`).join('');
-  const upd=()=>{
-    const on=$$('#planL input').flatMap((c,i)=>c.checked?[i]:[]);
-    $('#sunb').style.left=`calc(4% + ${on.length/PLAN.length} * (92% - 44px))`;
-    $('#planN').textContent=on.length===PLAN.length?'ครบแล้ว พักผ่อนได้เลย':`ทำแล้ว ${on.length} จาก ${PLAN.length}`;
-    try{localStorage.setItem('eng-plan',JSON.stringify(on))}catch(e){}
-  };
-  $('#planL').addEventListener('change',upd);upd();
-}
-
 /* ---------- 1 verb forms ---------- */
 {
   const F=[['sing','sings','sang','singing','ร้องเพลง','sing'],['read','reads','read','reading','อ่าน (V2 เขียนเหมือนเดิม แต่อ่านว่า “เรด”)','read'],['swim','swims','swam','swimming','ว่ายน้ำ','swim'],['play','plays','played','playing','เล่น','piano']];

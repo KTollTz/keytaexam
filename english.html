@@ -143,17 +143,6 @@ a.btn{text-decoration:none}
 .pics figcaption i{font-style:normal;color:var(--mute);display:block}
 
 #vfO .scene,#talk .scene{max-width:300px;margin:0 auto}
-/* day plan */
-.plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-@media(min-width:820px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.plan label{display:grid;grid-template-columns:28px 112px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;min-height:64px;cursor:pointer;transition:opacity .3s}
-.plan input{width:24px;height:24px;accent-color:#2447c6;margin:0}
-.plan .tm{font:500 15px/1.3 Mitr,sans-serif;color:var(--acct)}
-.plan label:has(input:checked){opacity:.6}
-.plan small{display:block;color:var(--mute);font-size:14px}
-.sky{position:relative;height:92px;border-radius:20px;overflow:hidden;margin:0 0 14px;background:linear-gradient(90deg,#ffd58a,#8fd6ff 35%,#8fd6ff 60%,#ff9d78 80%,#26306b)}
-.sky .sunb{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff6d2;box-shadow:0 0 0 8px rgba(255,246,210,.45);left:4%;top:24px;transition:left 1s cubic-bezier(.3,.8,.3,1)}
-.sky span{position:absolute;bottom:8px;right:16px;font-family:Mitr,sans-serif;color:#fff}
 
 /* tables */
 .tb{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:16px}
@@ -281,7 +270,7 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
       <a class="back" href="index.html">← เลือกวิชา</a>
       <h1>อังกฤษ เริ่มจากศูนย์</h1>
       <p class="lead">ติว Midterm ม.4 จากชีท: can / could / be able to และ Future ทั้งสองแบบ ประโยคอังกฤษก็คือ<b>บล็อกคำที่ต้องวางให้ถูกที่</b> ลองกดเปลี่ยนรูปประโยคดู แล้วสังเกตว่าบล็อกสีไหนย้ายไปไหน</p>
-      <a class="btn sun" href="#plan">ดูแผนติว 1 วัน</a>
+      <a class="btn sun" href="#base">เริ่มบทที่ 1</a>
     </div>
     <div class="stage">
       <div id="hPic"></div>
@@ -292,7 +281,6 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 </header>
 
 <nav class="toc scroll" aria-label="สารบัญ">
-  <a href="#plan">แผน 1 วัน</a>
   <a href="#base">1 ปูพื้น</a>
   <a href="#modal">2 Modal verbs</a>
   <a href="#ability">3 can / could / be able to</a>
@@ -309,19 +297,6 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 </nav>
 
 <main>
-<section class="sec alt" id="plan">
-  <div class="wrap">
-    <div class="rv">
-      <h2>ข้อสอบออกอะไร และติวยังไงให้จบในวันเดียว</h2>
-      <p class="lead">ตามแนวข้อสอบในชีท มี 2 ตอน ตอนแรกเลือกตอบ 30 ข้อ (Future 10, คำศัพท์ 10, การอ่าน 10) ตอนที่สองเขียนตอบเรื่อง Modals of ability ทำตามตารางนี้แล้วติ๊กไปทีละช่อง เวลาขยับได้ตามสะดวก</p>
-    </div>
-    <div class="rv">
-      <div class="sky"><div class="sunb" id="sunb"></div><span id="planN"></span></div>
-      <ul class="plan" id="planL"></ul>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="base">
   <div class="wrap">
     <div class="rv">
@@ -568,7 +543,7 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
     <div class="rv">
       <p class="num">บทที่ 12</p>
       <h2 id="qzT">ข้อสอบจำลอง</h2>
-      <p class="lead">เลือกตอบเหมือนตอนที่ 1 ของข้อสอบ มีคำอธิบายทุกข้อ ทำซ้ำได้ ข้อจะสลับให้ใหม่</p>
+      <p class="lead">ข้อสอบจริงตามแนวในชีทมี 2 ตอน ตอนแรกเลือกตอบ 30 ข้อ (Future 10, คำศัพท์ 10, การอ่าน 10) ตอนที่สองเขียนตอบเรื่อง Modals of ability ตรงนี้ฝึกแบบเลือกตอบ มีคำอธิบายทุกข้อ ทำซ้ำได้ ข้อจะสลับให้ใหม่</p>
     </div>
     <div class="chips" id="qzC"></div>
     <div class="quiz" id="qz"></div>

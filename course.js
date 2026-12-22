@@ -1,5 +1,5 @@
 'use strict';
-/* Engine shared by explog.html, bio.html and earth.html: step player, quizzes, sorting game, day plan, contents bar. */
+/* Engine shared by explog.html, bio.html and earth.html: step player, quizzes, sorting game, contents bar. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY=document.documentElement.dataset.course+'-';
@@ -102,13 +102,6 @@ function Quiz(id,title,list,{pick=0,verdict}={}){
   begin(list);
 }
 const mark=()=>$$('.toc a').forEach(a=>a.classList.toggle('done',store.get('q-'+a.hash.slice(1),0)>=.75));
-
-function Plan(items){
-  let done=store.get('plan',[]);
-  $('#planL').innerHTML=items.map(([t,n,d],i)=>`<li><label><input type="checkbox" id="pl${i}" ${done.includes(i)?'checked':''}><span class="tm">${t}</span><span><b>${n}</b><small>${d}</small></span></label></li>`).join('');
-  const upd=()=>{done=$$('#planL input').flatMap((c,i)=>c.checked?[i]:[]);store.set('plan',done);$('#sunb').style.left=4+done.length/items.length*84+'%';$('#planN').textContent=done.length===items.length?'ครบแล้ว เข้านอนได้':`เสร็จ ${done.length} จาก ${items.length} ช่วง`};
-  $('#planL').addEventListener('change',upd);upd();
-}
 
 function boot(){
   watch();mark();
