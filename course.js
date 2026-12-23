@@ -1,5 +1,5 @@
 'use strict';
-/* Engine shared by explog.html, bio.html and earth.html: step player, quizzes, sorting game, contents bar. */
+/* Engine shared by explog.html, bio.html, earth.html and physics.html: step player, quizzes, sorting game, contents bar. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY=document.documentElement.dataset.course+'-';

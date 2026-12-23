@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th" data-course="physics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติวงาน พลังงาน และโมเมนตัม</title>
+<meta name="claude:search" content="คอร์สฟิสิกส์ ม.4 แบบโต้ตอบ เรื่องงาน พลังงาน กำลัง เครื่องผ่อนแรง โมเมนตัม การดล และการชน อธิบายด้วยคำไทยง่าย ๆ จากศูนย์ มีรางสเก็ตให้ลากคนเล่นไปปล่อยแล้วดูแท่งพลังงาน ของเล่นปรับค่าได้ทุกบท สูตรที่มีคำแปลใต้ตัวอักษร เฉลยโจทย์ในชีททีละบรรทัดพร้อมภาพ แบบทดสอบท้ายทุกบท และข้อสอบจำลอง พื้นสีเหลืองสนามเด็กเล่น ใช้บนมือถือได้">
+<meta name="theme-color" content="#ffcc1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<!-- Mitr draws 0 with a slash; its digits are taken from Kanit instead -->
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500&text=0123456789" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="course.css">
+<style>
+/* --cf force, --cv speed, --ch height, --ck spring, --cw work: the same five colours in every picture and formula */
+:root{--bg:#fff;--ink:#1d1b16;--mute:#645e4d;--panel:#fff3c4;--line:#e5dab4;--card:#fff;--acc:#1557b0;--acct:#1557b0;--sun:#ffcc1f;--deep:#23211a;--ok:#0f7f53;--okbg:#def5e9;--badbg:#ffe1dc;--bad:#c42a20;--hi:#ffe07a;--rebg:#d8eaff;--plate:#fffaea;--cf:#c4261c;--cv:#1557b0;--ch:#7434b8;--ck:#0b7a4b;--cw:#8a5b00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14130d;--ink:#f8f3e2;--mute:#bab29a;--panel:#232014;--line:#423d28;--card:#1b1910;--acct:#8fc0ff;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3d1a16;--bad:#ff7a6e;--hi:#443913;--rebg:#152c47;--plate:#f4edd6;--cf:#ff8b80;--cv:#8fc0ff;--ch:#d0a8ff;--ck:#62d8a4;--cw:#ffd257;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14130d;--ink:#f8f3e2;--mute:#bab29a;--panel:#232014;--line:#423d28;--card:#1b1910;--acct:#8fc0ff;--ok:#4fd6a0;--okbg:#10301f;--badbg:#3d1a16;--bad:#ff7a6e;--hi:#443913;--rebg:#152c47;--plate:#f4edd6;--cf:#ff8b80;--cv:#8fc0ff;--ch:#d0a8ff;--ck:#62d8a4;--cw:#ffd257;color-scheme:dark}
+
+/* formulas: built by M() in physics.js */
+.m{font-family:"STIX Two Text","IBM Plex Sans Thai",Cambria,Georgia,serif;font-size:1.13em;line-height:1.5;font-weight:400;font-variant-numeric:lining-nums}
+.m i{font-style:italic;padding-right:.03em}
+.m sup,.m sub{font-size:.7em;line-height:0;white-space:nowrap}
+.m sup{vertical-align:.55em}.m sub{vertical-align:-.3em}
+.m .vf{color:var(--cf)}.m .vv{color:var(--cv)}.m .vh{color:var(--ch)}.m .vk{color:var(--ck)}.m .vw{color:var(--cw)}
+.m .un{font-size:.86em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 .1em;white-space:nowrap}
+.fr>span{padding:.05em .22em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.rt{position:relative;display:inline-block;padding-left:.58em;white-space:nowrap;line-height:1.25;margin:0 .04em}
+.rt>svg{position:absolute;left:0;top:0;width:.6em;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;overflow:visible}
+.rt>span{display:inline-block;border-top:1.5px solid currentColor;padding:.06em .12em 0 .1em}
+.nb{white-space:nowrap}
+main p,main li{text-wrap:pretty}
+h2 .m,h3 .m{font-weight:600}
+
+/* a formula with every letter translated underneath */
+.fmb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 14px 16px;margin:0 0 18px;text-align:center}
+.sec.alt .fmb{border-color:transparent}
+.fm{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 7px}
+.fm .op{font:400 28px/64px "STIX Two Text",Georgia,serif}
+.fk{display:grid;justify-items:center;gap:3px;font:500 15px/1.3 Mitr,sans-serif}
+.fk>span,.fk small{max-width:112px}
+.fk b{white-space:nowrap;display:grid;place-items:center;min-width:62px;height:64px;padding:0 12px;border-radius:14px;background:#ece9dd;color:#1d1b16;font-size:36px;line-height:1;font-weight:400}
+.fk b .m{font-size:1em}
+.fk b .fr{font-size:.62em}
+.fk b sup{font-size:.55em;vertical-align:.8em}
+.fk b i{color:inherit!important}
+.fk.f b{background:#ffb9b2}.fk.v b{background:#aed3ff}.fk.h b{background:#d9c2ff}.fk.k b{background:#a5e8c8}.fk.w b{background:#ffcc1f}
+.fk small{font:400 13.5px/1.3 "IBM Plex Sans Thai",sans-serif;color:var(--mute)}
+.brk{display:none}
+.say{margin:14px auto 0;max-width:38em;font-size:17px;text-wrap:balance}
+@media(max-width:480px){.fm{gap:10px 3px}.fm .op{font-size:23px;line-height:56px}.fk{font-size:14px}.fk>span,.fk small{max-width:88px}.fk b{min-width:48px;height:56px;padding:0 6px;font-size:30px;border-radius:12px}.brk{display:block;flex-basis:100%}.ctl .dots{flex-basis:60px}.ctl .btn{padding:0 13px}}
+
+/* sheet problems: letters stick on the numbers, hard words open a plain meaning */
+.wk>.cs{margin:0 0 14px;gap:6px}
+.wk>.cs .chip.seen:not([aria-pressed=true]){background:var(--okbg);border-color:transparent}
+.pq{display:grid;gap:14px;align-items:center}
+@media(min-width:860px){.pq{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px}}
+.pq .fig{margin:0;width:100%}
+.tq{font-size:18px;line-height:2.5;margin:0}
+.gv{position:relative;white-space:nowrap;font-weight:600;border-radius:7px;padding:1px 4px;transition:background .3s,color .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gv>i{position:absolute;left:0;bottom:calc(100% - 2px);font-style:normal;line-height:1;color:var(--ink);opacity:0;white-space:nowrap}
+.gv>i .m{font-size:17px;line-height:1;font-weight:600}.gv>i .m sub{font-size:.62em;vertical-align:-.1em}
+.on .gv{color:#1d1b16;background:#ece9dd}
+.on .gv.f{background:#ffb9b2}.on .gv.v{background:#aed3ff}.on .gv.h{background:#d9c2ff}.on .gv.k{background:#a5e8c8}.on .gv.w{background:#ffcc1f}
+.on .gv>i{opacity:1;animation:stick .5s cubic-bezier(.2,.9,.3,1.4) backwards;animation-delay:calc(var(--n)*.12s)}
+@keyframes stick{from{opacity:0;transform:translateY(-22px) rotate(-14deg)}}
+.tw{border:0;background:none;padding:0;margin:0;font:inherit;line-height:inherit;color:inherit;text-decoration:underline dashed 1.5px var(--acct);text-underline-offset:6px}
+.tw[aria-expanded=true]{background:var(--rebg);border-radius:6px}
+.tr{margin:8px 0 0;min-height:52px;font-size:15.5px;line-height:1.55;color:var(--mute)}
+.tr b{color:var(--ink)}
+.wk ol.wl{list-style:none;margin:10px 0 0;padding:0 0 4px}.wb [hidden]{display:none}
+.wl li{display:grid;gap:0 18px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:center}
+@media(min-width:760px){.wl li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.wl li>div:first-child{font-size:20px;overflow-x:auto;padding:3px 0;scrollbar-width:none}
+.wl li>div:last-child{color:var(--mute);font-size:15.5px;line-height:1.55}
+.wl li.in{animation:stepIn .45s}
+.wl li.has{display:block}.wl li.has>div:first-child{font-size:18px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.wl li.ans{background:var(--okbg);border-radius:14px;border:0;margin-top:8px;padding:12px 14px}
+.wl li.ans>div:last-child{color:var(--ink)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wk .nt>*{margin:12px 0 0}
+
+/* hero: the skate track, and one energy bar as the ground under it */
+.hero{background:var(--sun);color:#1d1b16;padding:22px 0 0}
+.hero .wrap{gap:4px 40px;align-items:end}
+@media(min-width:860px){.hero{padding:30px 0 0}.hero .wrap{grid-template-columns:1fr 1fr}}
+.hero .back{background:rgba(29,27,22,.12)}
+.hero .btn{background:#1d1b16;color:#fff}
+.hero .btn.line{background:transparent;color:#1d1b16;border:2px solid #1d1b16}
+.hero .chip{background:transparent;border-color:#1d1b16;color:#1d1b16}
+.hero .chip[aria-pressed=true]{background:#1d1b16;color:#fff}
+.hero a:focus-visible,.hero button:focus-visible{outline-color:#1557b0}
+.hero .lead{margin-bottom:14px}
+.park{height:276px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+@media(min-width:700px){.park{height:372px}}
+.park:active{cursor:grabbing}
+.park svg{display:block;width:100%;height:100%}
+.park text{font-family:Mitr,sans-serif;font-weight:500}
+.park path{stroke-linecap:round;stroke-linejoin:round}
+.park #rd:focus{outline:none}.park #rd:focus-visible .ring{opacity:1}
+.bank{display:flex;height:56px;background:rgba(29,27,22,.16);overflow:hidden}
+.bank span{display:flex;align-items:center;flex:none;overflow:hidden;white-space:nowrap;color:#fff;font:500 15px/1 Mitr,sans-serif}
+.bank span b{font-weight:500;padding:0 14px}
+.bank .bh{background:#8446c9}.bank .bv{background:#1c74dd}.bank .bq{background:#c4451c}
+.pkc{background:var(--bg);color:var(--ink);padding:16px 0 4px}
+.pkc .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.pkc p{margin:0;max-width:36em;flex:1 1 300px}
+.pkc .chips{margin:0}
+.pkc .chip{background:var(--card);border-color:var(--line);color:var(--ink)}
+.pkc .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pkc .btn{background:var(--ink);color:var(--bg)}
+footer{background:var(--sun);color:#1d1b16}
+
+/* small parts */
+.lab{display:block;font:500 15.5px/1.4 Mitr,sans-serif;margin-top:12px}
+.lab output{color:var(--acct)}
+.lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px;margin:0}
+.lets div{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:8px 12px 8px 8px;font-size:14px;line-height:1.35;color:var(--mute)}
+.lets b{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#ece9dd;color:#1d1b16;font-size:25px;font-weight:400}
+.lets b i{color:inherit!important}
+.lets .f b{background:#ffb9b2}.lets .v b{background:#aed3ff}.lets .h b{background:#d9c2ff}.lets .k b{background:#a5e8c8}.lets .w b{background:#ffcc1f}
+.lets strong{display:block;font:500 15.5px/1.3 Mitr,sans-serif;color:var(--ink)}
+@media(max-width:480px){.lets{grid-template-columns:1fr 1fr;gap:8px}.lets div{padding:7px;gap:8px;font-size:13px}.lets b{width:38px;height:38px;font-size:21px}.lets strong{font-size:14px}}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.key span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;font:500 15px/1 Mitr,sans-serif;color:#fff}
+.key .f{background:#dd2f26}.key .v{background:#1c74dd}.key .h{background:#8446c9}.key .k{background:#0f8a57}.key .w{background:#ffcc1f;color:#1d1b16}
+.waf{max-width:660px;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0}
+.waf i{aspect-ratio:1;border-radius:4px;background:var(--line);transition:background .4s;transition-delay:calc(var(--n)*8ms)}
+.waf i.y{background:#ffcc1f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.leds{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;margin:10px 0 0}
+.leds i{height:28px;border-radius:50% 50% 34% 34%;background:var(--line);transition:background .35s,box-shadow .35s;transition-delay:calc(var(--n)*18ms)}
+.leds i.y{background:#ffcc1f;box-shadow:0 0 10px rgba(255,204,31,.7)}
+.pics3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
+.pics3 figure{margin:0;text-align:center}
+.pics3 figcaption{margin-top:8px;font:500 clamp(14.5px,1.6vw,16px)/1.45 Mitr,sans-serif}
+.cosx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin:0}
+.cosx div{background:var(--panel);border-radius:12px;padding:8px 2px;display:grid;gap:4px;align-content:start;justify-items:center;font:500 15px/1.3 Mitr,sans-serif}
+.sec.alt .cosx div{background:var(--panel)}
+.cosx .m{min-height:44px;display:grid;place-items:center}
+@media(max-width:560px){.cosx{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.digits{font:500 clamp(28px,8vw,46px)/1.2 Mitr,sans-serif;text-align:center;background:var(--plate);color:#1d1b16;border-radius:18px;padding:18px 8px;font-variant-numeric:tabular-nums}
+.digits em{font-style:normal;color:#dd2f26}
+
+/* motion inside pictures */
+.go{animation:go var(--t,3.8s) var(--e,linear) infinite}
+@keyframes go{0%,6%{transform:none}86%,100%{transform:translate(var(--x,0px),var(--y,0px))}}
+.lg1,.lg2{animation:lg .44s ease-in-out infinite alternate;transform-origin:0 0}.lg2{animation-direction:alternate-reverse}
+@keyframes lg{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+.bnc{animation:bnc var(--t,3.2s) linear infinite}
+@keyframes bnc{0%,6%{transform:none}46%,50%{transform:translateX(var(--x))}94%,100%{transform:translateX(var(--b,0px))}}
+.whl{animation:spin 1s linear infinite;transform-box:fill-box;transform-origin:center}
+.str{animation:str var(--t,3s) cubic-bezier(.45,0,.3,1) infinite alternate;transform-origin:var(--ox,0) var(--oy,0)}
+@keyframes str{0%,12%{transform:none}88%,100%{transform:scale(var(--sx,1),var(--sy,1))}}
+.alt{animation:alt var(--t,3s) cubic-bezier(.45,0,.3,1) infinite alternate}
+@keyframes alt{0%,12%{transform:none}88%,100%{transform:translate(var(--x,0px),var(--y,0px))}}
+.one{animation:one 2.6s linear infinite}
+@keyframes one{0%,22%{transform:none}60%,100%{transform:translateX(var(--x))}}
+.hb,.hf{animation:hb 4.2s linear infinite}.hf{animation-name:hf}
+@keyframes hb{0%{transform:none}45%{transform:translateX(var(--x));animation-timing-function:ease-out}58%{transform:translateX(var(--x2));animation-timing-function:ease-in}71%{transform:translateX(var(--x))}100%{transform:none}}
+@keyframes hf{0%,10%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}45%{transform:translateY(var(--y));animation-timing-function:ease-out}58%{transform:translateY(var(--y2));animation-timing-function:ease-in}71%{transform:translateY(var(--y));animation-timing-function:cubic-bezier(.1,.4,.5,1)}100%{transform:none}}
+.hs{animation:hs 4.2s infinite;transform-origin:var(--ox,0) var(--oy,0)}
+@keyframes hs{0%,45%{transform:none;animation-timing-function:ease-out}58%{transform:scale(var(--sx,1),var(--sy,1));animation-timing-function:ease-in}71%,100%{transform:none}}
+.wipe{animation:wipe 3.4s cubic-bezier(.4,0,.3,1) infinite;transform-origin:0 0}
+@keyframes wipe{0%,8%{transform:scaleX(0)}70%,100%{transform:none}}
+.fall{animation:fall var(--t,3s) infinite}
+@keyframes fall{0%,12%{transform:none;animation-timing-function:cubic-bezier(.5,0,.95,.6)}52%{transform:translateY(var(--y));animation-timing-function:cubic-bezier(.1,.7,.3,1)}64%,100%{transform:translateY(var(--z))}}
+.sway{animation:sway 1.6s ease-in-out infinite alternate;transform-origin:var(--ox,0) var(--oy,0)}
+@keyframes sway{from{transform:rotate(var(--a,-4deg))}to{transform:rotate(var(--b,4deg))}}
+.mvt{transition:transform .8s cubic-bezier(.4,0,.15,1),opacity .4s}
+h1,h2,h3,.num,.ul,.big,.lab,.cap .stepin>b,.scard,.bk b,.quiz .qh,.score,summary,.scene text,.park text,.tb th,.ex>b:first-child,.re>b:first-child,.fix>b:first-child,.fk,.digits,.pics3 figcaption,.cosx div,.lets strong{font-family:Kanit,Mitr,"IBM Plex Sans Thai",sans-serif}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="back" href="index.html">← เลือกวิชา</a>
+      <h1>ฟิสิกส์ใน<span class="nb">สนามเด็กเล่น</span></h1>
+    </div>
+    <div>
+      <p class="lead">งาน พลังงาน โมเมนตัม ฟังดูยาก แต่เราเจอมาหมดแล้วตอนเล่นไม้ลื่น กระดานหก และเตะบอลใส่กำแพง ลองลากคนเล่นสเก็ตไปวางบนราง แล้วปล่อยมือ</p>
+      <a class="btn" href="#unit">เริ่มบทที่ 1</a>
+    </div>
+  </div>
+  <div class="park" id="park"></div>
+  <div class="bank" id="bank" role="img" aria-label="แท่งพลังงาน แบ่งเป็นส่วนที่มาจากความสูง ความเร็ว และความร้อน"><span class="bh"><b>จากความสูง</b></span><span class="bv"><b>จากความเร็ว</b></span><span class="bq"><b>เป็นความร้อน</b></span></div>
+  <div class="pkc"><div class="wrap"><p id="pkO"></p><div class="row"><div id="pkC"></div><button type="button" class="btn" id="pkB">ปล่อยจากจุด A</button></div></div></div>
+</header>
+
+<nav class="toc scroll" aria-label="สารบัญ">
+  <a href="#unit">1 ตัวเลขกับหน่วย</a><a href="#work">2 งาน</a><a href="#ang">3 ดึงเฉียง</a><a href="#area">4 พื้นที่ใต้กราฟ</a><a href="#ek">5 ของที่กำลังวิ่ง</a><a href="#ep">6 ของที่อยู่สูง</a><a href="#spr">7 สปริง</a><a href="#cons">8 พลังงานไม่หาย</a><a href="#pow">9 กำลัง</a><a href="#mach">10 เครื่องผ่อนแรง</a><a href="#mom">11 โมเมนตัม</a><a href="#imp">12 การดล</a><a href="#hit">13 แรงกระแทก</a><a href="#col">14 การชน</a><a href="#mock">ข้อสอบจำลอง</a><a href="#sum">สรุปก่อนสอบ</a>
+</nav>
+
+<main>
+<section class="sec" id="unit"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 1</p><h2>เลขตัวนี้คืออะไร ให้ดูที่หน่วย</h2>
+  <p class="lead">โจทย์ฟิสิกส์คือเรื่องเล่าที่มีตัวเลขซ่อนอยู่ งานแรกคือบอกให้ได้ว่าเลขแต่ละตัวคืออะไร <b>หน่วยที่ตามหลังเลขบอกให้หมดแล้ว</b> เห็น “นิวตัน” คือแรง เห็น “กิโลกรัม” คือมวล</p></div>
+  <div class="card rv"><h3>เกม: เลขนี้คืออะไร</h3><div id="unS"></div></div>
+  <div class="card rv"><h3>แปลงหน่วยก่อนคิดเสมอ</h3><p>ทุกสูตรในหน้านี้ใช้ <b>เมตร กิโลกรัม วินาที</b> ถ้าโจทย์ให้หน่วยอื่นมา ต้องแปลงก่อน ไม่อย่างนั้นคำตอบจะผิดไปเป็นร้อยเท่า</p>
+    <div id="cvC"></div><div class="two"><div id="cvP"></div><div><label class="lab" for="cvR">เลื่อนดู: <output id="cvN"></output></label><input type="range" id="cvR"><div class="out" id="cvO" aria-live="polite"></div></div></div></div>
+  <div class="two">
+    <div class="card rv" style="margin:0"><h3>มวลกับน้ำหนัก เป็นคนละตัวกัน</h3><p><b>มวล</b> คือมีเนื้ออยู่เท่าไร ไปไหนก็เท่าเดิม <b>น้ำหนัก</b> คือแรงที่ดาวดวงนั้นดึงของลงไป</p><div id="wtC"></div><div id="wtP"></div><div class="out" id="wtO" aria-live="polite"></div></div>
+    <div><div class="fmb rv" id="f-mg"></div>
+      <div class="fix rv"><b>กับดัก</b><ul><li>“<b>มวล</b> 5 กิโลกรัม” ต้องคูณ 10 ก่อน ถึงจะได้แรง 50 นิวตัน</li><li>“<b>หนัก</b> 750 นิวตัน” คือ $mg$ มาแล้ว ห้ามคูณ 10 ซ้ำ</li><li>ในชีทใช้ $g = 10$ ทุกข้อ</li></ul></div></div>
+  </div>
+  <div class="card rv" style="margin-top:18px"><h3>ตัวอักษรทั้งหมดที่จะเจอ</h3><div class="lets" id="letT"></div></div>
+  <div class="re rv"><b>สีในหน้านี้มีความหมาย</b><p>เห็นสีเดียวกันในภาพและในสูตร แปลว่าเป็นตัวเดียวกัน</p><div class="key"><span class="f">แรง</span><span class="v">ความเร็ว</span><span class="h">ความสูง</span><span class="k">สปริง</span><span class="w">งาน</span></div></div>
+  <div id="q-unit"></div>
+</div></section>
+
+<section class="sec alt" id="work"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 2</p><h2>งาน: ออกแรงแล้วของต้องขยับ</h2>
+  <p class="lead">ในฟิสิกส์ “งาน” ไม่ได้แปลว่าเหนื่อย แต่แปลว่า<b>ออกแรง แล้วของขยับไปตามแรงนั้น</b> ดันกำแพงจนเหงื่อท่วม แต่กำแพงไม่ขยับ งานเป็นศูนย์</p></div>
+  <div class="card rv"><h3>ลากกล่อง แล้วดูแถบเหลืองที่ทาไว้</h3><div class="two"><div id="wkP"></div><div><label class="lab" for="wkF">แรงที่ใช้ลาก: <output id="wkFn"></output></label><input type="range" id="wkF" min="10" max="100" step="10" value="50"><label class="lab" for="wkS">ลากไปไกล: <output id="wkSn"></output></label><input type="range" id="wkS" min="0" max="10" step="1" value="6"><div class="out" id="wkO" aria-live="polite"></div></div></div></div>
+  <div class="fmb rv" id="f-w"></div>
+  <div class="re rv"><b>1 จูล มากแค่ไหน</b><p>หยิบแอปเปิลหนึ่งลูก (หนักราว 1 นิวตัน) ยกขึ้นสูง 1 เมตร ใช้งานประมาณ 1 จูล</p></div>
+  <div class="card rv"><h3>งานมี 3 แบบ: บวก ลบ และศูนย์</h3><div id="sgC"></div><div class="two"><div id="sgP"></div><div class="out" id="sgO" aria-live="polite" style="margin:0"></div></div></div>
+  <div class="card rv"><h3>เกม: บวก ลบ หรือศูนย์</h3><div id="sgS"></div></div>
+  <div class="ex rv"><b>จุดออกสอบ</b><ul><li>คำว่า <b>“ความเร็วคงตัว”</b> แปลว่าแรงดึงกับแรงต้านเท่ากันพอดี รู้ตัวหนึ่งก็รู้อีกตัว</li><li>ยกของขึ้นด้วยความเร็วคงตัว ใช้แรงเท่าน้ำหนักของ คือ $F = mg$</li><li>งานของแรงเสียดทาน<b>ติดลบ</b> $W = -f × s$ เพราะแรงฝืดสวนทางเสมอ</li><li>มีหลายแรง ให้หักกันจนเหลือแรงเดียวก่อน แล้วค่อยคูณระยะทาง</li></ul></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-work"></div></div>
+  <div id="q-work"></div>
+</div></section>
+
+<section class="sec" id="ang"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 3</p><h2>ดึงเฉียง แรงใช้ได้ไม่เต็ม</h2>
+  <p class="lead">ลากกระเป๋าเดินทาง เราดึงเฉียงขึ้น แรงบางส่วนเสียไปกับการยกกระเป๋า มีแค่<b>ส่วนที่ชี้ไปข้างหน้า</b>เท่านั้นที่พากระเป๋าไป</p></div>
+  <div class="card rv"><h3>เอียงเชือก แล้วดูว่าแรงเหลือใช้กี่ส่วน</h3><div class="two"><div id="anP"></div><div><label class="lab" for="anR">เชือกเอียง: <output id="anN"></output></label><input type="range" id="anR" min="0" max="90" step="1" value="60"><div class="out" id="anO" aria-live="polite"></div></div></div></div>
+  <div class="fmb rv" id="f-wa"></div>
+  <div class="card rv"><h3>ค่า cos ที่ออกสอบ</h3><div class="cosx" id="cosT"></div><p style="margin-top:12px">จำง่าย: มุม 0° 30° 45° 60° 90° ให้เขียน $√4, √3, √2, √1, √0$ แล้วหาร 2 ทุกตัว ยิ่งเอียงมาก ค่ายิ่งน้อย</p></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>ดึงขนานกับพื้น มุม 0° ใช้แรงได้เต็ม $cos 0° = 1$</li><li>มุม 60° ใช้ได้ครึ่งเดียว $cos 60° = ½$</li><li>แรงตั้งฉากกับทางที่ไป มุม 90° ไม่ได้งานเลย $cos 90° = 0$</li></ul></div>
+  <div class="fix rv" style="margin:0"><b>กับดัก</b><p>มุมในสูตรคือมุมระหว่าง<b>แรง</b>กับ<b>ทางที่ของขยับ</b> ถ้าโจทย์ให้มุมกับแนวตั้ง 30° มุมกับพื้นคือ $90° - 30° = 60°$</p></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-ang"></div></div>
+  <div id="q-ang"></div>
+</div></section>
+
+<section class="sec alt" id="area"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 4</p><h2>แรงไม่เท่าเดิม ให้หาพื้นที่ใต้กราฟ</h2>
+  <p class="lead">แรงเปลี่ยนไปเรื่อย ๆ จะเอาตัวไหนไปคูณดี คำตอบคือไม่ต้องเลือก ให้<b>หาพื้นที่ที่อยู่ใต้เส้นกราฟ</b> พื้นที่นั้นคืองานพอดี</p></div>
+  <div class="card rv"><h3>เลื่อนกล่องไปข้างหน้า แล้วดูพื้นที่ค่อย ๆ เต็ม</h3><div id="arC"></div><div class="two"><div id="arP"></div><div><label class="lab" for="arR">กล่องไปได้: <output id="arN"></output></label><input type="range" id="arR" min="0" max="100" value="60"><div class="out" id="arO" aria-live="polite"></div></div></div></div>
+  <div class="re rv"><b>ทำไมพื้นที่ถึงเป็นงาน</b><p>แถบเหลืองในบทที่แล้วคือพื้นที่นี้เอง ยาวเท่าระยะทาง หนาเท่าแรง พอแรงไม่คงที่ แถบก็แค่หนาไม่เท่ากันเท่านั้น</p></div>
+  <div class="card rv"><h3>พื้นที่ 3 รูปที่ต้องจำ</h3><div class="pics3" id="shT"></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-area"></div></div>
+  <div id="q-area"></div>
+</div></section>
+
+<section class="sec" id="ek"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 5</p><h2>พลังงานจลน์: พลังงานของของที่กำลังวิ่ง</h2>
+  <p class="lead">ของที่กำลังวิ่งไปชนอะไร ก็ทำให้สิ่งนั้นขยับได้ แปลว่ามันมีพลังงานติดตัว ยิ่งหนักยิ่งมาก แต่<b>ความเร็วมีผลแรงกว่า</b> เพราะต้องยกกำลังสอง</p></div>
+  <div class="card rv"><h3>เหยียบเบรก แล้วรถไถลไปไกลแค่ไหน</h3><div id="brP"></div><label class="lab" for="brR">ความเร็วตอนเริ่มเบรก: <output id="brN"></output></label><input type="range" id="brR" min="20" max="120" step="10" value="60"><div class="out" id="brO" aria-live="polite"></div></div>
+  <div class="fmb rv" id="f-ek"></div>
+  <div class="card rv"><h3>แรงฝืดเอาพลังงานไปเท่าไร (โจทย์ข้อ 7)</h3><div id="plEk"></div></div>
+  <div class="fmb rv" id="f-wek"></div>
+  <div class="grid2"><div class="re rv" style="margin:0"><b>พลังงานเหมือนเงินในกระเป๋า</b><p>มีคนช่วยดัน เหมือน<b>เติมเงิน</b> ของวิ่งเร็วขึ้น ส่วนแรงฝืดหรือเบรก เหมือน<b>จ่ายเงินออก</b> ของวิ่งช้าลง อยากรู้ว่าเติมหรือจ่ายไปเท่าไร เอาเงินตอนจบลบเงินตอนเริ่ม</p></div>
+  <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>ยกกำลังสอง<b>ความเร็วก่อน</b> แล้วค่อยคูณมวลและคูณครึ่ง</li><li>ความเร็วเป็น กม./ชม. ต้องคูณ $#{5}{18}$ ก่อน</li><li>$v^2 - u^2$ ไม่เท่ากับ $(v - u)^2$ ต้องยกกำลังทีละตัวแล้วค่อยลบ</li></ul></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-ek"></div></div>
+  <div id="q-ek"></div>
+</div></section>
+
+<section class="sec alt" id="ep"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 6</p><h2>พลังงานศักย์: พลังงานของของที่อยู่สูง</h2>
+  <p class="lead">ยกของขึ้นสูง เท่ากับ<b>ฝากพลังงานไว้ในของชิ้นนั้น</b> พอปล่อยให้ตก มันคืนให้หมด ตอกเสาเข็มก็ใช้วิธีนี้ ยกลูกตุ้มขึ้นสูงแล้วปล่อยให้ตกใส่หัวเสา</p></div>
+  <div class="card rv"><h3>ตอกเสาเข็ม</h3><div class="two"><div id="piP"></div><div><p class="ul">มวลลูกตุ้ม</p><div id="piC"></div><label class="lab" for="piR">ยกสูงจากหัวเสา: <output id="piN"></output></label><input type="range" id="piR" min="1" max="6" step="1" value="4"><button type="button" class="btn acc" id="piB">ปล่อย</button><div class="out" id="piO" aria-live="polite"></div></div></div></div>
+  <div class="fmb rv" id="f-ep"></div>
+  <div class="card rv"><h3>ตกแล้วจมลงในดิน (โจทย์ข้อ 10)</h3><div id="plEp"></div></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>ดูแค่<b>ความสูงที่ต่างกัน</b> จะขึ้นบันไดวนหรือขึ้นลิฟต์ตรง ๆ ถ้าสูงเท่ากัน พลังงานศักย์เท่ากัน</li><li>โจทย์ให้ “หนัก … นิวตัน” คือ $mg$ แล้ว คูณความสูงได้เลย</li></ul></div>
+  <div class="fix rv" style="margin:0"><b>กับดัก</b><p>ของที่ตกแล้วจมดิน หรือตกแล้วกดสปริง <b>ยังลงไปต่ออีกนิด</b> ความสูงต้องวัดจากจุดที่ปล่อย ไปถึงจุดต่ำสุดที่ของไปหยุด</p></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-ep"></div></div>
+  <div id="q-ep"></div>
+</div></section>
+
+<section class="sec" id="spr"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 7</p><h2>สปริง: ยิ่งยืด ยิ่งดึงกลับแรง</h2>
+  <p class="lead">ม้าโยกสปริง โยกนิดเดียวมันดีดกลับเบา ๆ โยกแรงมันก็ดีดกลับแรง <b>ยืดเป็น 2 เท่า ต้องใช้แรง 2 เท่า</b> สปริงแต่ละตัวแข็งไม่เท่ากัน ตัวเลขบอกความแข็งคือ $k$</p></div>
+  <div class="card rv"><h3>ดึงสปริงดู</h3><p class="ul">เลือกสปริง</p><div id="spC"></div><div class="two"><div id="spP"></div><div><label class="lab" for="spR">ดึงให้ยืด: <output id="spN"></output></label><input type="range" id="spR" min="0" max="40" value="10"><div class="out" id="spO" aria-live="polite"></div><p class="mute" style="margin:10px 0 0">เส้นจาง 2 เส้นคือสปริงอีก 2 ตัว <b>เส้นยิ่งชัน สปริงยิ่งแข็ง</b></p></div></div></div>
+  <div class="grid2"><div class="fmb rv" id="f-kx" style="margin:0"></div><div class="fmb rv" id="f-es" style="margin:0"></div></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>ยืดเป็น 2 เท่า แรงเป็น <b>2 เท่า</b> แต่พลังงานเป็น <b>4 เท่า</b></li><li>สปริงตัวเดิม $k$ เท่าเดิมเสมอ โจทย์ให้แรงกับระยะครั้งแรกมา ให้หา $k$ ก่อน</li><li>กดให้หดก็ใช้สูตรเดียวกับดึงให้ยืด</li></ul></div>
+  <div class="fix rv" style="margin:0"><b>กับดัก</b><ul><li>$x$ ต้องเป็น<b>เมตร</b> 10 ซม. คือ 0.1</li><li>$x$ คือระยะที่ <b>ยืดออกมา</b> ไม่ใช่ความยาวทั้งเส้น</li><li>อย่าเพิ่งปัดเลขกลางทาง เก็บเป็นเศษส่วนไว้ แล้วปัดตอนจบ</li></ul></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-spr"></div></div>
+  <div id="q-spr"></div>
+</div></section>
+
+<section class="sec alt" id="cons"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 8</p><h2>พลังงานไม่หาย แค่เปลี่ยนร่าง</h2>
+  <p class="lead">ถ้าพื้นลื่นสนิท ไม่มีอะไรมาต้าน <b>พลังงานรวมตอนเริ่มเท่ากับตอนจบเสมอ</b> มันแค่ย้ายที่ จากความสูงไปเป็นความเร็ว หรือไปซ่อนอยู่ในสปริง</p></div>
+  <div class="card rv"><h3>เลื่อนเวลา แล้วดูแท่งพลังงานสลับกัน</h3><div id="coC"></div><div id="coP"></div><div class="row" style="flex-wrap:nowrap;margin-top:10px"><button type="button" class="btn acc" id="coB" style="flex:none">เล่น</button><input type="range" id="coR" min="0" max="100" value="0" aria-label="เลื่อนเวลา"></div><div class="out" id="coO" aria-live="polite"></div></div>
+  <div class="card rv"><h3>ถาม 3 ข้อ ทั้งตอนเริ่มและตอนจบ</h3><div class="tbw" style="margin:0"><table class="tb"><tbody>
+    <tr><td>ของอยู่สูงไหม</td><td>ถ้าใช่ ใส่ $mgh$ <span class="nb">ถ้าไม่ ใส่ 0</span></td></tr>
+    <tr><td>ของกำลังวิ่งไหม</td><td>ถ้าใช่ ใส่ $½mv^2$ <span class="nb">ถ้าไม่ ใส่ 0</span></td></tr>
+    <tr><td>สปริงยืดหรือหดอยู่ไหม</td><td>ถ้าใช่ ใส่ $½kx^2$ <span class="nb">ถ้าไม่ ใส่ 0</span></td></tr></tbody></table></div>
+    <p style="margin-top:8px">เอาที่ได้ของตอนเริ่มมาบวกกัน แล้วจับ<b>เท่ากับ</b>ของตอนจบ ได้สมการเดียว แก้แล้วจบเลย</p></div>
+  <div class="fmb rv" id="f-co"></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>คำว่า <b>“เกลี้ยง” “ลื่น” “ไร้แรงเสียดทาน”</b> คือสัญญาณให้ใช้บทนี้</li><li>“หดมากที่สุด” แปลว่าตอนนั้นของหยุดพอดี ความเร็วเป็น 0</li><li>มวลมักอยู่ทุกก้อน ตัดทิ้งได้ ของหนักกับของเบาจึงลงถึงข้างล่างเร็วเท่ากัน</li></ul></div>
+  <div class="re rv" style="margin:0"><b>ถ้าพื้นฝืดล่ะ</b><p>พลังงานก็ไม่ได้หายไปไหน แค่กลายเป็นความร้อน ลองถูมือเร็ว ๆ ดู ให้เพิ่มก้อน $f × s$ เข้าไปฝั่งตอนจบ แล้วคิดเหมือนเดิม</p></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-cons"></div></div>
+  <div id="q-cons"></div>
+</div></section>
+
+<section class="sec" id="pow"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 9</p><h2>กำลัง: ใครทำงานเสร็จเร็วกว่า</h2>
+  <p class="lead">สองคนหนักเท่ากัน ไต่เชือกขึ้นไปสูงเท่ากัน <b>งานเท่ากันเป๊ะ</b> แต่คนที่ถึงก่อนมี “กำลัง” มากกว่า กำลังคือทำงานได้กี่จูลใน 1 วินาที</p></div>
+  <div class="card rv"><h3>แข่งไต่เชือก</h3><p class="ul">คนขวาใช้เวลา</p><div id="pwC"></div><div class="two"><div id="pwP"></div><div><div class="out" id="pwO" aria-live="polite" style="margin-top:0"></div><p class="ul">กำลังของคนขวา เปิดหลอดไฟดวงละ 10 วัตต์ ได้ <output id="pwLn"></output> ดวง</p><div class="leds" id="pwL"></div></div></div></div>
+  <div class="grid2"><div class="fmb rv" id="f-p1" style="margin:0"></div><div class="fmb rv" id="f-p2" style="margin:0"></div></div>
+  <div class="card rv"><h3>เลขยาว ๆ แบบ $1.79 × 10^5$ อ่านอย่างไร</h3><p>$10^5$ แปลว่า <b>เลื่อนจุดไปทางขวา 5 ครั้ง</b> ช่องว่างเติม 0 ลองเลื่อนทีละครั้ง</p><div class="digits" id="scP"></div><label class="lab" for="scR">เลื่อนจุดไปแล้ว: <output id="scN"></output></label><input type="range" id="scR" min="0" max="5" value="0"><p class="mute" style="margin:6px 0 0">ถ้าเป็น $10^{-3}$ ก็เลื่อนไปทางซ้าย 3 ครั้ง เช่น $4 × 10^{-3} = 0.004$</p></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>รู้งานกับเวลา ใช้ $P = #{W}{t}$</li><li>รู้แรงกับความเร็ว ใช้ $P = F × v$</li><li>1 แรงม้า = 746 วัตต์ โจทย์ให้ตอบเป็นแรงม้า เอา 746 ไปหาร</li></ul></div>
+  <div class="fix rv" style="margin:0"><b>กับดัก</b><p>คำตอบต้องสมเหตุสมผล ไฟฉายใช้ราว 1 วัตต์ คนออกแรงได้หลักร้อยวัตต์ เครื่องบินใช้หลัก<b>สิบล้าน</b>วัตต์ ถ้าคิดเครื่องบินแล้วได้ 0.6 แปลว่ามีเลขหาย</p></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-pow"></div></div>
+  <div id="q-pow"></div>
+</div></section>
+
+<section class="sec alt" id="mach"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 10</p><h2>เครื่องผ่อนแรง: ออกแรงน้อย แต่ต้องกดไกล</h2>
+  <p class="lead">กระดานหกทำให้เด็กตัวเล็กยกเพื่อนตัวโตได้ แค่นั่งให้ไกลจากจุดหมุน แต่<b>ไม่มีของฟรี</b> ออกแรงน้อยลงกี่เท่า ก็ต้องกดลงไกลขึ้นเท่านั้นเท่า</p></div>
+  <div class="card rv"><h3>งัดก้อนหินหนัก 90 นิวตัน</h3><div class="two"><div id="lvP"></div><div><label class="lab" for="lvR">แขนฝั่งเรายาวเป็น: <output id="lvN"></output></label><input type="range" id="lvR" min="1" max="6" step="1" value="3"><button type="button" class="btn acc" id="lvB">กดคาน</button><div class="out" id="lvO" aria-live="polite"></div></div></div></div>
+  <div class="grid2"><div class="fmb rv" id="f-ma" style="margin:0"></div><div class="fmb rv" id="f-ef" style="margin:0"></div></div>
+  <div class="card rv"><h3>ลงแรงไป 100 ส่วน ได้จริงกี่ส่วน</h3><div id="efC"></div><div class="waf" id="efW" aria-hidden="true"></div><div class="out" id="efO" aria-live="polite"></div></div>
+  <div class="grid2"><div class="re rv" style="margin:0"><b>เครื่องผ่อนแรงรอบตัว</b><ul><li><b>คาน:</b> ที่เปิดขวด กรรไกร รถเข็นปูน กระดานหก</li><li><b>พื้นเอียง:</b> ทางลาดรถเข็น ถนนขึ้นเขาที่วนเป็นงู</li><li><b>รอก:</b> เชือกชักธงขึ้นเสา</li></ul></div>
+  <div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>งานที่<b>ให้</b> คือแรงเรา × ระยะที่เรากดหรือดึง</li><li>งานที่<b>ได้</b> คือน้ำหนักของ × ความสูงที่ของขึ้น</li><li>ประสิทธิภาพจริงไม่ถึง 100% เพราะมีแรงฝืด ถ้าคิดได้เกิน 100 แปลว่าสลับบนล่าง</li><li>โจทย์ถาม 2 อย่าง ต้องตอบให้ครบ 2 อย่าง</li></ul></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท</h3><div id="w-mach"></div></div>
+  <div id="q-mach"></div>
+</div></section>
+
+<section class="sec" id="mom"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 11</p><h2>โมเมนตัม: ของที่หยุดยาก</h2>
+  <p class="lead">ลูกปิงปองพุ่งมาเร็ว ๆ เอามือรับได้สบาย รถบรรทุกไหลมาช้า ๆ ไม่มีใครกล้ายืนขวาง ความ “หยุดยาก” นี้คือโมเมนตัม มาจาก<b>มวลกับความเร็วคูณกัน</b></p></div>
+  <div class="card rv"><h3>ทำให้สองคันหยุดยากเท่ากัน</h3><div id="moP"></div><div class="grid2" style="margin:0"><div><label class="lab" for="moA">คันใหญ่ 300 กก. เร็ว: <output id="moAn"></output></label><input type="range" id="moA" min="1" max="4" step="1" value="3"></div><div><label class="lab" for="moB">คันเล็ก 100 กก. เร็ว: <output id="moBn"></output></label><input type="range" id="moB" min="1" max="12" step="1" value="5"></div></div><div class="out" id="moO" aria-live="polite"></div></div>
+  <div class="fmb rv" id="f-p"></div>
+  <div class="grid2"><div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>โมเมนตัม<b>มีทิศ</b> ทิศเดียวกับความเร็ว คำตอบต้องบอกทิศด้วย</li><li>ของหยุดนิ่ง โมเมนตัมเป็น 0 ไม่ว่าจะหนักแค่ไหน</li><li>หน่วยคือ kg·m/s (กิโลกรัม<b>คูณ</b>เมตรต่อวินาที)</li></ul></div>
+  <div class="fix rv" style="margin:0"><b>โมเมนตัมกับพลังงานจลน์ อย่าสลับกัน</b><ul><li>โมเมนตัม $p = mv$ ไม่มีครึ่ง ไม่ยกกำลังสอง มีทิศ</li><li>พลังงานจลน์ $E_k = ½mv^2$ มีครึ่ง ยกกำลังสอง ไม่มีทิศ</li><li>เร็วขึ้น 2 เท่า โมเมนตัมเป็น 2 เท่า แต่พลังงานจลน์เป็น 4 เท่า</li></ul></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท (ชุดโมเมนตัม)</h3><div id="w-mom"></div></div>
+  <div id="q-mom"></div>
+</div></section>
+
+<section class="sec alt" id="imp"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 12</p><h2>การดล: โมเมนตัมเปลี่ยนไปเท่าไร</h2>
+  <p class="lead">เตะบอลใส่กำแพงแล้วมันเด้งกลับ ความเร็วเปลี่ยนทั้งตัวเลขและทิศ <b>การดล</b>คือตัวเลขที่บอกว่าโมเมนตัมเปลี่ยนไปเท่าไร</p></div>
+  <div class="card rv"><h3>เด้งกลับ เปลี่ยนมากกว่าหยุดเฉย ๆ</h3><p>ให้พุ่งเข้าหากำแพงเป็น<b>ลบ</b> เด้งออกมาเป็น<b>บวก</b> แล้วดูว่าบนเส้นจำนวนต้องเดินไกลแค่ไหน</p><div id="imP"></div><div class="grid2" style="margin:0"><div><label class="lab" for="imU">พุ่งเข้ามาเร็ว: <output id="imUn"></output></label><input type="range" id="imU" min="5" max="40" step="5" value="35"></div><div><label class="lab" for="imV">เด้งออกไปเร็ว: <output id="imVn"></output></label><input type="range" id="imV" min="0" max="40" step="5" value="25"></div></div><div class="out" id="imO" aria-live="polite"></div></div>
+  <div class="grid2"><div class="fmb rv" id="f-i1" style="margin:0"></div><div class="fmb rv" id="f-i2" style="margin:0"></div></div>
+  <div class="ex rv"><b>ทำแบบนี้ทุกข้อ</b><ul><li><b>กำหนดทิศก่อน</b> ทางหนึ่งเป็นบวก อีกทางเป็นลบ แล้วใส่เครื่องหมายหน้า $u$ และ $v$</li><li>ลบเจอลบเป็นบวก $25 - (-35) = 60$</li><li>ให้มวลกับความเร็วมา ใช้ $I = m(v - u)$ ให้แรงกับเวลามา ใช้ $I = F × t$ ทั้งสองทางได้ค่าเดียวกัน จึงใช้หาตัวที่ขาดได้</li></ul></div>
+  <div class="card rv"><h3>โจทย์ในชีท (ชุดโมเมนตัม)</h3><div id="w-imp"></div></div>
+  <div id="q-imp"></div>
+</div></section>
+
+<section class="sec" id="hit"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 13</p><h2>แรงกระแทก: ยิ่งหยุดช้า ยิ่งเจ็บน้อย</h2>
+  <p class="lead">กระโดดลงพื้นปูนกับลงกองทราย ความเร็วก่อนถึงพื้นเท่ากัน แต่เจ็บไม่เท่ากัน ต่างกันที่<b>เวลาที่ใช้หยุด</b> ทรายยุบได้ เราเลยหยุดช้ากว่า แรงจึงน้อยกว่า</p></div>
+  <div class="card rv"><h3>ปล่อยไข่ลงพื้น 3 แบบ</h3><div id="egC"></div><div class="two"><div id="egP"></div><div><div class="out" id="egO" aria-live="polite" style="margin-top:0"></div><button type="button" class="btn acc" id="egB">ปล่อยอีกที</button></div></div></div>
+  <div class="fmb rv" id="f-f"></div>
+  <div class="grid2"><div class="re rv" style="margin:0"><b>ของรอบตัวที่ช่วย “ยืดเวลา”</b><ul><li><b>หมวกกันน็อก:</b> โฟมข้างในยุบ หัวหยุดช้าลง</li><li><b>ถุงลมนิรภัย:</b> นุ่ม ยุบได้ ดีกว่าหน้าชนพวงมาลัย</li><li><b>รับบอลแล้วดึงมือกลับ:</b> มือไม่เจ็บ</li><li><b>ย่อเข่าตอนลงพื้น:</b> เข่าไม่พัง</li></ul></div>
+  <div class="ex rv" style="margin:0"><b>จุดออกสอบ</b><ul><li>ชนแรงแค่ไหน ดูที่ $F = #{I}{t}$ เวลาน้อย แรงมาก</li><li><b>พื้นที่ใต้กราฟแรงกับเวลา</b> คือการดล (ถ้าแกนนอนเป็นระยะทาง พื้นที่คืองาน)</li><li>แกนเวลามักเป็นมิลลิวินาที (ms) ต้องหาร 1,000 ก่อน</li></ul></div></div>
+  <div class="card rv"><h3>โจทย์ในชีท (ชุดโมเมนตัม)</h3><div id="w-hit"></div></div>
+  <div id="q-hit"></div>
+</div></section>
+
+<section class="sec alt" id="col"><div class="wrap">
+  <div class="rv"><p class="num">บทที่ 14</p><h2>การชน: สองคันรวมกันแล้วเท่าเดิม</h2>
+  <p class="lead">รถบั๊มชนกัน คันหนึ่งช้าลง อีกคันเร็วขึ้น โมเมนตัมที่คันแรกเสียไป อีกคันได้ไปพอดี <b>รวมสองคันจึงเท่าเดิมเสมอ</b></p></div>
+  <div class="re rv"><b>บทนี้เสริมให้</b><p>หัวชีทเขียนว่า “โมเมนตัมและการชน” แต่ข้อ 1–9 ในชีทยังไม่มีโจทย์รถชนกัน บทนี้จึงสอนเผื่อไว้ พร้อมโจทย์เสริม 4 ข้อ</p></div>
+  <div class="card rv"><h3>ลานรถบั๊ม</h3><div id="clC"></div><div id="clP"></div><p class="mute" style="margin:8px 0 0">ใต้ถนนคือโมเมนตัม ลูกศรดำของคันดำ ลูกศรเทาของคันขาว <b>เส้นเหลืองคือรวมสองคัน</b> ก่อนชนกับหลังชน เส้นเหลืองต้องอยู่ตรงกัน</p>
+    <div class="grid2" style="margin:0"><div><label class="lab" for="clM">คันดำ มวล: <output id="clMn"></output></label><input type="range" id="clM" min="100" max="300" step="100" value="200"><label class="lab" for="clU">คันดำ วิ่งไปทางขวา: <output id="clUn"></output></label><input type="range" id="clU" min="1" max="6" step="1" value="3"></div>
+    <div><label class="lab" for="clN">คันขาว มวล: <output id="clNn"></output></label><input type="range" id="clN" min="100" max="300" step="100" value="100"><label class="lab" for="clW">คันขาว วิ่งสวนมาทางซ้าย: <output id="clWn"></output></label><input type="range" id="clW" min="0" max="6" step="1" value="0"></div></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn acc" id="clB">ชนเลย</button></div><div class="out" id="clO" aria-live="polite"></div></div>
+  <div class="fmb rv" id="f-cl"></div>
+  <div class="tbw rv"><table class="tb"><thead><tr><th>แบบ</th><th>โมเมนตัมรวม</th><th>พลังงานจลน์รวม</th></tr></thead><tbody>
+    <tr><td>ชนแล้วเด้งแยกกัน แบบไม่เสียพลังงาน (ยืดหยุ่น)</td><td>เท่าเดิม</td><td>เท่าเดิม</td></tr>
+    <tr><td>ชนแล้วบุบ หรือมีเสียงดัง (ไม่ยืดหยุ่น)</td><td>เท่าเดิม</td><td>ลดลง</td></tr>
+    <tr><td>ชนแล้วติดกันไป</td><td>เท่าเดิม</td><td>ลดลงมากที่สุด</td></tr></tbody></table></div>
+  <div class="card rv"><h3>โจทย์เสริม</h3><div id="w-col"></div></div>
+  <div id="q-col"></div>
+</div></section>
+
+<section class="sec" id="mock"><div class="wrap">
+  <div class="rv"><h2>ข้อสอบจำลอง</h2><p class="lead">สุ่มครั้งละ 20 ข้อ เป็นโจทย์คนละชุดกับท้ายบท เตรียมกระดาษทด จับเวลา 40 นาที ถ้าได้ 16 ขึ้นไปถือว่าพร้อม ใช้ $g = 10$ ทุกข้อ</p></div>
+  <div id="q-mock"></div>
+</div></section>
+
+<section class="sec alt" id="sum"><div class="wrap">
+  <div class="rv"><h2>สรุปก่อนเข้าห้องสอบ</h2><p class="lead">อ่านซ้ำตอนเช้าวันสอบ ใช้เวลาไม่เกิน 15 นาที</p></div>
+  <div class="card rv"><h3>เลือกสูตรไม่ถูก ให้ตอบ 2 คำถามนี้</h3><p class="ul">โจทย์ถามหาอะไร</p><div id="chA"></div><p class="ul">โจทย์ให้อะไรมา</p><div id="chB"></div><div class="out" id="chO" aria-live="polite"></div></div>
+  <h3 class="rv">เห็นคำนี้ในโจทย์ แปลว่าอะไร</h3><div class="tbw rv"><table class="tb"><tbody id="sumK"></tbody></table></div>
+  <div class="grid2">
+    <div class="card rv"><h3>ทำตามนี้ทุกข้อ</h3><ol><li>แปะตัวอักษรบนตัวเลขในโจทย์</li><li>แปลงหน่วยให้เป็น เมตร กิโลกรัม วินาที</li><li>เขียนสูตรที่มีตัวที่ถาม</li><li>แทนเลข แล้วค่อย ๆ คิดทีละบรรทัด</li><li>เขียนหน่วยท้ายคำตอบ โมเมนตัมต้องบอกทิศด้วย</li><li>ดูว่าคำตอบสมเหตุสมผลไหม</li></ol></div>
+    <div class="card rv"><h3>พลาดบ่อย</h3><ul><li>ลืมแปลง ซม. กรัม และ กม./ชม.</li><li>คูณ 10 ซ้ำ ทั้งที่โจทย์ให้น้ำหนักเป็นนิวตันมาแล้ว</li><li>ลืมใส่เครื่องหมายลบให้ความเร็วขาเข้า ตอนบอลเด้งกลับ</li><li>ลืมว่าของยังลงไปต่อ ตอนจมดินหรือกดสปริง</li><li>ทำ $× 10^5$ หายกลางทาง</li><li>ถาม 2 อย่าง ตอบอย่างเดียว</li></ul></div>
+  </div>
+  <div class="fix rv"><b>จุดในชีทที่ควรแก้ ก่อนเอาไปอ่านสอบ</b><p>คิดเลขใหม่ครบทุกข้อแล้ว แตะชื่อข้อเพื่อไปดูเฉลยทีละบรรทัด</p><ul id="errs"></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>โจทย์จากแบบฝึกหัด ม.4 เรื่องงานและพลังงาน 20 ข้อ และเรื่องโมเมนตัมและการชน 9 ข้อ</p><a href="index.html">← กลับไปเลือกวิชา</a></div></footer>
+<button type="button" id="up" aria-label="กลับขึ้นบน">↑</button>
+<script src="course.js"></script>
+<script src="physics.js"></script>
+<script src="physics-work.js"></script>
+<script src="physics-quiz.js"></script>
+</body>
+</html>

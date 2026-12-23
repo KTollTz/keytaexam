@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ติวก่อนสอบ</title>
-<meta name="claude:search" content="หน้าแรกของเว็บติวก่อนสอบภาษาไทย ให้เลือกวิชาที่จะทบทวน มีหกวิชา คือคณิตศาสตร์เรื่องความน่าจะเป็น คณิตศาสตร์เรื่องเลขยกกำลัง ราก และลอการิทึม เคมีเรื่องมวลอะตอม โมล และสารละลาย ภาษาอังกฤษเรื่อง can, could และ Future ชีววิทยาเรื่องพันธุศาสตร์และเทคโนโลยี DNA กับธรณีเรื่องแร่ หิน ปิโตรเลียม ถ่านหิน เป็นแผงสีวิชาละแผง ใช้บนมือถือได้">
+<meta name="claude:search" content="หน้าแรกของเว็บติวก่อนสอบภาษาไทย ให้เลือกวิชาที่จะทบทวน มีเจ็ดวิชา คือคณิตศาสตร์เรื่องความน่าจะเป็น คณิตศาสตร์เรื่องเลขยกกำลัง ราก และลอการิทึม เคมีเรื่องมวลอะตอม โมล และสารละลาย ภาษาอังกฤษเรื่อง can, could และ Future ชีววิทยาเรื่องพันธุศาสตร์และเทคโนโลยี DNA ธรณีเรื่องแร่ หิน ปิโตรเลียม ถ่านหิน กับฟิสิกส์เรื่องงาน พลังงาน โมเมนตัม เป็นแผงสีวิชาละแผง ใช้บนมือถือได้">
 <meta name="theme-color" content="#1c1a24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,16 @@ header p{margin:6px 0 0;color:#cfc9dc;font-size:17px}
 /* rock layers opening and closing */
 .sl{animation:sl 5s cubic-bezier(.5,0,.2,1) infinite alternate}
 @keyframes sl{0%,25%{transform:none}75%,100%{transform:translateY(var(--d))}}
+/* physics: the skate track of that page. The times come from the ride itself: slow at the top, fast at the bottom */
+.p{background:#ffcc1f;color:#1d1b16}
+.sub.p{grid-template-columns:minmax(0,1fr);gap:0;align-content:end}
+.sub.p:focus-visible{outline-color:#1d1b16}
+.p .tag,.p .tp li{background:rgba(29,27,22,.11)}
+.p .go{background:#1d1b16;color:#fff;box-shadow:0 4px 0 #8f7000}
+.wl{display:none}.trk{display:block;width:calc(100% + 40px);height:auto;margin:-4px -20px -30px}
+@media(min-width:1000px){.sub.p{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto;align-items:center;padding-bottom:0;padding-right:0}.p>div{padding-bottom:40px}.trk{width:100%;margin:0;align-self:end}.wl{display:block}}
+.rd{transform:translate(50.1px,46px) rotate(38.7deg);animation:ride 4.67s linear infinite alternate}
+@keyframes ride{0%{transform:translate(50.1px,46.0px) rotate(38.7deg)}2.78%{transform:translate(50.9px,46.7px) rotate(39.1deg)}5.56%{transform:translate(53.5px,48.8px) rotate(40.2deg)}8.33%{transform:translate(57.7px,52.5px) rotate(41.9deg)}11.11%{transform:translate(63.5px,57.9px) rotate(43.9deg)}13.89%{transform:translate(70.9px,65.3px) rotate(46.0deg)}16.67%{transform:translate(79.7px,74.8px) rotate(47.9deg)}19.44%{transform:translate(90.0px,86.5px) rotate(49.4deg)}22.22%{transform:translate(101.7px,100.4px) rotate(50.3deg)}25%{transform:translate(115.1px,116.6px) rotate(50.4deg)}27.78%{transform:translate(130.4px,134.7px) rotate(49.1deg)}30.56%{transform:translate(148.1px,154.2px) rotate(45.6deg)}33.33%{transform:translate(169.4px,173.5px) rotate(37.8deg)}36.11%{transform:translate(196.1px,189.0px) rotate(20.4deg)}38.89%{transform:translate(227.7px,192.2px) rotate(-8.9deg)}41.67%{transform:translate(257.2px,181.5px) rotate(-28.5deg)}44.44%{transform:translate(282.5px,165.4px) rotate(-34.9deg)}47.22%{transform:translate(305.6px,149.5px) rotate(-33.0deg)}50%{transform:translate(328.4px,136.8px) rotate(-23.5deg)}52.78%{transform:translate(352.2px,130.3px) rotate(-5.5deg)}55.56%{transform:translate(376.3px,133.0px) rotate(18.2deg)}58.33%{transform:translate(399.0px,144.4px) rotate(33.0deg)}61.11%{transform:translate(421.1px,160.5px) rotate(37.7deg)}63.89%{transform:translate(444.9px,178.0px) rotate(33.4deg)}66.67%{transform:translate(473.1px,191.3px) rotate(13.9deg)}69.44%{transform:translate(504.0px,187.6px) rotate(-31.1deg)}72.22%{transform:translate(526.0px,166.9px) rotate(-51.2deg)}75%{transform:translate(542.1px,144.1px) rotate(-57.4deg)}77.78%{transform:translate(555.0px,123.0px) rotate(-59.4deg)}80.56%{transform:translate(566.0px,104.2px) rotate(-59.8deg)}83.33%{transform:translate(575.5px,88.0px) rotate(-59.0deg)}86.11%{transform:translate(583.8px,74.7px) rotate(-57.5deg)}88.89%{transform:translate(590.8px,64.0px) rotate(-55.4deg)}91.67%{transform:translate(596.6px,56.0px) rotate(-53.1deg)}94.44%{transform:translate(600.9px,50.5px) rotate(-51.0deg)}97.22%{transform:translate(603.6px,47.2px) rotate(-49.3deg)}100%{transform:translate(604.7px,46.0px) rotate(-48.7deg)}}
 footer{padding:18px 20px 24px;color:#a59fb5;font-size:14px;max-width:1240px;width:100%;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -143,6 +153,16 @@ footer{padding:18px 20px 24px;color:#a59fb5;font-size:14px;max-width:1240px;widt
       <span class="meta">14 บท · ข้อสอบ 87 ข้อ</span>
     </div>
     <svg class="art" viewBox="0 -10 200 250" aria-hidden="true"><g class="sl" style="--d:12px"><path d="M20 150 L100 190 V222 L20 182Z" fill="#c9a99a"/><path d="M180 150 L100 190 V222 L180 182Z" fill="#a98a7c"/><path d="M100 110 L180 150 L100 190 L20 150Z" fill="#e6d3c9"/></g><g class="sl" style="--d:4px"><path d="M20 118 L100 158 V190 L20 150Z" fill="#2f2e37"/><path d="M180 118 L100 158 V190 L180 150Z" fill="#1c1b20"/><path d="M100 78 L180 118 L100 158 L20 118Z" fill="#4a4954"/></g><g class="sl" style="--d:-4px"><path d="M20 86 L100 126 V158 L20 118Z" fill="#bd934e"/><path d="M180 86 L100 126 V158 L180 118Z" fill="#96713a"/><path d="M100 46 L180 86 L100 126 L20 86Z" fill="#dcb573"/></g><g class="sl" style="--d:-12px"><path d="M20 54 L100 94 V126 L20 86Z" fill="#8a5a30"/><path d="M180 54 L100 94 V126 L180 86Z" fill="#6d4522"/><path d="M100 14 L180 54 L100 94 L20 54Z" fill="#8fc46a"/></g></svg>
+  </a>
+  <a class="sub p" href="physics.html">
+    <div>
+      <span class="tag">ฟิสิกส์</span>
+      <h2>งาน พลังงาน โมเมนตัม</h2>
+      <ul class="tp"><li>งาน</li><li>พลังงานจลน์และศักย์</li><li>สปริง</li><li>กำลัง</li><li>คานและพื้นเอียง</li><li>โมเมนตัม</li><li>การดล</li><li>การชน</li></ul>
+      <span class="go">เริ่มติว →</span>
+      <span class="meta">14 บท · เฉลยโจทย์ในชีท 29 ข้อ · ข้อสอบ 126 ข้อ</span>
+    </div>
+    <svg class="trk" viewBox="0 -22 640 242" aria-hidden="true"><path d="M-4 28H0C79.2 28 138.4 196 217.6 196C268.9 196 307.1 133 358.4 133C405 133 439.8 196 486.4 196C542.3 196 584.1 28 640 28H644V224H-4Z" fill="#fff4c9"/><path d="M-4 28H0C79.2 28 138.4 196 217.6 196C268.9 196 307.1 133 358.4 133C405 133 439.8 196 486.4 196C542.3 196 584.1 28 640 28H644" fill="none" stroke="#1d1b16" stroke-width="7"/><path class="wl" d="M3.5 28V224" stroke="#1d1b16" stroke-width="7"/><g class="rd"><g transform="scale(.8)" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2 -9) scale(1 1)"><path d="M6.8 -60.2L-9.6 -55.5L-23.1 -47" fill="none" stroke="#1d1b16" stroke-width="11"/><path d="M6.8 -60.2L-9.6 -55.5L-23.1 -47" fill="none" stroke="#f1c093" stroke-width="6"/><g transform="translate(0 -36)"><path d="M0 0L2.6 18.8L-10.6 32.5h7" fill="none" stroke="#1d1b16" stroke-width="13"/><path d="M0 0L2.6 18.8L-10.6 32.5h7" fill="none" stroke="#8a8168" stroke-width="8"/></g><g transform="translate(0 -36)"><path d="M0 0L15 11.7L6.6 28.8h7" fill="none" stroke="#1d1b16" stroke-width="13"/><path d="M0 0L15 11.7L6.6 28.8h7" fill="none" stroke="#8a8168" stroke-width="8"/></g><path d="M0 -36L6.8 -63.2" fill="none" stroke="#1d1b16" stroke-width="20"/><path d="M0 -36L6.8 -63.2" fill="none" stroke="#fff" stroke-width="15"/><circle cx="13.4" cy="-81.6" r="11" fill="#f1c093" stroke="#1d1b16" stroke-width="3"/><path d="M1.9 -79.6A11.5 11.5 0 0 1 22.9 -88.1Q14.4 -84.6 9.4 -79.6Z" fill="#1d1b16" stroke="#1d1b16" stroke-width="1"/><circle cx="18.9" cy="-80.6" r="1.4" fill="#1d1b16" stroke="#1d1b16" stroke-width="0"/><path d="M6.8 -60.2L23.4 -56.6L37.8 -49.6" fill="none" stroke="#1d1b16" stroke-width="11"/><path d="M6.8 -60.2L23.4 -56.6L37.8 -49.6" fill="none" stroke="#f1c093" stroke-width="6"/></g><path d="M-27 -13q4 5 10 5h34q6 0 10 -5" fill="none" stroke="#1d1b16" stroke-width="5"/><circle cx="-13" cy="-4" r="4" fill="#fff" stroke="#1d1b16" stroke-width="2.5"/><circle cx="13" cy="-4" r="4" fill="#fff" stroke="#1d1b16" stroke-width="2.5"/></g></g></svg>
   </a>
 </main>
 <footer>ทำไว้ทบทวนก่อนสอบ · เปิดบนมือถือได้ทุกหน้า</footer>
